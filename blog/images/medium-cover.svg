@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" role="img" aria-label="The fastest CI job is the one you don’t run. MR pipeline p50 from 37.8 to 4.6 minutes on a sample monorepo.">
+<rect width="1400" height="700" fill="#ffffff"/>
+<rect width="18" height="700" fill="#f47230"/>
+<text x="90" y="190" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="104" font-weight="800" fill="#191919">The fastest CI job</text>
+<text x="90" y="308" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="104" font-weight="800" fill="#191919">is the one</text>
+<text x="90" y="426" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="104" font-weight="800" fill="#191919">you don’t run.</text>
+<text x="90" y="585" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#257de0">37.8</text>
+<text x="305" y="585" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#191919">→</text>
+<text x="395" y="585" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#f47230">4.6 min</text>
+<text x="90" y="640" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#666666">MR pipeline p50 on a sample monorepo (simulated task durations)</text>
+</svg>

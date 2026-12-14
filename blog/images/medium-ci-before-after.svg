@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 560" width="680" height="560" role="img" aria-label="Bar chart of MR pipeline wall time in minutes, before and after: p50 37.8 to 4.6, p90 38.6 to 8.4, time to first failure 18.4 to 0.9. Task durations are simulated.">
+<rect width="680" height="560" fill="#ffffff"/>
+<text x="24" y="38" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#191919">MR pipeline wall time (minutes)</text>
+<rect x="24" y="56" width="14" height="14" rx="3" fill="#257de0"/><text x="46" y="68" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#191919">Before</text>
+<rect x="134" y="56" width="14" height="14" rx="3" fill="#f47230"/><text x="156" y="68" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#191919">After</text>
+<line x1="24.0" y1="96" x2="24.0" y2="470" stroke="#e6e6e6"/>
+<text x="24.0" y="492" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">0</text>
+<line x1="168.0" y1="96" x2="168.0" y2="470" stroke="#e6e6e6"/>
+<text x="168.0" y="492" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">10</text>
+<line x1="312.0" y1="96" x2="312.0" y2="470" stroke="#e6e6e6"/>
+<text x="312.0" y="492" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">20</text>
+<line x1="456.0" y1="96" x2="456.0" y2="470" stroke="#e6e6e6"/>
+<text x="456.0" y="492" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">30</text>
+<line x1="600.0" y1="96" x2="600.0" y2="470" stroke="#e6e6e6"/>
+<text x="600.0" y="492" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">40</text>
+<text x="24" y="122" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">p50</text>
+<path d="M24.0,132.0 h540.3 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-540.3 z" fill="#257de0"/>
+<text x="576.3" y="154" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">37.8</text>
+<path d="M24.0,168.0 h62.2 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-62.2 z" fill="#f47230"/>
+<text x="98.2" y="190" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">4.6</text>
+<text x="24" y="244" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">p90</text>
+<path d="M24.0,254.0 h551.8 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-551.8 z" fill="#257de0"/>
+<text x="587.8" y="276" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">38.6</text>
+<path d="M24.0,290.0 h117.0 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-117.0 z" fill="#f47230"/>
+<text x="153.0" y="312" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">8.4</text>
+<text x="24" y="366" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">Time to first failure</text>
+<path d="M24.0,376.0 h261.0 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-261.0 z" fill="#257de0"/>
+<text x="297.0" y="398" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">18.4</text>
+<path d="M24.0,412.0 h9.0 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-9.0 z" fill="#f47230"/>
+<text x="45.0" y="434" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#191919">0.9</text>
+<text x="24" y="525" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">49-project sample monorepo · queue time included</text>
+<text x="24" y="545" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">Task durations are simulated (see the post).</text>
+</svg>
