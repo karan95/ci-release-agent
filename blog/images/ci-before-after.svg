@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-label="Bar chart. MR pipeline wall time in minutes, before and after. p50: 37.8 before, 4.6 after. p90: 38.6 before, 8.4 after. Time to first failure: 18.4 before, 0.9 after.">
+<rect width="1000" height="520" fill="#ffffff"/>
+<text x="40" y="52" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">MR pipeline wall time, before and after</text>
+<text x="40" y="80" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#666666">Minutes · 49-project sample monorepo · queue time included</text>
+<rect x="700" y="42" width="14" height="14" rx="3" fill="#257de0"/><text x="722" y="54" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#191919">Before (8 serial stages)</text>
+<rect x="700" y="66" width="14" height="14" rx="3" fill="#f47230"/><text x="722" y="78" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#191919">After (planned + cached)</text>
+<line x1="230.0" y1="118" x2="230.0" y2="455" stroke="#e6e6e6" stroke-width="1"/>
+<text x="230.0" y="477" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#666666">0</text>
+<line x1="402.5" y1="118" x2="402.5" y2="455" stroke="#e6e6e6" stroke-width="1"/>
+<text x="402.5" y="477" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#666666">10</text>
+<line x1="575.0" y1="118" x2="575.0" y2="455" stroke="#e6e6e6" stroke-width="1"/>
+<text x="575.0" y="477" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#666666">20</text>
+<line x1="747.5" y1="118" x2="747.5" y2="455" stroke="#e6e6e6" stroke-width="1"/>
+<text x="747.5" y="477" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#666666">30</text>
+<line x1="920.0" y1="118" x2="920.0" y2="455" stroke="#e6e6e6" stroke-width="1"/>
+<text x="920.0" y="477" text-anchor="middle" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#666666">40</text>
+<text x="40" y="170" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#191919">p50</text>
+<path d="M230.0,132.0 h648.0 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-648.0 z" fill="#257de0"/>
+<text x="890.0" y="153" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#191919">37.8</text>
+<path d="M230.0,166.0 h75.3 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-75.3 z" fill="#f47230"/>
+<text x="317.4" y="187" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#191919">4.6</text>
+<text x="40" y="276" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#191919">p90</text>
+<path d="M230.0,238.0 h661.9 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-661.9 z" fill="#257de0"/>
+<text x="903.9" y="259" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#191919">38.6</text>
+<path d="M230.0,272.0 h140.9 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-140.9 z" fill="#f47230"/>
+<text x="382.9" y="293" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#191919">8.4</text>
+<text x="40" y="382" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#191919">Time to first failure</text>
+<path d="M230.0,344.0 h313.4 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-313.4 z" fill="#257de0"/>
+<text x="555.4" y="365" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#191919">18.4</text>
+<path d="M230.0,378.0 h11.5 a4,4 0 0 1 4,4 v22.0 a4,4 0 0 1 -4,4 h-11.5 z" fill="#f47230"/>
+<text x="253.5" y="399" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#191919">0.9</text>
+<text x="40" y="498" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#666666">Source: GitLab API, 20-MR typical mix, one self-hosted runner (12 slots). Task durations are simulated; see the post.</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="Cover: The fastest CI job is the one you don’t run. MR pipeline p50 fell from 37.8 minutes to 4.6 minutes.">
+<rect width="1000" height="420" fill="#ffffff"/>
+<rect x="0" y="0" width="10" height="420" fill="#f47230"/>
+<text x="56" y="128" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="800" fill="#191919">The fastest CI job</text>
+<text x="56" y="188" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="800" fill="#191919">is the one you</text>
+<text x="56" y="248" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="50" font-weight="800" fill="#191919">don’t run.</text>
+<text x="56" y="342" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#666666">Five levers for faster monorepo CI,</text>
+<text x="56" y="372" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" fill="#666666">with real numbers and the mistakes.</text>
+<text x="590" y="104" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#666666">MR PIPELINE P50, MINUTES</text>
+<text x="590" y="150" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#191919">Before</text>
+<path d="M590.0,162.0 h306.0 a4,4 0 0 1 4,4 v28.0 a4,4 0 0 1 -4,4 h-306.0 z" fill="#257de0"/>
+<text x="910.0" y="190" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#191919">37.8</text>
+<text x="590" y="242" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#191919">After</text>
+<path d="M590.0,254.0 h33.7 a4,4 0 0 1 4,4 v28.0 a4,4 0 0 1 -4,4 h-33.7 z" fill="#f47230"/>
+<text x="637.7" y="282" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#191919">4.6</text>
+<text x="590" y="352" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">49-project sample monorepo · queue time included</text>
+<text x="590" y="374" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#666666">task durations simulated</text>
+</svg>

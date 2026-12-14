@@ -3,10 +3,13 @@
 > 2. Easiest: in Medium open *medium.com/p/import*, paste the dev.to URL. Medium then sets the canonical link for you.
 > 3. If you paste this text instead: *Story settings (⋯) → Advanced settings → Customize canonical link*, and paste the dev.to URL.
 > 4. Medium has no tables, so the results are bullets here. Pick tags in Medium (max 5): DevOps, Software Engineering, Web Development, CI CD, Monorepo.
+> 5. Images: the importer copies them from dev.to. If you paste instead, upload `blog/images/cover.png` (top) and `blog/images/ci-before-after.png` (results section) with the + button in the editor.
 
 ---
 
 # The Fastest CI Job Is the One You Don’t Run
+
+![The fastest CI job is the one you don't run. MR pipeline p50 fell from 37.8 to 4.6 minutes on a sample monorepo.](https://raw.githubusercontent.com/karan95/ci-release-agent/main/blog/images/cover.png)
 
 Most slow CI pipelines have the same problem, and it isn't slow tools. They do the same work for every change.
 
@@ -104,6 +107,8 @@ install 0.3 · lint 4.2 · typecheck 5.5 · test 9.1 · build 8.9 · contract 2.
 A leaf change and a hub change both took 37.8 minutes. The first baseline run failed after 18.4 minutes (my own Vitest timeout), a perfect illustration of why time to first failure matters.
 
 After, measured from the GitLab API, queue time included, on one self-hosted runner with 12 job slots, over a 20-MR mix (60% leaf, 25% shared, 10% hub, 5% docs):
+
+![Bar chart of MR pipeline wall time in minutes, before and after: p50 37.8 to 4.6, p90 38.6 to 8.4, time to first failure 18.4 to 0.9. Task durations are simulated.](https://raw.githubusercontent.com/karan95/ci-release-agent/main/blog/images/ci-before-after.png)
 
 - **p50:** 37.8 min (3 baseline runs) → **4.6 min**
 - **p90:** 38.6 min → 8.4 min

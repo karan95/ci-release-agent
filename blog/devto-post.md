@@ -2,7 +2,8 @@
 title: "The Fastest CI Job Is the One You Don't Run"
 published: false
 description: "Five levers that cut monorepo CI time: know what changed, stop queueing work, reuse what you've computed, test at the right depth, and never rebuild what you've already tested."
-tags: devops, webdev, architecture, testing
+cover_image: https://raw.githubusercontent.com/karan95/ci-release-agent/main/blog/images/cover.png
+tags: devops, cicd, monorepo, webdev
 # canonical_url: leave unset on dev.to (it is the original). Set it to the dev.to URL on the Medium copy.
 ---
 
@@ -102,6 +103,8 @@ install 0.3 · lint 4.2 · typecheck 5.5 · test 9.1 · build 8.9 · contract 2.
 A leaf change and a hub change both took 37.8 minutes. The first baseline run failed after 18.4 minutes (my own Vitest timeout), a perfect illustration of why time to first failure matters.
 
 After, measured from the GitLab API, queue time included, on one self-hosted runner with 12 job slots, over a 20-MR mix (60% leaf, 25% shared, 10% hub, 5% docs):
+
+![Bar chart of MR pipeline wall time in minutes, before and after: p50 37.8 to 4.6, p90 38.6 to 8.4, time to first failure 18.4 to 0.9. Task durations are simulated.](https://raw.githubusercontent.com/karan95/ci-release-agent/main/blog/images/ci-before-after.png)
 
 | MR pipeline | Before | After |
 |---|---|---|
