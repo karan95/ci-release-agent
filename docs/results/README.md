@@ -62,7 +62,7 @@ SPEC-002 R-14). Same 20-MR mix, same waves of 5, same runner (12 slots).
 
 **What it costs:** about **+1.3 min on a leaf MR**. The e2e job grows from ~0.2 m (smoke) to ~1.0 m (the app's full suite),
 and those MRs hold runner slots longer, so their wave queues more. The p50 target still holds with room to spare.
-**What it doesn't change:** queueing is still the main variable. The one MR over 10 minutes spent a third of its time
+**What it doesn't change:** queueing is still the main variable. The slowest MR (10.2 m) spent about a third of its time
 waiting for a runner, which is the capacity lever (ADR-0019, ADR-0026), not more pipeline work.
 **Read honestly:** 1.1.0 → 1.4.0 also includes other fixes (fail-open cache, auto-cancel), so only the leaf delta is a clean
 measure of the e2e change. With a merge train (Premium), MRs go back to smoke and the train runs affected e2e.
