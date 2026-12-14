@@ -1,0 +1,1563 @@
+{
+  "label": "OPTIMISED (after): 20-MR typical mix, waves of 5",
+  "rows": [
+    {
+      "id": 3135485248,
+      "ref": "refs/merge-requests/4/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135485248",
+      "wall": 182.118,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 11.825052,
+          "queue": 1.232384
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 12.759244,
+          "queue": 3.130603
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 139.559141,
+          "queue": 6.229056
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 69.630265,
+          "queue": 5.706986
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 68.311149,
+          "queue": 4.65185
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 5.412126,
+          "queue": 3.552237
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 20.732202,
+          "queue": 2.954814
+        }
+      ]
+    },
+    {
+      "id": 3135485347,
+      "ref": "refs/merge-requests/5/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135485347",
+      "wall": 195.843,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.698475,
+          "queue": 1.665454
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 13.853467,
+          "queue": 2.578825
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 153.718092,
+          "queue": 1.876602
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 64.188923,
+          "queue": 1.948346
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 70.370082,
+          "queue": 1.186757
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 7.880573,
+          "queue": 1.136504
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 39.074173,
+          "queue": 0.513881
+        }
+      ]
+    },
+    {
+      "id": 3135485421,
+      "ref": "refs/merge-requests/6/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135485421",
+      "wall": 223.821,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.45141,
+          "queue": 0.540011
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 14.095199,
+          "queue": 2.803298
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 171.087272,
+          "queue": 13.147708
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 62.611449,
+          "queue": 9.928567
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 61.7925,
+          "queue": 4.718489
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 9.337742,
+          "queue": 2.485263
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 33.938349,
+          "queue": 1.585196
+        }
+      ]
+    },
+    {
+      "id": 3135485499,
+      "ref": "refs/merge-requests/7/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135485499",
+      "wall": 239.78,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 14.01279,
+          "queue": 1.014029
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 14.228788,
+          "queue": 1.974383
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 136.289453,
+          "queue": 65.421148
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 39.480512,
+          "queue": 42.572606
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 46.327303,
+          "queue": 39.646882
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 50.850606,
+          "queue": 38.918054
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 5.127976,
+          "queue": 35.95738
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 20.855228,
+          "queue": 17.309368
+        }
+      ]
+    },
+    {
+      "id": 3135485582,
+      "ref": "refs/merge-requests/8/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135485582",
+      "wall": 288.47,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 13.692481,
+          "queue": 0.532308
+        },
+        {
+          "name": "e2e smoke 2/2",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 13.838773,
+          "queue": 3.839076
+        },
+        {
+          "name": "e2e smoke 1/2",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 13.743324,
+          "queue": 3.063732
+        },
+        {
+          "name": "deploy",
+          "group": "deploy",
+          "status": "success",
+          "run": 10.488534,
+          "queue": 2.87618
+        },
+        {
+          "name": "build apps 2/2",
+          "group": "build apps",
+          "status": "success",
+          "run": 148.214425,
+          "queue": 81.360834
+        },
+        {
+          "name": "build apps 1/2",
+          "group": "build apps",
+          "status": "success",
+          "run": 161.341147,
+          "queue": 73.249121
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 64.20185,
+          "queue": 72.425131
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 96.327771,
+          "queue": 69.464069
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 75.679109,
+          "queue": 66.600093
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 6.001001,
+          "queue": 65.456317
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 19.559377,
+          "queue": 64.73059
+        }
+      ]
+    },
+    {
+      "id": 3135495374,
+      "ref": "refs/merge-requests/9/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135495374",
+      "wall": 405.963,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 14.530555,
+          "queue": 1.004843
+        },
+        {
+          "name": "e2e affected 3/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 149.299453,
+          "queue": 31.784449
+        },
+        {
+          "name": "e2e affected 2/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 145.792399,
+          "queue": 3.416157
+        },
+        {
+          "name": "e2e affected 1/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 179.757393,
+          "queue": 0.09308
+        },
+        {
+          "name": "deploy",
+          "group": "deploy",
+          "status": "success",
+          "run": 18.637555,
+          "queue": 0.221573
+        },
+        {
+          "name": "build apps 2/2",
+          "group": "build apps",
+          "status": "success",
+          "run": 166.436938,
+          "queue": 4.858884
+        },
+        {
+          "name": "build apps 1/2",
+          "group": "build apps",
+          "status": "success",
+          "run": 177.448825,
+          "queue": 4.69319
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 104.04097,
+          "queue": 4.197106
+        },
+        {
+          "name": "test 2/2",
+          "group": "test",
+          "status": "success",
+          "run": 105.884873,
+          "queue": 3.939618
+        },
+        {
+          "name": "test 1/2",
+          "group": "test",
+          "status": "success",
+          "run": 104.994154,
+          "queue": 3.458752
+        },
+        {
+          "name": "typecheck 2/2",
+          "group": "typecheck",
+          "status": "success",
+          "run": 79.945479,
+          "queue": 3.085359
+        },
+        {
+          "name": "typecheck 1/2",
+          "group": "typecheck",
+          "status": "success",
+          "run": 96.522589,
+          "queue": 2.392422
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 4.877824,
+          "queue": 1.447017
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 21.040036,
+          "queue": 0.678205
+        }
+      ]
+    },
+    {
+      "id": 3135495438,
+      "ref": "refs/merge-requests/10/head",
+      "status": "failed",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135495438",
+      "wall": 509.126,
+      "firstFailure": 54.768,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 14.146395,
+          "queue": 1.64412
+        },
+        {
+          "name": "e2e affected 3/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 151.107783,
+          "queue": 4.671713
+        },
+        {
+          "name": "e2e affected 2/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 153.679312,
+          "queue": 3.827889
+        },
+        {
+          "name": "e2e affected 1/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 182.105915,
+          "queue": 3.149095
+        },
+        {
+          "name": "deploy",
+          "group": "deploy",
+          "status": "success",
+          "run": 15.602539,
+          "queue": 3.126142
+        },
+        {
+          "name": "build apps 3/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 154.738712,
+          "queue": 124.860989
+        },
+        {
+          "name": "build apps 2/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 140.353991,
+          "queue": 107.965411
+        },
+        {
+          "name": "build apps 1/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 164.967587,
+          "queue": 107.242228
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 296.165642,
+          "queue": 106.505426
+        },
+        {
+          "name": "test 4/4",
+          "group": "test",
+          "status": "success",
+          "run": 148.968285,
+          "queue": 105.815452
+        },
+        {
+          "name": "test 3/4",
+          "group": "test",
+          "status": "success",
+          "run": 141.929994,
+          "queue": 96.814096
+        },
+        {
+          "name": "test 2/4",
+          "group": "test",
+          "status": "success",
+          "run": 166.411856,
+          "queue": 80.835793
+        },
+        {
+          "name": "test 1/4",
+          "group": "test",
+          "status": "success",
+          "run": 148.34979,
+          "queue": 36.142233
+        },
+        {
+          "name": "typecheck 4/4",
+          "group": "typecheck",
+          "status": "success",
+          "run": 85.038796,
+          "queue": 19.48151
+        },
+        {
+          "name": "typecheck 3/4",
+          "group": "typecheck",
+          "status": "success",
+          "run": 115.071544,
+          "queue": 12.314664
+        },
+        {
+          "name": "typecheck 2/4",
+          "group": "typecheck",
+          "status": "success",
+          "run": 118.946196,
+          "queue": 5.071374
+        },
+        {
+          "name": "typecheck 1/4",
+          "group": "typecheck",
+          "status": "success",
+          "run": 132.087653,
+          "queue": 4.34212
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 7.483785,
+          "queue": 2.494163
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "failed",
+          "run": 32.463959,
+          "queue": 2.475337
+        }
+      ]
+    },
+    {
+      "id": 3135495508,
+      "ref": "refs/merge-requests/11/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135495508",
+      "wall": 346.601,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 14.84899,
+          "queue": 0.068198
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 15.897962,
+          "queue": 0.824029
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 139.25298,
+          "queue": 168.604398
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 39.798791,
+          "queue": 146.846958
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 39.311174,
+          "queue": 142.399619
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 3.543741,
+          "queue": 137.075183
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 17.13443,
+          "queue": 128.220961
+        }
+      ]
+    },
+    {
+      "id": 3135495561,
+      "ref": "refs/merge-requests/12/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135495561",
+      "wall": 419.234,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.081997,
+          "queue": 0.457013
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 13.660008,
+          "queue": 0.769633
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 145.290504,
+          "queue": 237.559191
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 44.942005,
+          "queue": 191.145394
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 40.892795,
+          "queue": 187.328004
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 5.244505,
+          "queue": 184.363517
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 18.369563,
+          "queue": 181.49591
+        }
+      ]
+    },
+    {
+      "id": 3135495625,
+      "ref": "refs/merge-requests/13/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135495625",
+      "wall": 454.296,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.153414,
+          "queue": 1.274847
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 14.646782,
+          "queue": 2.914393
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 157.750331,
+          "queue": 255.718981
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 32.425062,
+          "queue": 251.901443
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 55.878188,
+          "queue": 248.895732
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 53.76147,
+          "queue": 245.951851
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 4.049803,
+          "queue": 243.010513
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 18.663628,
+          "queue": 235.606868
+        }
+      ]
+    },
+    {
+      "id": 3135511528,
+      "ref": "refs/merge-requests/14/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135511528",
+      "wall": 216.747,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 14.352595,
+          "queue": 1.537941
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 16.016444,
+          "queue": 1.03358
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 169.683116,
+          "queue": 6.289776
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 61.935355,
+          "queue": 5.737205
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 70.977976,
+          "queue": 5.60593
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 62.770427,
+          "queue": 4.815812
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 4.299675,
+          "queue": 3.776061
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 20.796111,
+          "queue": 3.068658
+        }
+      ]
+    },
+    {
+      "id": 3135511585,
+      "ref": "refs/merge-requests/15/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135511585",
+      "wall": 454.039,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.633852,
+          "queue": 0.216338
+        },
+        {
+          "name": "e2e affected 3/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 150.430019,
+          "queue": 3.102894
+        },
+        {
+          "name": "e2e affected 2/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 147.276333,
+          "queue": 2.302962
+        },
+        {
+          "name": "e2e affected 1/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 182.496393,
+          "queue": 1.556403
+        },
+        {
+          "name": "deploy",
+          "group": "deploy",
+          "status": "success",
+          "run": 11.694403,
+          "queue": 1.896955
+        },
+        {
+          "name": "build apps 3/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 155.438946,
+          "queue": 75.956573
+        },
+        {
+          "name": "build apps 2/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 135.831935,
+          "queue": 70.104206
+        },
+        {
+          "name": "build apps 1/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 156.626469,
+          "queue": 67.108102
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 217.21435,
+          "queue": 46.861771
+        },
+        {
+          "name": "test 4/4",
+          "group": "test",
+          "status": "success",
+          "run": 95.319248,
+          "queue": 23.457539
+        },
+        {
+          "name": "test 3/4",
+          "group": "test",
+          "status": "success",
+          "run": 108.13458,
+          "queue": 13.764823
+        },
+        {
+          "name": "test 2/4",
+          "group": "test",
+          "status": "success",
+          "run": 138.521503,
+          "queue": 8.3735
+        },
+        {
+          "name": "test 1/4",
+          "group": "test",
+          "status": "success",
+          "run": 147.695329,
+          "queue": 7.586775
+        },
+        {
+          "name": "typecheck 3/3",
+          "group": "typecheck",
+          "status": "success",
+          "run": 109.22719,
+          "queue": 6.979002
+        },
+        {
+          "name": "typecheck 2/3",
+          "group": "typecheck",
+          "status": "success",
+          "run": 130.063574,
+          "queue": 6.777089
+        },
+        {
+          "name": "typecheck 1/3",
+          "group": "typecheck",
+          "status": "success",
+          "run": 106.883799,
+          "queue": 5.961456
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 6.719229,
+          "queue": 5.735607
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 40.605084,
+          "queue": 4.996592
+        }
+      ]
+    },
+    {
+      "id": 3135511710,
+      "ref": "refs/merge-requests/16/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135511710",
+      "wall": 502.527,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 14.955244,
+          "queue": 3.224949
+        },
+        {
+          "name": "e2e affected 3/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 153.653553,
+          "queue": 5.314265
+        },
+        {
+          "name": "e2e affected 2/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 150.019535,
+          "queue": 4.694513
+        },
+        {
+          "name": "e2e affected 1/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 186.69431,
+          "queue": 3.41755
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 134.050131,
+          "queue": 149.640494
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 54.615673,
+          "queue": 146.732808
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 86.420869,
+          "queue": 141.520691
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 68.27245,
+          "queue": 138.559496
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 5.706922,
+          "queue": 130.641262
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 18.309296,
+          "queue": 127.090157
+        }
+      ]
+    },
+    {
+      "id": 3135511767,
+      "ref": "refs/merge-requests/17/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135511767",
+      "wall": 208.825,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 18.848853,
+          "queue": 2.092749
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 4.729335,
+          "queue": 171.998267
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 17.631426,
+          "queue": 165.422068
+        }
+      ]
+    },
+    {
+      "id": 3135511806,
+      "ref": "refs/merge-requests/18/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135511806",
+      "wall": 292.895,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.015684,
+          "queue": 1.041976
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 15.404743,
+          "queue": 1.761332
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 134.342023,
+          "queue": 117.868374
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 55.327646,
+          "queue": 117.164067
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 51.703306,
+          "queue": 114.181146
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 4.404321,
+          "queue": 111.200894
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 18.775806,
+          "queue": 107.923146
+        }
+      ]
+    },
+    {
+      "id": 3135542383,
+      "ref": "refs/merge-requests/19/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135542383",
+      "wall": 223.701,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.862093,
+          "queue": 2.90926
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 19.805525,
+          "queue": 1.793664
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 171.4376,
+          "queue": 4.638514
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 66.942086,
+          "queue": 4.432088
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 58.332659,
+          "queue": 3.696019
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 4.010844,
+          "queue": 2.762628
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 19.4943,
+          "queue": 1.907336
+        }
+      ]
+    },
+    {
+      "id": 3135542513,
+      "ref": "refs/merge-requests/20/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135542513",
+      "wall": 215.688,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.539128,
+          "queue": 1.373724
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 16.920112,
+          "queue": 0.214042
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 132.266279,
+          "queue": 41.284199
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 35.745733,
+          "queue": 22.361504
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 61.39625,
+          "queue": 18.688638
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 58.775595,
+          "queue": 15.855881
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 8.273991,
+          "queue": 8.013666
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 33.854487,
+          "queue": 7.251075
+        }
+      ]
+    },
+    {
+      "id": 3135542621,
+      "ref": "refs/merge-requests/21/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135542621",
+      "wall": 220.655,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 13.883315,
+          "queue": 0.736408
+        },
+        {
+          "name": "e2e smoke 1/1",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 18.674927,
+          "queue": 0.740075
+        },
+        {
+          "name": "build apps",
+          "group": "build apps",
+          "status": "success",
+          "run": 172.947881,
+          "queue": 6.546157
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 51.900197,
+          "queue": 6.412413
+        },
+        {
+          "name": "test 1/1",
+          "group": "test",
+          "status": "success",
+          "run": 72.286054,
+          "queue": 5.864438
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 63.646691,
+          "queue": 5.704965
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 8.971475,
+          "queue": 5.135659
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 35.334833,
+          "queue": 4.966439
+        }
+      ]
+    },
+    {
+      "id": 3135542704,
+      "ref": "refs/merge-requests/22/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135542704",
+      "wall": 277.662,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 16.060956,
+          "queue": 1.580851
+        },
+        {
+          "name": "e2e smoke 2/2",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 13.846534,
+          "queue": 3.727114
+        },
+        {
+          "name": "e2e smoke 1/2",
+          "group": "e2e smoke",
+          "status": "success",
+          "run": 17.832637,
+          "queue": 2.522375
+        },
+        {
+          "name": "deploy",
+          "group": "deploy",
+          "status": "success",
+          "run": 10.68467,
+          "queue": 3.086094
+        },
+        {
+          "name": "build apps 2/2",
+          "group": "build apps",
+          "status": "success",
+          "run": 125.275612,
+          "queue": 67.962361
+        },
+        {
+          "name": "build apps 1/2",
+          "group": "build apps",
+          "status": "success",
+          "run": 151.59504,
+          "queue": 65.14197
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 71.497422,
+          "queue": 61.467146
+        },
+        {
+          "name": "test 2/2",
+          "group": "test",
+          "status": "success",
+          "run": 60.232599,
+          "queue": 60.400332
+        },
+        {
+          "name": "test 1/2",
+          "group": "test",
+          "status": "success",
+          "run": 75.939568,
+          "queue": 57.442887
+        },
+        {
+          "name": "typecheck 1/1",
+          "group": "typecheck",
+          "status": "success",
+          "run": 73.818173,
+          "queue": 55.280901
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 3.987652,
+          "queue": 54.472472
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 19.796892,
+          "queue": 37.546364
+        }
+      ]
+    },
+    {
+      "id": 3135542786,
+      "ref": "refs/merge-requests/23/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135542786",
+      "wall": 564.118,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "cra:plan",
+          "group": "cra:plan",
+          "status": "success",
+          "run": 15.809047,
+          "queue": 0.180624
+        },
+        {
+          "name": "e2e affected 3/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 149.88309,
+          "queue": 3.78119
+        },
+        {
+          "name": "e2e affected 2/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 146.804005,
+          "queue": 2.992155
+        },
+        {
+          "name": "e2e affected 1/3",
+          "group": "e2e affected",
+          "status": "success",
+          "run": 180.698807,
+          "queue": 2.33989
+        },
+        {
+          "name": "deploy",
+          "group": "deploy",
+          "status": "success",
+          "run": 11.021257,
+          "queue": 1.299236
+        },
+        {
+          "name": "build apps 3/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 155.455286,
+          "queue": 187.855669
+        },
+        {
+          "name": "build apps 2/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 135.158239,
+          "queue": 179.783181
+        },
+        {
+          "name": "build apps 1/3",
+          "group": "build apps",
+          "status": "success",
+          "run": 161.171341,
+          "queue": 172.949048
+        },
+        {
+          "name": "build libs",
+          "group": "build libs",
+          "status": "success",
+          "run": 159.101264,
+          "queue": 163.973814
+        },
+        {
+          "name": "test 4/4",
+          "group": "test",
+          "status": "success",
+          "run": 87.591337,
+          "queue": 134.366239
+        },
+        {
+          "name": "test 3/4",
+          "group": "test",
+          "status": "success",
+          "run": 87.342268,
+          "queue": 133.680936
+        },
+        {
+          "name": "test 2/4",
+          "group": "test",
+          "status": "success",
+          "run": 80.068777,
+          "queue": 129.739762
+        },
+        {
+          "name": "test 1/4",
+          "group": "test",
+          "status": "success",
+          "run": 99.782756,
+          "queue": 121.299705
+        },
+        {
+          "name": "typecheck 3/3",
+          "group": "typecheck",
+          "status": "success",
+          "run": 86.671037,
+          "queue": 92.184941
+        },
+        {
+          "name": "typecheck 2/3",
+          "group": "typecheck",
+          "status": "success",
+          "run": 82.377694,
+          "queue": 80.162102
+        },
+        {
+          "name": "typecheck 1/3",
+          "group": "typecheck",
+          "status": "success",
+          "run": 94.452253,
+          "queue": 76.668695
+        },
+        {
+          "name": "secrets",
+          "group": "secrets",
+          "status": "success",
+          "run": 5.103191,
+          "queue": 73.696756
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 19.874874,
+          "queue": 70.843297
+        }
+      ]
+    }
+  ]
+}

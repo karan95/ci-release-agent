@@ -1,0 +1,203 @@
+{
+  "label": "BASELINE (before)",
+  "rows": [
+    {
+      "id": 3135334733,
+      "ref": "main",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135334733",
+      "wall": 2314.716,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "e2e",
+          "group": "e2e",
+          "status": "success",
+          "run": 447.268573,
+          "queue": 2.273049
+        },
+        {
+          "name": "deploy_preview",
+          "group": "deploy_preview",
+          "status": "success",
+          "run": 8.060893,
+          "queue": 2.851518
+        },
+        {
+          "name": "contract",
+          "group": "contract",
+          "status": "success",
+          "run": 148.823595,
+          "queue": 2.732311
+        },
+        {
+          "name": "build",
+          "group": "build",
+          "status": "success",
+          "run": 532.69565,
+          "queue": 2.813131
+        },
+        {
+          "name": "test",
+          "group": "test",
+          "status": "success",
+          "run": 544.653102,
+          "queue": 1.153001
+        },
+        {
+          "name": "typecheck",
+          "group": "typecheck",
+          "status": "success",
+          "run": 332.764874,
+          "queue": 3.172661
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 251.850789,
+          "queue": 1.998001
+        },
+        {
+          "name": "install",
+          "group": "install",
+          "status": "success",
+          "run": 17.599674,
+          "queue": 1.273156
+        }
+      ]
+    },
+    {
+      "id": 3135367945,
+      "ref": "refs/merge-requests/2/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135367945",
+      "wall": 2270.163,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "e2e",
+          "group": "e2e",
+          "status": "success",
+          "run": 446.584311,
+          "queue": 2.745414
+        },
+        {
+          "name": "deploy_preview",
+          "group": "deploy_preview",
+          "status": "success",
+          "run": 7.610751,
+          "queue": 3.120873
+        },
+        {
+          "name": "contract",
+          "group": "contract",
+          "status": "success",
+          "run": 148.299379,
+          "queue": 2.295578
+        },
+        {
+          "name": "build",
+          "group": "build",
+          "status": "success",
+          "run": 533.775196,
+          "queue": 2.605188
+        },
+        {
+          "name": "test",
+          "group": "test",
+          "status": "success",
+          "run": 506.348319,
+          "queue": 2.189609
+        },
+        {
+          "name": "typecheck",
+          "group": "typecheck",
+          "status": "success",
+          "run": 329.625876,
+          "queue": 3.238047
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 253.686948,
+          "queue": 1.44581
+        },
+        {
+          "name": "install",
+          "group": "install",
+          "status": "success",
+          "run": 12.008403,
+          "queue": 2.19503
+        }
+      ]
+    },
+    {
+      "id": 3135368289,
+      "ref": "refs/merge-requests/3/head",
+      "status": "success",
+      "url": "https://gitlab.com/your-group/acme-ui/-/pipelines/3135368289",
+      "wall": 2266.101,
+      "firstFailure": null,
+      "jobs": [
+        {
+          "name": "e2e",
+          "group": "e2e",
+          "status": "success",
+          "run": 445.638944,
+          "queue": 3.033689
+        },
+        {
+          "name": "deploy_preview",
+          "group": "deploy_preview",
+          "status": "success",
+          "run": 7.571608,
+          "queue": 2.582847
+        },
+        {
+          "name": "contract",
+          "group": "contract",
+          "status": "success",
+          "run": 148.799363,
+          "queue": 1.881444
+        },
+        {
+          "name": "build",
+          "group": "build",
+          "status": "success",
+          "run": 531.321248,
+          "queue": 1.993009
+        },
+        {
+          "name": "test",
+          "group": "test",
+          "status": "success",
+          "run": 506.797076,
+          "queue": 0.373023
+        },
+        {
+          "name": "typecheck",
+          "group": "typecheck",
+          "status": "success",
+          "run": 328.478421,
+          "queue": 0.369542
+        },
+        {
+          "name": "lint",
+          "group": "lint",
+          "status": "success",
+          "run": 253.514729,
+          "queue": 1.629724
+        },
+        {
+          "name": "install",
+          "group": "install",
+          "status": "success",
+          "run": 17.874966,
+          "queue": 1.999772
+        }
+      ]
+    }
+  ]
+}

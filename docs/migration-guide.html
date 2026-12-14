@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onboarding to ci-release-agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --sunk:#eef0ec; --fg:#1b2420; --muted:#5a6660; --line:#d9ddd7;
+  --accent:#0f7a5c; --accent-soft:#dcefe7; --warn:#9a5b00; --warn-soft:#fbeed6; --bad:#b3261e; --bad-soft:#f8dedb;
+  --code-bg:#17201c; --code-fg:#e3ece7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#171e1a; --sunk:#1d2621; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2c3832;
+  --accent:#4fc59b; --accent-soft:#163428; --warn:#e0a54a; --warn-soft:#3a2a10; --bad:#f08a80; --bad-soft:#3d1a17;
+  --code-bg:#0b100d; --code-fg:#dbe6e0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#171e1a; --sunk:#1d2621; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2c3832;
+  --accent:#4fc59b; --accent-soft:#163428; --warn:#e0a54a; --warn-soft:#3a2a10; --bad:#f08a80; --bad-soft:#3d1a17;
+  --code-bg:#0b100d; --code-fg:#dbe6e0; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:24px;align-self:start;font-size:13px}
+nav.toc .k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+nav.toc a{display:block;color:var(--muted);text-decoration:none;padding:4px 0 4px 10px;border-left:2px solid var(--line)}
+nav.toc a:hover{color:var(--fg);border-left-color:var(--accent)}
+main{min-width:0}
+header.hero{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:36px;line-height:1.15;margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:22px;margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;margin:24px 0 8px}
+p,li{max-width:70ch}
+.lede{font-size:17px;color:var(--muted);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:0}
+.fact b{display:block;font:600 20px var(--mono)}
+.fact span{font-size:12px;color:var(--muted)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.num{font:500 12px var(--mono);color:var(--muted);margin-right:8px}
+a{color:var(--accent)}
+code{font:13px var(--mono);background:var(--sunk);padding:1px 5px;border-radius:4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+.pill{display:inline-block;font:500 11px var(--mono);padding:1px 7px;border-radius:99px;white-space:nowrap}
+.ok{background:var(--accent-soft);color:var(--accent)}
+.no{background:var(--warn-soft);color:var(--warn)}
+.yes{color:var(--bad);font-weight:600}
+pre{position:relative;background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:14px 16px;overflow-x:auto;font:13px/1.55 var(--mono);margin:12px 0}
+pre .c{color:#8fa79b}
+.copy{position:absolute;top:8px;right:8px;font:500 11px var(--mono);background:#ffffff14;color:var(--code-fg);border:1px solid #ffffff2a;border-radius:5px;padding:3px 8px;cursor:pointer}
+.copy:hover{background:#ffffff26}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;font-size:14px}
+.note.ok{border-left-color:var(--accent);background:var(--accent-soft);color:var(--fg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.card h3{margin-top:0}
+.card ul{padding-left:18px;margin:0}
+/* readiness check */
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.check label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+select{font:14px var(--sans);padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
+#verdict{margin-top:8px;padding:12px 14px;border-radius:8px;font-size:14px}
+#verdict.go{background:var(--accent-soft)} #verdict.stop{background:var(--warn-soft)}
+#verdict ul{margin:6px 0 0;padding-left:18px}
+/* stages */
+.stages{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+details.stage{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+details.stage summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+details.stage summary::-webkit-details-marker{display:none}
+.sn{font:600 13px var(--mono);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line)}
+details.stage.done .sn{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.st b{display:block}
+.st span{font-size:13px;color:var(--muted)}
+.prog{font:12px var(--mono);color:var(--muted);white-space:nowrap}
+.sbody{padding:0 16px 16px 60px;font-size:14px}
+.sbody .exit{color:var(--muted);margin:8px 0}
+.tasks{list-style:none;padding:0;margin:8px 0}
+.tasks li{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.tasks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.tasks li.ticked span{color:var(--muted);text-decoration:line-through}
+.reset{font:12px var(--sans);background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:4px 10px;cursor:pointer;margin-top:8px}
+/* diagram */
+figure{margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto}
+figure svg{display:block;min-width:620px;width:100%;height:auto;color:var(--fg)}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px;max-width:none}
+/* filter */
+.filter{width:100%;max-width:420px;font:14px var(--sans);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}
+.muted{color:var(--muted)}
+footer{font-size:13px;color:var(--muted);padding-top:24px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav.toc{display:none}h1{font-size:28px}.sbody{padding-left:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="k">Contents</div>
+  <a href="#ready">1 · Can my repo onboard?</a>
+  <a href="#who">2 · Platform vs your team</a>
+  <a href="#doctor">3 · cra doctor</a>
+  <a href="#stages">4 · Stages + checklist</a>
+  <a href="#files">5 · Files to add</a>
+  <a href="#gitlab">6 · GitLab settings</a>
+  <a href="#vars">7 · Variables and scopes</a>
+  <a href="#lint">8 · Lint and format (optional)</a>
+  <a href="#supply">9 · Supply chain</a>
+  <a href="#rollback">10 · Rollback</a>
+  <a href="#trouble">11 · Troubleshooting</a>
+  <a href="#faq">12 · FAQ and RACI</a>
+  <a href="#ondemand">13 · Other versions and tools</a>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">fe-pipeline@1.5.0 · migration guide</div>
+  <h1>Onboarding your front-end repo to ci-release-agent</h1>
+  <p class="lede">The new pipeline is added through one include and one config file. It runs alongside your current pipeline until the results match, so it never blocks your work, your open MRs or your releases. You can undo every step by reverting one commit.</p>
+  <div class="note ok" style="margin-top:16px"><b>New to cra?</b> Read <a href="how-cra-works.html">How cra works</a> first. It's a visual, end-to-end tour of the architecture, how the planner decides, an example repo, before vs after, the cache, branches and the release path. It takes about 5 minutes. Platform team or reviewer? See <a href="architecture.html">Architecture</a> for the internals.</div>
+  <div class="facts">
+    <div class="fact"><b>~2 h</b><span>hands-on time for your team</span></div>
+    <div class="fact"><b>4–6 wk</b><span>calendar time, mostly shadow mode</span></div>
+    <div class="fact"><b>37.8 → 4.6 min</b><span>p50 MR time on acme-ui (49 projects)</span></div>
+    <div class="fact"><b>18.4 → 0.9 min</b><span>time to the first failure</span></div>
+  </div>
+</header>
+
+<section id="ready">
+  <h2><span class="num">01</span>Can my repo onboard today?</h2>
+  <p>Answer three questions to see whether your repo fits what's supported now. Anything marked <span class="pill no">designed</span> has a design but isn't built yet.</p>
+  <div class="check">
+    <label>Package manager<select id="q-pm"><option value="pnpm">pnpm</option><option value="npm">npm</option><option value="yarn">yarn</option></select></label>
+    <label>Monorepo tool<select id="q-graph"><option value="nx">Nx (package-based or integrated)</option><option value="turbo">Turborepo</option><option value="pnpm">pnpm workspaces only</option><option value="single">single app, no monorepo tool</option></select></label>
+    <label>CI<select id="q-ci"><option value="gitlab">GitLab CI, self-hosted runners</option><option value="github">GitHub Actions</option></select></label>
+  </div>
+  <div id="verdict" role="status" aria-live="polite"></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>Supported now</th><th>Not yet</th></tr></thead>
+    <tbody>
+      <tr><td>CI</td><td><span class="pill ok">built</span> GitLab CI, self-hosted runners</td><td><span class="pill no">designed</span> GitHub Actions emitter</td></tr>
+      <tr><td>Package manager</td><td><span class="pill ok">built</span> pnpm with a committed lockfile</td><td><span class="pill no">designed</span> npm, yarn (the config accepts them, but the pipeline installs with pnpm)</td></tr>
+      <tr><td>Graph</td><td><span class="pill ok">built</span> Nx, package-based or integrated</td><td><span class="pill no">designed</span> Turborepo, plain pnpm workspaces, single-app repos</td></tr>
+      <tr><td>Tasks</td><td><span class="pill ok">built</span> Any Nx target. Map names with <code>targets:</code></td><td>–</td></tr>
+      <tr><td>Apps</td><td><span class="pill ok">built</span> Micro-frontends with a host shell (composed preview), and plain apps</td><td>–</td></tr>
+      <tr><td>GitLab tier</td><td><span class="pill ok">built</span> Premium and Ultimate. The core pipeline works on Free</td><td><span class="pill no">designed</span> Free-tier fallbacks for merge trains, approvals and scan policies</td></tr>
+      <tr><td>Scanners</td><td><span class="pill ok">built</span> gitleaks secrets lane</td><td><span class="pill no">designed</span> SonarQube, Xray and Snyk side lanes</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note ok"><b>Versions:</b> Vite, Vitest, TypeScript, ESLint and Nx run at <b>whatever version your repo installs</b>. cra doesn't pin them. Only Node and the Playwright browsers come from the runner image. <a href="#ondemand">section 13</a> covers what to do when yours differ.</div>
+  <h3>Hard constraints</h3>
+  <ol>
+    <li><b>Playwright matches the image exactly</b>, because browser binaries are tied to the version. Today's image: Playwright 1.65.1. Otherwise see <a href="#ondemand">§13</a>.</li>
+    <li><b>Node major version matches the image.</b> Otherwise see <a href="#ondemand">§13</a>.</li>
+    <li><b>The lockfile is committed</b>, and <code>pnpm install --frozen-lockfile</code> passes on a clean clone.</li>
+    <li><b>No Nx Cloud</b> in <code>nx.json</code>. Builds never leave the network.</li>
+    <li><b>Every dependency is reachable through the internal registry.</b> CI has no internet access.</li>
+    <li><b>Tool-to-tool limits inside your repo still apply</b>, for example TypeScript 7 needs Nx and typescript-eslint versions that support it. These limits come from your tools, not from cra.</li>
+  </ol>
+</section>
+
+<section id="who">
+  <h2><span class="num">02</span>The platform team's part and yours</h2>
+  <div class="grid2">
+    <div class="card"><h3>Platform team, once per organisation</h3><ul>
+      <li>Runners with a tag: ~1 GB RAM per concurrent job, <code>request_concurrency = 4</code>. <b>cra gets its own tag during stages 1–2</b>, so it never queues your existing jobs</li>
+      <li>The pinned <code>cra-runner</code> image in the internal registry</li>
+      <li>Cacheiro (Nx remote cache): read-only and read-write tokens</li>
+      <li>A JFrog generic repo <b>for cra only</b> (e.g. <code>fe-cra-local</code>), not your existing one: read-only and publish tokens. Retention keeps every version an environment points at, plus 30 days (designed)</li>
+      <li><b>cra-only buckets</b> (e.g. <code>cra-previews</code>, <code>cra-envs</code>) and an edge, for previews and the dev, staging and prod environments. A lifecycle rule expires previews after 7 days</li>
+      <li>An internal npm proxy that resolves internal scopes only internally</li>
+      <li>The signing key pair: the private key stays in a protected variable or KMS</li>
+      <li>Published, immutable versions of the <code>fe-pipeline</code> component</li>
+    </ul></div>
+    <div class="card"><h3>Your team, once per repo</h3><ul>
+      <li>Run <code>cra doctor</code> and fix any ⛔</li>
+      <li>Add <code>release-agent.config.yml</code> and the public key</li>
+      <li>Add one <code>include:</code> in shadow mode</li>
+      <li>Set up protected branches, variables and environments in GitLab</li>
+      <li>Tag one <code>@smoke</code> e2e test per app</li>
+      <li>Choose your cutover dates, outside freezes</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="doctor">
+  <h2><span class="num">03</span>Readiness check: <code>cra doctor</code></h2>
+  <p><code>cra doctor</code> reads your repo and reports what blocks adoption and what to fix later. <b>It changes nothing</b>, needs no tokens, and never talks to GitLab, the cache or JFrog. You can run it before any other step.</p>
+  <div class="grid2">
+    <div class="card"><h3>What you need</h3><ul>
+      <li><b>Nothing installed in the repo.</b> <code>cra</code> ships inside the <code>cra-runner</code> image.</li>
+      <li><b>Docker</b>, plus pull access to <code>cra-runner</code> in the internal registry (or use the CI job option).</li>
+      <li><b>The internal npm proxy</b>, so <code>pnpm install</code> works. Doctor reads the Nx graph, which needs <code>node_modules</code>.</li>
+      <li><b>Config: optional.</b> It defaults to Nx, pnpm and the Free tier. Map <code>targets:</code> first if your task names differ.</li>
+    </ul></div>
+    <div class="card"><h3>What it costs</h3><ul>
+      <li>About <b>20 s</b> on acme-ui (49 projects, warm proxy)</li>
+      <li>Read-only: no tokens, no network calls except the install</li>
+      <li>Exit code <b>1</b> if anything is ⛔, otherwise 0, so it can gate CI</li>
+      <li><code>--out cra-doctor.md</code> saves the report; <code>--config</code> points at another config file</li>
+    </ul></div>
+  </div>
+  <h3>Option 1: run it locally with Docker</h3>
+<pre><code>cd your-repo
+docker run --rm -v "$PWD:/w" -w /w \
+  -e npm_config_registry=https://jfrog.internal.example/artifactory/api/npm/npm-remote/ \
+  cra-runner:1.5.0 sh -c 'pnpm install --frozen-lockfile --reporter=silent &amp;&amp; cra doctor --out cra-doctor.md'
+echo "exit code: $?"</code></pre>
+  <h3>Option 2: a one-off CI job</h3>
+<pre><code>cra:doctor:
+  image: cra-runner:1.5.0
+  tags: [&lt;your-runner-tag&gt;]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  allow_failure: true
+  script:
+    - pnpm install --frozen-lockfile --reporter=silent
+    - cra doctor --out cra-doctor.md
+  artifacts:
+    when: always
+    paths: [cra-doctor.md]</code></pre>
+  <p class="muted">Push it on a branch; it doesn't affect your other jobs. Keeping it is cheap, and it catches regressions such as someone adding Nx Cloud back.</p>
+
+  <h3>Reading the result</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Mark</th><th>Meaning</th><th>Exit</th><th>Do</th></tr></thead>
+    <tbody>
+      <tr><td>⛔</td><td>Blocks adoption: the pipeline would fail or break a security rule</td><td><b>1</b></td><td>Fix before stage 1</td></tr>
+      <tr><td>⚠️</td><td>Works, but slower, noisier or less safe</td><td>0</td><td>Plan the fix, mostly in stages 1–2</td></tr>
+      <tr><td>ℹ️</td><td>What was detected (workspace style, tier fallbacks)</td><td>0</td><td>Read it</td></tr>
+      <tr><td>✅</td><td>Passed</td><td>0</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <p>Real runs on acme-ui. Pick one to see its output:</p>
+  <div class="check" role="tablist" aria-label="Sample doctor runs" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+    <button class="reset" type="button" data-run="before" aria-selected="true">Before migration</button>
+    <button class="reset" type="button" data-run="blocked">With blockers</button>
+    <button class="reset" type="button" data-run="after">After migration</button>
+  </div>
+<pre id="run-before"><code># cra doctor
+⛔ 0  ⚠️ 4  ℹ️ 3  ✅ 15
+| ⚠️ | registry    | no internal registry configured          | set registry.npm or .npmrc
+| ⚠️ | CODEOWNERS  | present but every line commented out     | set real groups
+| ⚠️ | Renovate    | no Renovate config                       | group, schedule, cap PRs, release age
+| ⚠️ | local hooks | none                                     | lefthook pre-commit + pre-push affected
+| ℹ️ | component   | not adopted yet (no fe-pipeline include) | add the include in shadow mode first
+| ℹ️ | GitLab tier | free; active fallbacks: merge train → up-to-date (fast-forward or semi-linear merge, pipelines must succeed) + affected e2e on every MR; automatic revert designed, revert by hand today; …
+| ✅ | graph       | nx: 49 projects
+| ✅ | …           | 14 more passed
+**Ready** for stage 1 (shadow mode).        exit code: 0</code></pre>
+<pre id="run-blocked" hidden><code># cra doctor
+⛔ 3  ⚠️ 3  ℹ️ 2  ✅ 14
+| ⛔ | Nx Cloud         | nx.json has nxCloudId              | remove it; set "neverConnectToCloud": true
+| ⛔ | registry         | .npmrc points at a public registry | point it at the internal registry
+| ⛔ | component pinned | fe-pipeline@main is not a version  | pin a release, e.g. @1.4.0
+| ⚠️ | CODEOWNERS       | present but every line commented out
+| ⚠️ | Renovate         | no Renovate config
+| ⚠️ | local hooks      | none
+**Not ready**: fix the ⛔ items first.      exit code: 1</code></pre>
+<pre id="run-after" hidden><code># cra doctor
+⛔ 0  ⚠️ 1  ℹ️ 2  ✅ 19
+| ⚠️ | CODEOWNERS         | present but every line commented out | set real groups
+| ℹ️ | Nx workspace style | package-based (default)
+| ℹ️ | GitLab tier        | ultimate; active fallbacks: none
+| ✅ | component pinned   | fe-pipeline@1.5.0
+| ✅ | registry           | config: npm-proxy (internal)
+| ✅ | e2e smoke tags     | 9/9 spec files have @smoke
+| ✅ | …                  | 16 more passed
+**Ready** for stage 1 (shadow mode).        exit code: 0</code></pre>
+
+  <h3>Every check</h3>
+  <input class="filter" id="dfilter" type="search" placeholder="Filter checks, e.g. registry, tags" aria-label="Filter doctor checks">
+  <div class="tbl"><table id="dtable">
+    <thead><tr><th>Check</th><th>⛔ when</th><th>⚠️ when</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>lockfile</td><td>No lockfile committed</td><td>–</td><td>Commit it</td></tr>
+      <tr><td>graph</td><td>Nx finds no projects, or fails</td><td>–</td><td><code>pnpm install</code>; check the workspace config</td></tr>
+      <tr><td>target typecheck / test / build</td><td>No project has the target</td><td>–</td><td>Map the name in <code>targets:</code></td></tr>
+      <tr><td>Nx Cloud</td><td><code>nx.json</code> has a cloud id, token or runner</td><td><code>neverConnectToCloud</code> not set</td><td>Remove it; set <code>"neverConnectToCloud": true</code></td></tr>
+      <tr><td>registry</td><td><code>.npmrc</code> points at a public registry</td><td>No registry configured</td><td>Use the internal registry</td></tr>
+      <tr><td>component pinned</td><td>Include uses a branch (<code>@main</code>)</td><td>–</td><td>Pin a release (ℹ️ if not adopted yet)</td></tr>
+      <tr><td>boundaries graph</td><td>Script doesn't build the Nx graph first</td><td>No boundaries script</td><td><code>nx show projects &gt; /dev/null &amp;&amp;</code> first</td></tr>
+      <tr><td>cacheable targets</td><td>–</td><td>build, test or typecheck not cached</td><td><code>cache: true</code> plus outputs</td></tr>
+      <tr><td>toolchain pinned</td><td>–</td><td>No <code>packageManager</code></td><td><code>"packageManager": "pnpm@&lt;exact&gt;"</code></td></tr>
+      <tr><td>install scripts</td><td>–</td><td>No <code>allowBuilds</code> or <code>onlyBuiltDependencies</code></td><td>Add an allow-list</td></tr>
+      <tr><td>release age</td><td>–</td><td>No <code>minimumReleaseAge</code></td><td><code>minimumReleaseAge: 4320</code></td></tr>
+      <tr><td>boundary tags</td><td>–</td><td>Projects without <code>type:*</code></td><td>Tag <code>type:app|lib</code>, <code>scope:&lt;team&gt;</code></td></tr>
+      <tr><td>e2e smoke tags</td><td>–</td><td>No <code>@smoke</code> tests</td><td>One fast test per app</td></tr>
+      <tr><td>CODEOWNERS</td><td>–</td><td>Missing, commented out, or not covering CI files</td><td>Real groups; security owns CI files</td></tr>
+      <tr><td>Prettier plugins</td><td>–</td><td>Plugins in use</td><td>Keep Prettier for now</td></tr>
+      <tr><td>Oxfmt parity / print width</td><td>–</td><td><code>sortPackageJson</code> on, or no <code>printWidth</code></td><td>Set both</td></tr>
+      <tr><td>Renovate</td><td>–</td><td>No config</td><td>Group, schedule, cap, release age</td></tr>
+      <tr><td>local hooks</td><td>–</td><td>No lefthook or husky</td><td>lefthook pre-commit and pre-push</td></tr>
+      <tr><td>Nx workspace style</td><td colspan="2">ℹ️ package-based or integrated</td><td>Both work</td></tr>
+      <tr><td>GitLab tier</td><td colspan="2">ℹ️ lists the fallbacks for your tier</td><td>Set <code>gitlab.tier</code> to match</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Not checked yet. Check these by hand:</b> Node and Playwright match the image · your runner tag exists · <code>main</code> and <code>release/*</code> are protected · variables have the right scopes · <code>prod</code> is a protected environment. These are planned for doctor; most need the GitLab API or the image's version labels.</div>
+
+  <h3>Next steps</h3>
+  <ol>
+    <li><b>Any ⛔?</b> Fix each one in its own small MR (all are safe on your current pipeline), then run doctor again until there are none.</li>
+    <li><b>Do the by-hand checks.</b> If Node or Playwright don't match, ask the platform team for an image (<a href="#ondemand">other versions</a>).</li>
+    <li><b>Save the report.</b> Attach <code>cra-doctor.md</code> to your onboarding issue as your starting point.</li>
+    <li><b>Sort the ⚠️ items into stages.</b> Registry, release age and install scripts go before or during shadow. Tags, CODEOWNERS and hooks go during shadow. Lint and format moves are optional.</li>
+    <li><b>Go to stage 1:</b> add the config file and the shadow include. The ℹ️ "not adopted yet" line becomes ✅ "component pinned".</li>
+    <li><b>Run doctor again before every stage change.</b> It takes 20 seconds and should never get worse.</li>
+  </ol>
+</section>
+
+<section id="stages">
+  <h2><span class="num">04</span>Stages, with a checklist</h2>
+  <p>Tick the items as you go. Your progress is saved in this browser only. Each stage lists when to move on and how to undo it.</p>
+  <div class="stages" id="stage-list"></div>
+  <button class="reset" id="reset" type="button">Clear my checklist</button>
+  <div class="note"><b>Rules that keep this safe.</b> The new setup is additive. Existing release branches keep the old pipeline; in cra, release branches are only for hotfixes. Artifact names don't change. Never cut over during a freeze. <b>Prod access comes last:</b> in shadow, only protected <code>main</code> writes the cache, and it publishes only into cra's own repo and buckets, which serve no users. Staging and prod come after the results match. <b>cra uses its own storage</b> until stage 5, so your existing JFrog repo and buckets see no extra load.</div>
+</section>
+
+<section id="files">
+  <h2><span class="num">05</span>Files to add</h2>
+  <h3><code>.gitlab-ci.yml</code>: add these lines; don't replace anything</h3>
+<pre><code>include:
+  - component: $CI_SERVER_FQDN/&lt;group&gt;/ci-release-agent/fe-pipeline@1.5.0   <span class="c"># always pin a version</span>
+    inputs:
+      runner-tag: &lt;your-runner-tag&gt;
+      allow-failure: true        <span class="c"># shadow: never blocks a merge</span></code></pre>
+  <p class="muted">The jobs are named <code>cra:*</code> and use the <code>.pre</code>, <code>test</code> and <code>.post</code> stages. If you define your own <code>stages:</code>, keep <code>test</code>. If your file has its own <code>workflow:</code> rules, check that they still allow MR, <code>main</code>, <code>release/*</code> (hotfixes), scheduled pipelines and release-candidate runs started with <code>CRA_CANDIDATE=1</code>. <b>If it has none, read the known issues below first.</b></p>
+  <h3><code>release-agent.config.yml</code>: list only what differs from the defaults</h3>
+<pre><code>version: 1
+apps:
+  shell: '@acme/shell'            <span class="c"># host app, if you have one</span>
+  metadataFile: acme.mfe.json     <span class="c"># marks a micro-frontend and its route</span>
+cache:
+  url: https://cacheiro.internal.example
+deploy:
+  endpoint: https://s3.internal.example
+  publicBaseUrl: https://edge.internal.example
+  previewBucket: cra-previews     <span class="c"># cra-only buckets</span>
+  envBucket: cra-envs
+artifacts:
+  url: https://jfrog.internal.example
+  repo: fe-cra-local              <span class="c"># cra-only repo, not your existing one</span>
+signing:
+  publicKeyFile: cra-signing.pub.pem   <span class="c"># commit the PUBLIC key only</span>
+registry:
+  npm: https://jfrog.internal.example/artifactory/api/npm/npm-remote/
+  internalScopes: ['@yourscope']
+gitlab:
+  tier: ultimate                  <span class="c"># free | premium | ultimate → picks fallbacks</span></code></pre>
+  <p class="muted">If your task names differ, map them: <code>targets: { test: test:ci, build: build:prod }</code>. With a merge train, MRs run the <code>@smoke</code> e2e tests by default and higher-risk MRs run more; without a train (GitLab Free), every MR runs the affected suites in full.</p>
+  <h3 id="known">Known issues in cra 1.3.2 to 1.4.1, with workarounds</h3>
+  <p>Two things in the component (1.3.2 to 1.4.1) can affect your existing pipeline. The fixes are specified (SPEC-006 R-3, R-18) and not built yet. Until then, add the workarounds to your <code>.gitlab-ci.yml</code>: a job you define with the same name <b>merges with</b> the component's job, and your keys win.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Issue</th><th>Effect</th><th>Workaround</th></tr></thead>
+    <tbody>
+      <tr><td><code>allow-failure</code> applies to <code>cra:run</code> only, not <code>cra:plan</code></td><td>If <code>cra:plan</code> fails (config typo, image pull), the whole pipeline fails. With "Pipelines must succeed" on, the MR is blocked, even in shadow</td><td><code>cra:plan: { allow_failure: true }</code> during stages 1–2</td></tr>
+      <tr><td>The component defines <code>workflow:</code> rules</td><td>If your file has <b>no</b> <code>workflow:</code> block, the component's rules become yours: <b>tag pipelines and plain branch pipelines stop</b>. If you have your own block, yours wins</td><td>Add your own <code>workflow:</code> block that keeps today's pipelines, and keep cra off tags (below)</td></tr>
+      <tr><td>(1.3.2 to 1.4.1) Shadow <code>main</code> pipelines show manual promote and rollback jobs. From 1.5.0 main has only <code>rollback prod</code>; promote jobs appear only in a release candidate pipeline</td><td>They act on cra's own buckets, which serve no users, but they're confusing</td><td>Don't press them before stage 5, and don't start a release candidate before then</td></tr>
+    </tbody>
+  </table></div>
+<pre><code><span class="c"># Only if your .gitlab-ci.yml has no workflow: block today. Keeps MR, branch, tag and schedule pipelines.</span>
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH &amp;&amp; $CI_OPEN_MERGE_REQUESTS
+      when: never                      <span class="c"># no duplicate branch pipeline while an MR is open</span>
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+
+cra:plan:
+  allow_failure: true                  <span class="c"># stages 1–2</span>
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never                      <span class="c"># cra doesn't run on tags</span>
+    - when: on_success
+cra:run:
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - when: on_success</code></pre>
+</section>
+
+<section id="gitlab">
+  <h2><span class="num">06</span>GitLab settings</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Where</th><th>Setting</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Repository → Protected branches</td><td>Protect <b><code>main</code></b> and <b><code>release/*</code></b></td><td>Publish and sign tokens are protected. An unprotected release branch gets a 401 (seen in a test run)</td></tr>
+      <tr><td>CI/CD → General pipelines</td><td>Turn <b>Auto-cancel redundant pipelines</b> on</td><td>A newer push cancels the older MR pipeline</td></tr>
+      <tr><td>CI/CD → Variables</td><td>Turn <b>"Protected variables and runners in MR pipelines"</b> off</td><td>MR pipelines must never see protected tokens</td></tr>
+      <tr><td>CI/CD → Runners</td><td>Enable your runner tag</td><td>Jobs need a runner with that tag</td></tr>
+      <tr><td>Merge requests</td><td>Stage 3: <b>Pipelines must succeed</b>. Stage 4: merged results and merge trains (Premium; on Free, merge method fast-forward), set to match your <a href="#safety">merge safety profile</a></td><td>Makes the new pipeline the gate</td></tr>
+      <tr><td>Environments → Protected</td><td>Stage 5: protect <code>prod</code> and add approvers (Premium+)</td><td>Only approved people can promote, and the promote job exists only after the evidence step passed</td></tr>
+    </tbody>
+  </table></div>
+  <h3>First run order</h3>
+  <ol>
+    <li>Add the stage 1 variables (<a href="#vars">§07</a>), then merge the shadow include <b>with the <a href="#known">known-issue workarounds</a></b>.</li>
+    <li>Let one <code>main</code> pipeline finish. It fills the cache and publishes to cra's <code>dev</code>. Until then, MRs miss the cache and previews show "no dev version for X".</li>
+    <li>Open one MR. You should see <code>cra:plan</code>, a child pipeline and the <code>cra:report</code> comment, with cache hits.</li>
+    <li>Stage 5: start a release candidate: <i>Build → Pipelines → Run pipeline</i> on <code>main</code> with the variable <code>CRA_CANDIDATE=1</code> (a schedule or the API work too). It builds nothing. It promotes what dev runs to staging, runs the full e2e there with the Nx cache off, and a <code>record evidence</code> job writes signed evidence. Then <code>promote prod</code> is a manual ▶ that is refused without it. With no e2e project there is no evidence and no prod job; <code>cra doctor</code> says so. <code>release/&lt;x&gt;</code> is only for a hotfix.</li>
+  </ol>
+  <h3 id="load">Storage, load and speed during migration</h3>
+  <div class="grid2">
+    <div class="card"><h3>Where cra writes, and how much</h3><ul>
+      <li>Only to its own JFrog repo and buckets. Your existing ones and anything users see are untouched until stage 5.</li>
+      <li>MRs never publish to JFrog; only <code>main</code> and hotfix release branches do, once per change.</li>
+      <li>An MR preview uploads only the apps it changed; every other app points at dev's version.</li>
+      <li>Nothing is rebuilt per environment, and cache hits skip unchanged projects.</li>
+      <li>During stages 1–2 both pipelines run, so total load is roughly double. That's why cra gets its own storage and runner tag.</li>
+    </ul></div>
+    <div class="card"><h3>Will MRs get slower? Will cra block a merge?</h3>
+      <div class="tbl" style="margin:0"><table>
+      <thead><tr><th>Stage</th><th>Your MR</th><th>Blocks?</th></tr></thead>
+      <tbody>
+        <tr><td>1–2</td><td>Unchanged, with cra on its own runner tag</td><td>No ("passed with warnings")</td></tr>
+        <tr><td>3</td><td>Much faster: old MR jobs become manual (acme-ui p50 37.8 → 4.6 min)</td><td>Yes, cra is the gate</td></tr>
+        <tr><td>4+</td><td>Fast; the merge train or rebase-before-merge adds waiting at busy times</td><td>Yes</td></tr>
+      </tbody></table></div>
+      <p class="muted">Step back at any time with <code>allow-failure: true</code>.</p></div>
+  </div>
+  <h3 id="safety">Choose a merge safety profile <span class="pill no">designed · ADR-0025</span></h3>
+  <p>Pick one in stage 4, when you turn on merge trains. It decides how strict the train is and what happens when main goes red. <code>balanced</code> is what acme-ui runs today. The config accepts these keys, but they have no effect yet.</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>strict (security-critical)</th><th>balanced (default)</th><th>throughput</th></tr></thead>
+    <tbody>
+      <tr><td>Good for</td><td>Products where a bad commit on main is a security incident</td><td>Most teams</td><td>Low-risk internal tools</td></tr>
+      <tr><td>Gate</td><td>Train on <code>main</code> and <code>release/*</code></td><td>Train on <code>main</code></td><td>Merged results + fast-revert (Premium). Free: see below</td></tr>
+      <tr><td>e2e / scans in a car</td><td>Affected full suites · all scans blocking</td><td>Affected · gitleaks + Xray blocking</td><td>Smoke · advisory</td></tr>
+      <tr><td>Skip the train</td><td>Off (break-glass: 2 approvers, audited)</td><td>Maintainers, audited</td><td>Allowed</td></tr>
+      <tr><td>Max parallel cars</td><td>4</td><td>8</td><td>20</td></tr>
+      <tr><td>Red main after one retry</td><td>Stop the line + <b>auto-revert</b></td><td>Revert MR opened, a person merges</td><td>Notice on open MRs</td></tr>
+    </tbody>
+  </table></div>
+<pre><code>mergeStrategy: merge-train
+mergeTrain: { profile: strict }
+fastRevert: { mode: auto-revert, retries: 1 }   # notify | revert-mr | auto-revert</code></pre>
+  <div class="note ok"><b>What "rollback when main fails" means.</b> A red main never publishes anything: publish waits for every check. So cra reverts the <i>code</i>. It retries each failed job once, then opens a revert MR, tests it against current main and, with <code>auto-revert</code>, merges it. Meanwhile new train cars wait. If the failure came after the dev release, dev goes back to its previous manifest. <b>Prod is never changed by a main failure.</b> cra doesn't auto-revert a security fix, a conflicting revert, or a failure that looks like infrastructure. It pages the owners instead.</div>
+  <h3>No merge train (GitLab Free): what applies today</h3>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>What happens</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Gate</td><td>Merge method fast-forward (or semi-linear) + "Pipelines must succeed" + squash: an MR can only merge if it contains the latest main</td><td>Project settings (doctor check designed)</td></tr>
+      <tr><td>e2e</td><td>Every MR runs <b>affected</b> e2e, not smoke: there is no train after it</td><td>Built (1.4.0)</td></tr>
+      <tr><td>main</td><td>No e2e: the up-to-date MR tested this exact tree</td><td>Built</td></tr>
+      <tr><td>Red main</td><td>Publishes nothing. Revert the MR by hand (Revert button)</td><td>Built (manual)</td></tr>
+      <tr><td>Automatic revert</td><td>Retry once, find the MR by its commit, open and auto-merge a <code>cra::revert</code> MR; <code>cra:main-guard</code> stops new merges</td><td>Designed (ADR-0025 decision 3, ~1–2 weeks)</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>If GitLab Premium is available, use the merge train.</b> It's the recommended gate, and the profiles above assume it.</p>
+
+</section>
+
+<section id="vars">
+  <h2><span class="num">07</span>Variables and environment scopes</h2>
+  <p>GitLab can store the <b>same key more than once with different environment scopes</b>, and each job sees only the most specific match for its environment. That's how the signing key and the write tokens stay out of every job that runs your repo's code.</p>
+  <figure>
+    <svg viewBox="0 0 760 300" role="img" aria-label="Write tokens and the signing key reach only the publish and sign jobs; every job that runs repo code gets read-only tokens">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+      <g font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">
+        <text x="20" y="24" font-weight="600">Variables (scope)</text>
+        <text x="470" y="24" font-weight="600">Jobs (environment)</text>
+        <g fill="none" stroke="currentColor" stroke-opacity=".35">
+          <rect x="20" y="40" width="280" height="34" rx="6"/><rect x="20" y="86" width="280" height="34" rx="6"/>
+          <rect x="20" y="148" width="280" height="34" rx="6" stroke="#0f7a5c" stroke-opacity="1"/>
+          <rect x="20" y="194" width="280" height="34" rx="6" stroke="#0f7a5c" stroke-opacity="1"/>
+          <rect x="20" y="240" width="280" height="34" rx="6" stroke="#0f7a5c" stroke-opacity="1"/>
+          <rect x="470" y="40" width="270" height="80" rx="6"/>
+          <rect x="470" y="148" width="270" height="34" rx="6" stroke="#0f7a5c" stroke-opacity="1"/>
+          <rect x="470" y="194" width="270" height="80" rx="6" stroke="#0f7a5c" stroke-opacity="1"/>
+        </g>
+        <text x="32" y="62">CACHE_TOKEN_RO · JFROG ro  (*)</text>
+        <text x="32" y="108">GITLAB_TOKEN  (cra/report)</text>
+        <text x="32" y="170">JFROG publish  (cra/publish)</text>
+        <text x="32" y="216">JFROG publish  (cra/sign)</text>
+        <text x="32" y="262">SIGNING_KEY_B64  (cra/sign)</text>
+        <text x="482" y="62">lint · typecheck · test · build</text>
+        <text x="482" y="80">e2e · release · promote · rollback</text>
+        <text x="482" y="98" fill-opacity=".7">runs repo code → read-only</text>
+        <text x="482" y="170">publish  (repo build output)</text>
+        <text x="482" y="216">sign · evidence  (no repo code)</text>
+        <text x="482" y="236" fill-opacity=".7">key guard: fails if the key</text>
+        <text x="482" y="252" fill-opacity=".7">is visible anywhere else</text>
+        <g stroke="currentColor" stroke-width="1.3" fill="none" marker-end="url(#ah)">
+          <line x1="300" y1="57" x2="466" y2="70"/>
+          <line x1="300" y1="103" x2="466" y2="104" stroke-dasharray="4 3"/>
+          <line x1="300" y1="165" x2="466" y2="165"/>
+          <line x1="300" y1="211" x2="466" y2="220"/>
+          <line x1="300" y1="257" x2="466" y2="244"/>
+        </g>
+        <text x="330" y="96" font-size="11" fill-opacity=".7">cra:report only</text>
+      </g>
+    </svg>
+    <figcaption>Write tokens and the signing key (green) reach only the <code>publish</code> and <code>sign</code> jobs. Every job that runs repo code gets read-only tokens. In the acme-ui run, MR jobs made 46 read-only reads and no writes.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Key</th><th>Value</th><th>Protected</th><th>Scope</th><th>Stage</th><th>Used by</th></tr></thead>
+    <tbody>
+      <tr><td><code>CRA_CACHE_TOKEN_RO</code></td><td>cache read-only</td><td>no</td><td><code>*</code></td><td>1</td><td>every job</td></tr>
+      <tr><td><code>CRA_GITLAB_TOKEN</code></td><td>Reporter project token, <code>api</code></td><td>no</td><td><code>cra/report</code></td><td>1</td><td>MR comment only</td></tr>
+      <tr><td><code>S3_ACCESS_KEY</code> / <code>S3_SECRET_KEY</code></td><td>storage keys</td><td>no</td><td><code>*</code></td><td>1</td><td>previews and deploys</td></tr>
+      <tr><td><code>CRA_CACHE_TOKEN_RW</code></td><td>cache read-write</td><td class="yes">yes</td><td><code>*</code></td><td>1</td><td><code>main</code> only</td></tr>
+      <tr><td><code>CRA_JFROG_TOKEN</code></td><td><b>publish</b> token</td><td class="yes">yes</td><td><code>cra/publish</code></td><td>1</td><td>publish</td></tr>
+      <tr><td><code>CRA_JFROG_TOKEN</code></td><td><b>publish</b> token</td><td class="yes">yes</td><td><code>cra/sign</code></td><td>1</td><td>sign (uploads signatures), record evidence</td></tr>
+      <tr><td><code>CRA_JFROG_TOKEN</code></td><td><b>read-only</b> token</td><td class="yes">yes</td><td><code>*</code></td><td>1</td><td>release, promote, rollback</td></tr>
+      <tr><td><code>CRA_SIGNING_KEY_B64</code></td><td>base64 PEM private key</td><td class="yes">yes</td><td><code>cra/sign</code></td><td>1</td><td>sign and record evidence only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Mask every value. GitLab only masks values of 8 characters or more.</p>
+  <div class="note"><b>Known gap in the POC.</b> One S3 key pair writes both previews and the environments. In production, split them: preview credentials for MRs, and environment-write credentials as protected variables.</div>
+</section>
+
+<section id="lint">
+  <h2><span class="num">08</span>Lint and format (optional, three reversible MRs)</h2>
+  <ol>
+    <li><b>Add Oxlint next to ESLint.</b> <code>pnpm dlx @oxlint/migrate</code> creates the config, and <code>eslint-plugin-oxlint</code> turns off the ESLint rules Oxlint covers. Both run, and nothing is reformatted.</li>
+    <li><b>Shrink ESLint</b> to a small pass: module boundaries, security sinks, and type-aware rules while you're on TS &lt; 7. Compare the findings for a week.</li>
+    <li><b>Move from Prettier to Oxfmt</b> in a quiet window. Run <code>pnpm dlx oxfmt --migrate prettier</code>, then set <code>"sortPackageJson": false</code> and an explicit <code>printWidth</code>. Land any reformatting in one commit and add its SHA to <code>.git-blame-ignore-revs</code>. Skip this step if <code>cra doctor</code> lists Prettier plugins.</li>
+  </ol>
+  <p class="muted">The boundaries script must build the graph first: <code>nx show projects &gt; /dev/null &amp;&amp; eslint …</code>. Without it, the Nx rule silently skips. Package-based and integrated Nx both work, and you never have to switch styles to adopt.</p>
+</section>
+
+<section id="supply">
+  <h2><span class="num">09</span>Supply chain and local hooks</h2>
+  <ul>
+    <li>Point <code>.npmrc</code> and <code>registry.npm</code> at the internal registry. Internal scopes resolve only internally.</li>
+    <li>In <code>pnpm-workspace.yaml</code>, set <code>minimumReleaseAge: 4320</code> (3 days) and an <code>allowBuilds</code> list for install scripts.</li>
+    <li>Pin <code>packageManager</code> and the Node version.</li>
+    <li>Use lefthook. Pre-commit runs on staged files (Oxlint, Oxfmt, gitleaks) in ≤ 5 s. Pre-push runs affected typecheck and tests in ≤ 60 s. CI is still the gate.</li>
+  </ul>
+</section>
+
+<section id="rollback">
+  <h2><span class="num">10</span>Rollback, at any stage</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>You want to</th><th>Do</th></tr></thead>
+    <tbody>
+      <tr><td>Stop the new pipeline entirely</td><td>Revert the commit that added the include</td></tr>
+      <tr><td>Keep it, but never block</td><td><code>allow-failure: true</code></td></tr>
+      <tr><td>Skip a stage for now</td><td><code>stages: { e2e: { enabled: false } }</code> (the plan records it)</td></tr>
+      <tr><td>Force everything to run once</td><td>Add the MR label <code>ci::full</code></td></tr>
+      <tr><td>Raise e2e coverage for everyone</td><td><code>e2e: { mr: affected }</code>, in one commit</td></tr>
+      <tr><td>More e2e on one MR</td><td>Add the label <code>e2e::full</code> (every affected suite), or click ▶ <code>e2e full (on demand)</code></td></tr>
+      <tr><td>Roll back prod</td><td>Click ▶ <code>rollback prod (undo last change)</code></td></tr>
+      <tr><td>Undo a merge that broke main</td><td>Designed (<a href="#safety">ADR-0025</a>): cra retries, then reverts it for you. Today: <code>git revert</code> the merge commit in a new MR</td></tr>
+      <tr><td>Upgrade or downgrade cra</td><td>Change the version in the <code>component:</code> line and the <code>image</code> input in one MR. That MR runs a full plan</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="trouble">
+  <h2><span class="num">11</span>Troubleshooting</h2>
+  <p>We hit every one of these while migrating acme-ui. Type to filter.</p>
+  <input class="filter" id="tfilter" type="search" placeholder="e.g. 401, cache, 137, skipped" aria-label="Filter troubleshooting">
+  <div class="tbl"><table id="ttable">
+    <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>My project's job was skipped</td><td>Your diff doesn't affect it</td><td>Read the <code>cra:plan</code> log (mode, reasons, affected). Add <code>implicitDependencies</code> if Nx misses a link</td></tr>
+      <tr><td>Everything ran (mode: full)</td><td>A global input changed (lockfile, CI files, root config), or the base commit wasn't found</td><td>Expected and safe. The log prints the reason</td></tr>
+      <tr><td>Child pipeline is empty, or shows a rules error</td><td>Child jobs without <code>rules:</code></td><td>Every child job needs explicit rules. The generator adds them</td></tr>
+      <tr><td>Cache misses on every MR</td><td>No <code>main</code> run has written the cache yet, or RW isn't protected</td><td>Let one <code>main</code> pipeline finish, then check that <code>CRA_CACHE_TOKEN_RW</code> is protected</td></tr>
+      <tr><td>403 from the cache in MR logs</td><td>Expected: MRs only read</td><td>Nothing to do</td></tr>
+      <tr><td>"remote cache unreachable … continuing with local cache only"</td><td>Cacheiro is down</td><td>Expected: the job still passes, just slower</td></tr>
+      <tr><td>Publish: 401 "is this branch protected?"</td><td>Unprotected release (hotfix) branch, so no tokens</td><td>Protect <code>release/*</code></td></tr>
+      <tr><td>"…is visible to a job that runs repo code"</td><td>The signing key is scoped too widely</td><td>Scope <code>CRA_SIGNING_KEY_B64</code> to <code>cra/sign</code> only</td></tr>
+      <tr><td>Jobs killed with exit 137</td><td>The runner is out of memory</td><td>Allow ~1 GB per concurrent job. Lower <code>concurrent</code> or add memory</td></tr>
+      <tr><td>Jobs wait a long time to start</td><td><code>request_concurrency = 1</code> with long polling</td><td>Set <code>request_concurrency = 4</code></td></tr>
+      <tr><td>Tests time out only in CI</td><td>Vitest's default 5 s timeout on a busy runner</td><td><code>testTimeout: 30_000</code></td></tr>
+      <tr><td><code>ERR_PNPM_IGNORED_BUILDS</code></td><td>pnpm 11 blocks install scripts</td><td>Add the package to <code>allowBuilds</code></td></tr>
+      <tr><td>Install refuses a new version</td><td><code>minimumReleaseAge</code> is 3 days</td><td>Wait, or pin the previous version</td></tr>
+      <tr><td>Oxfmt reorders package.json</td><td>Oxfmt sorts keys by default</td><td><code>"sortPackageJson": false</code></td></tr>
+      <tr><td>Boundary lint passes but shouldn't</td><td>No Nx graph was built first</td><td>Prefix with <code>nx show projects &gt; /dev/null &amp;&amp;</code></td></tr>
+      <tr><td>Preview says "no dev version for X"</td><td><code>dev</code> has never been published</td><td>Run one <code>main</code> pipeline (stage 4)</td></tr>
+      <tr><td>Promote prod is skipped</td><td>It depended on a manual job that never ran</td><td>Fixed in 1.2.0. Upgrade the pinned version</td></tr>
+      <tr><td>Promote says "REFUSED: …"</td><td>Unsigned, tampered with, or built on an unprotected ref</td><td>By design. Fix the source; never bypass the check</td></tr>
+      <tr><td>Promote prod says <code>no-evidence</code>, <code>composition-mismatch</code> or <code>signature-invalid</code></td><td>No signed passing full-e2e record for exactly this set, staging moved after the test, or the record was altered</td><td>By design (ADR-0027). Run a new release candidate and promote after it passes</td></tr>
+      <tr><td>There is no <code>promote prod</code> job</td><td>No e2e project, e2e disabled, or the pipeline is not a release candidate or hotfix</td><td>Start a release candidate (<code>CRA_CANDIDATE=1</code>). <code>cra doctor</code> reports the "release candidate" finding</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" id="tnone" hidden>Nothing matches. Ask in <code>#ci-release-agent</code>.</p>
+</section>
+
+<section id="faq">
+  <h2><span class="num">12</span>FAQ and who does what</h2>
+  <div class="grid2">
+    <div class="card"><h3>FAQ</h3><ul>
+      <li><b>Will MRs get slower in shadow mode?</b> Not with cra on its own runner tag. After stage 3 they get much faster (<a href="#load">details</a>).</li>
+      <li><b>Will a failing cra job block my merge?</b> Not in stages 0–2 (with the <a href="#known">workaround</a> for <code>cra:plan</code>). From stage 3 it's the gate.</li>
+      <li><b>Does cra use our existing JFrog repo and buckets?</b> No. It gets its own until stage 5, so the old ones see no extra load.</li>
+      <li><b>Do we have to use Oxlint and Oxfmt?</b> No. Nx is required for now. Other tools can be added on request (<a href="#ondemand">§13</a>).</li>
+      <li><b>Where do our code and data go?</b> Nowhere outside the network: no SaaS cache and no telemetry.</li>
+      <li><b>What if the planner is wrong?</b> When it isn't sure, it runs everything. A nightly full run checks that nothing was missed (designed).</li>
+      <li><b>Can MRs poison the cache?</b> No. MRs only read, and existing keys are never overwritten.</li>
+    </ul></div>
+    <div class="card"><h3>RACI</h3>
+      <p class="muted">R = does the work, A = accountable, C = consulted, I = informed</p>
+      <div class="tbl" style="margin:0"><table>
+      <thead><tr><th>Activity</th><th>Team</th><th>Platform</th><th>Security</th></tr></thead>
+      <tbody>
+        <tr><td>Stages 0–3 in the repo</td><td><b>R/A</b></td><td>C</td><td>I</td></tr>
+        <tr><td>Runners, cache, registry, image</td><td>I</td><td><b>R/A</b></td><td>C</td></tr>
+        <tr><td>Keys, protected variables, scans</td><td>I</td><td>R</td><td><b>A</b></td></tr>
+        <tr><td>Cutover date</td><td><b>A</b></td><td>C</td><td>I</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="ondemand">
+  <h2><span class="num">13</span>Other versions and other tools <span class="pill no">designed</span></h2>
+  <p>This section is design only, from ADR-0024. Nothing here is built except the <code>image</code> input. Until your stack is supported, your repo stays on its current pipeline. You never have to change tools to adopt.</p>
+  <figure>
+    <svg viewBox="0 0 760 210" role="img" aria-label="Only Node and the Playwright browsers are pinned by the runner image; every other tool version comes from the repo's own lockfile">
+      <g font-family="IBM Plex Mono, monospace" font-size="12" fill="currentColor">
+        <text x="20" y="24" font-weight="600">Pinned by the runner image</text>
+        <text x="400" y="24" font-weight="600">Pinned by your repo (pnpm-lock.yaml)</text>
+        <g fill="none" stroke="currentColor" stroke-opacity=".35">
+          <rect x="20" y="40" width="340" height="150" rx="8" stroke="#9a5b00" stroke-opacity="1"/>
+          <rect x="400" y="40" width="340" height="150" rx="8"/>
+        </g>
+        <text x="40" y="72">Node (major must match engines)</text>
+        <text x="40" y="98">Playwright browsers (must equal</text>
+        <text x="40" y="114">@playwright/test)</text>
+        <text x="40" y="140" fill-opacity=".7">pnpm: switches to packageManager</text>
+        <text x="40" y="170" fill-opacity=".7">→ choose an image: options A–D</text>
+        <text x="420" y="72">Vite · Vitest · TypeScript</text>
+        <text x="420" y="98">ESLint · Oxlint · Oxfmt</text>
+        <text x="420" y="124">Nx (needs affected + remote cache API)</text>
+        <text x="420" y="170" fill-opacity=".7">→ any version; cra runs your copy</text>
+      </g>
+    </svg>
+    <figcaption>Different versions are mostly an image question. Only the left box changes with the runner image; everything on the right runs at whatever version your lockfile pins.</figcaption>
+  </figure>
+  <h3>Other Node or Playwright versions: image options</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Option</th><th>How</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. Golden image catalog</b><br><span class="pill ok">proposed default</span></td><td>Platform publishes pinned images such as <code>cra-runner:&lt;cra&gt;-node&lt;N&gt;-pw&lt;x.y&gt;</code>, each rebuilt weekly, scanned and signed. You declare <code>toolchain: { node: 24, playwright: 1.65 }</code> and the template picks the image. <code>cra doctor</code> names the right one</td><td>Fast and reproducible. Needs a support policy so the matrix stays small</td></tr>
+      <tr><td><b>B. One image per lane</b><br><span class="pill ok">with A</span></td><td>A slim Node image for lint, typecheck, test and build; the Playwright image only for e2e</td><td>Smaller pulls. The Playwright version only matters in one lane</td></tr>
+      <tr><td><b>C. Install on demand</b></td><td>Base image plus <code>playwright install chromium</code> in the e2e job, with the browser cache keyed on the version and served from the internal mirror</td><td>Any version, but +30–90 s on a cold cache</td></tr>
+      <tr><td><b>D. Team-owned image</b><br><span class="pill ok">works today</span></td><td><code>FROM cra-base:&lt;cra&gt;</code> plus your tools, built and signed by the platform image pipeline, passed as the <code>image</code> input</td><td>Unblocks you now. Your team owns the upkeep</td></tr>
+      <tr><td>E. mise, Nix or devbox</td><td>Toolchain declared in the repo</td><td>Exact, but heavy. Not now</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted"><b>Proposed support policy:</b> the current and previous Node LTS, plus the last two Playwright minor versions. Anything older uses D or C.</p>
+  <h3>Other tools: one adapter each</h3>
+  <p class="muted">The planner only sees a <code>GraphProvider</code> interface (projects, affected, run command). The pipeline only needs an install step, target names and JUnit reports. So each new tool is one adapter, not a new pipeline.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Need</th><th>Built</th><th>Added on request</th></tr></thead>
+    <tbody>
+      <tr><td>Monorepo graph</td><td><span class="pill ok">Nx</span></td><td><b>Turborepo:</b> <code>turbo ls --affected</code> and <code>turbo run --filter</code>, with a cache server that speaks Turbo's remote cache API. <b>pnpm workspaces only:</b> <code>pnpm --filter "...[&lt;base&gt;]"</code>. The cheapest path is adding an <code>nx.json</code>, because Nx runs on plain pnpm workspaces. <b>Single app:</b> one project, plan "all" or "docs-only"</td></tr>
+      <tr><td>Package manager</td><td><span class="pill ok">pnpm</span></td><td><b>npm:</b> <code>npm ci</code>. <b>yarn:</b> <code>yarn install --immutable</code>. Supply-chain controls that a manager lacks move to the registry proxy</td></tr>
+      <tr><td>Unit tests</td><td><span class="pill ok">Vitest</span></td><td><b>Jest:</b> map the target and add <code>jest-junit</code></td></tr>
+      <tr><td>Build</td><td><span class="pill ok">Vite</span></td><td><b>webpack, rspack:</b> declare the outputs</td></tr>
+      <tr><td>E2E</td><td><span class="pill ok">Playwright</span></td><td><b>Cypress:</b> its own image and sharding</td></tr>
+      <tr><td>CI system</td><td><span class="pill ok">GitLab</span></td><td><b>GitHub Actions:</b> a reusable workflow</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How to request it</h3>
+  <ol>
+    <li>Run <code>cra doctor</code>. It names the missing piece: image, graph provider or package manager.</li>
+    <li>Open an issue in the <code>ci-release-agent</code> project with the doctor report attached.</li>
+    <li>Platform adds the adapter or image, plus a fixture repo for your stack in CI. It's accepted when the planner tests pass, doctor checks the stack, and an evidence run meets the p50 target.</li>
+    <li>It ships in a minor <code>fe-pipeline</code> release. Pin it, then start at stage 0.</li>
+  </ol>
+  <footer>Support: <code>#ci-release-agent</code> · platform on-call · issues in the <code>ci-release-agent</code> project. The same content is in <code>docs/migration-guide.md</code>.</footer>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var STAGES=[
+    {n:0,t:'Assess',d:'Find blockers before touching CI',exit:'Move on when: no ⛔ findings.',undo:'Undo: nothing to undo.',
+     tasks:['Check the hard constraints (Playwright and Node match the image, lockfile, no Nx Cloud, internal registry)','Run cra doctor in the cra-runner image','Fix every ⛔ finding','Ask the platform team for a cra-only runner tag, cache tokens, and a cra-only JFrog repo and buckets','Pick cutover dates outside release freezes']},
+    {n:1,t:'Shadow',d:'The new pipeline runs alongside the old one, can’t block, and main warms the cache and publishes cra’s own dev',exit:'Move on when: 2 weeks have passed, results match ≥ 99%, and no failure was missed.',undo:'Undo: revert the include commit.',
+     tasks:['Protect main and release/*','Turn off "Protected variables and runners in MR pipelines"','Add release-agent.config.yml (cra-only repo and buckets) and the public key','Add CRA_CACHE_TOKEN_RO, S3 keys and CRA_GITLAB_TOKEN (scope cra/report)','Add CRA_CACHE_TOKEN_RW, the 3 CRA_JFROG_TOKEN rows and CRA_SIGNING_KEY_B64 (protected, scoped)','Add the include with allow-failure: true, plus the known-issue workarounds','Let one main pipeline finish (fills the cache, publishes cra dev)','Tag one @smoke e2e test per app','Open one MR and confirm cra:plan, the child pipeline and the comment','Compare pass/fail with the old pipeline every day']},
+    {n:2,t:'Advisory',d:'Engineers read the new comment; the old pipeline is still the gate',exit:'Move on when: p50 and flake rate meet the target.',undo:'Undo: revert.',
+     tasks:['Announce the MR comment to the team','Check the plan reasons on hub and lockfile MRs','Track p50, p90 and flakes for a week']},
+    {n:3,t:'Gating (MR)',d:'The new pipeline gates MRs',exit:'Move on when: 1 week with nothing broken on main.',undo:'Undo: set allow-failure: true again.',
+     tasks:['Set allow-failure: false','Make the old MR jobs when: manual','Turn on "Pipelines must succeed"']},
+    {n:4,t:'main + train',d:'Merge safety profile: merge trains (Premium) or rebase-before-merge (Free)',exit:'Move on when: nightly parity is clean for 1 week and train restarts are < 20%.',undo:'Undo: turn the train or fast-forward setting off.',
+     tasks:['Pick a merge safety profile','Premium: turn on merged results and merge trains','Free: merge method fast-forward + "Pipelines must succeed"']},
+    {n:5,t:'Release',d:'The first release candidate runs on the new pipeline',exit:'Move on when: one full release (candidate to prod) and one rollback drill are done.',undo:'Undo: release from the old pipeline.',
+     tasks:['Protect the prod environment and add approvers','Run a pipeline on main with CRA_CANDIDATE=1','Check that staging, full e2e and record evidence are green','Click ▶ promote prod (refused without evidence)','Do a rollback drill: ▶ rollback prod (undo last change)']},
+    {n:6,t:'Clean up',d:'Remove the old pipeline',exit:'Done.',undo:'Undo: git revert.',tasks:['Delete the old pipeline jobs','Record your before and after numbers']}
+  ];
+  var KEY='cra-migration-checklist-v2', state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  var list=document.getElementById('stage-list');
+  STAGES.forEach(function(s,si){
+    var d=document.createElement('details');d.className='stage';if(si===0)d.open=true;
+    var sum=document.createElement('summary');
+    sum.innerHTML='<span class="sn">'+s.n+'</span><span class="st"><b></b><span></span></span><span class="prog"></span>';
+    sum.querySelector('.st b').textContent=s.t;sum.querySelector('.st span').textContent=s.d;
+    var body=document.createElement('div');body.className='sbody';
+    var ul=document.createElement('ul');ul.className='tasks';
+    s.tasks.forEach(function(t,ti){
+      var id='s'+si+'t'+ti, li=document.createElement('li'), cb=document.createElement('input'), lab=document.createElement('label'), sp=document.createElement('span');
+      cb.type='checkbox';cb.id=id;cb.checked=!!state[id];lab.htmlFor=id;sp.textContent=t;lab.appendChild(sp);
+      li.appendChild(cb);li.appendChild(lab);if(cb.checked)li.classList.add('ticked');
+      cb.addEventListener('change',function(){state[id]=cb.checked;li.classList.toggle('ticked',cb.checked);save();upd()});
+      ul.appendChild(li);
+    });
+    var ex=document.createElement('p');ex.className='exit';ex.textContent=s.exit+' '+s.undo;
+    body.appendChild(ul);body.appendChild(ex);d.appendChild(sum);d.appendChild(body);list.appendChild(d);
+    function upd(){var n=s.tasks.filter(function(_,ti){return state['s'+si+'t'+ti]}).length;sum.querySelector('.prog').textContent=n+'/'+s.tasks.length;d.classList.toggle('done',n===s.tasks.length)}
+    upd();
+  });
+  document.getElementById('reset').addEventListener('click',function(){state={};save();list.querySelectorAll('input').forEach(function(c){c.checked=false;c.dispatchEvent(new Event('change'))})});
+
+  // readiness verdict
+  function verdict(){
+    var pm=document.getElementById('q-pm').value,g=document.getElementById('q-graph').value,ci=document.getElementById('q-ci').value,miss=[];
+    if(pm!=='pnpm')miss.push(pm+': the pipeline installs with pnpm. Switching to pnpm is the fastest route; '+pm+' support can be added on request (§13).');
+    if(g!=='nx')miss.push({turbo:'Turborepo',pnpm:'pnpm workspaces only',single:'Single app'}[g]+': only the Nx graph provider is built. Adding an nx.json (Nx runs on plain pnpm workspaces) is the fastest route; a native provider can be added on request (§13).');
+    if(ci!=='gitlab')miss.push('GitHub Actions: the emitter is designed, not built (§13).');
+    var v=document.getElementById('verdict');
+    if(!miss.length){v.className='go';v.innerHTML='<b>Ready to start at stage 0.</b> Run <a href="#doctor">cra doctor</a> next, and check the hard constraints below.'}
+    else{v.className='stop';v.innerHTML='<b>Not ready yet.</b><ul></ul>';var u=v.querySelector('ul');miss.forEach(function(m){var li=document.createElement('li');li.textContent=m;u.appendChild(li)})}
+  }
+  ['q-pm','q-graph','q-ci'].forEach(function(id){document.getElementById(id).addEventListener('change',verdict)});verdict();
+
+  // copy buttons
+  document.querySelectorAll('pre').forEach(function(p){
+    var b=document.createElement('button');b.className='copy';b.type='button';b.textContent='copy';
+    b.addEventListener('click',function(){
+      var t=p.querySelector('code').innerText;
+      function sel(){var r=document.createRange();r.selectNodeContents(p.querySelector('code'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='selected'}
+      try{navigator.clipboard.writeText(t).then(function(){b.textContent='copied'},sel)}catch(e){sel()}
+      setTimeout(function(){b.textContent='copy'},1500);
+    });p.appendChild(b);
+  });
+
+
+  // doctor sample runs
+  var runBtns=[].slice.call(document.querySelectorAll('[data-run]'));
+  runBtns.forEach(function(b){b.addEventListener('click',function(){runBtns.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.style.borderColor=on?'var(--accent)':'';x.style.color=on?'var(--fg)':'';document.getElementById('run-'+x.dataset.run).hidden=!on})})});
+  if(runBtns[0])runBtns[0].click();
+  var df=document.getElementById('dfilter'),drows=[].slice.call(document.querySelectorAll('#dtable tbody tr'));
+  df.addEventListener('input',function(){var q=df.value.toLowerCase().trim();drows.forEach(function(r){r.hidden=!!q&&r.textContent.toLowerCase().indexOf(q)<0})});
+  // troubleshooting filter
+  var f=document.getElementById('tfilter'),rows=[].slice.call(document.querySelectorAll('#ttable tbody tr'));
+  f.addEventListener('input',function(){var q=f.value.toLowerCase().trim(),n=0;rows.forEach(function(r){var hit=!q||r.textContent.toLowerCase().indexOf(q)>-1;r.hidden=!hit;if(hit)n++});document.getElementById('tnone').hidden=n>0});
+})();
+</script>
+</body>
+</html>

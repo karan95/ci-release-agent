@@ -1,0 +1,4 @@
+packages:
+  - packages/*
+# ADR-0018
+minimumReleaseAge: 4320

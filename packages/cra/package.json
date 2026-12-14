@@ -1,0 +1,21 @@
+{
+  "name": "@cra/cli",
+  "version": "1.5.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": { "cra": "./src/cli.ts" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

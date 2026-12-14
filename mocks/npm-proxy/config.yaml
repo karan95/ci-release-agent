@@ -1,0 +1,14 @@
+# Stand-in for the JFrog npm remote repo (ADR-0018). Mock mode only: uplinks to npmjs.
+storage: /verdaccio/storage
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+    timeout: 60s
+packages:
+  '@acme/*': # internal scope: never resolved from public registries (dependency confusion)
+    access: $all
+    publish: $authenticated
+  '**':
+    access: $all
+    proxy: npmjs
+log: { type: stdout, format: pretty, level: warn }

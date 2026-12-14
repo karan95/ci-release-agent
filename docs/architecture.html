@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>cra Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --sunk:#eef0ec; --fg:#1b2420; --muted:#5a6660; --line:#cfd5cd;
+  --accent:#0f7a5c; --accent-soft:#dcefe7; --warn:#9a5b00; --warn-soft:#fbeed6; --bad:#b3261e; --bad-soft:#f8dedb;
+  --idea:#5b4bb7; --idea-soft:#ebe7fa;
+  --code-bg:#17201c; --code-fg:#e3ece7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#171e1a; --sunk:#1d2621; --fg:#e4ebe7; --muted:#9aa8a1; --line:#34423b;
+  --accent:#4fc59b; --accent-soft:#163428; --warn:#e0a54a; --warn-soft:#3a2a10; --bad:#f08a80; --bad-soft:#3d1a17;
+  --idea:#b6a9f5; --idea-soft:#272140;
+  --code-bg:#0b100d; --code-fg:#dbe6e0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#171e1a; --sunk:#1d2621; --fg:#e4ebe7; --muted:#9aa8a1; --line:#34423b;
+  --accent:#4fc59b; --accent-soft:#163428; --warn:#e0a54a; --warn-soft:#3a2a10; --bad:#f08a80; --bad-soft:#3d1a17;
+  --idea:#b6a9f5; --idea-soft:#272140;
+  --code-bg:#0b100d; --code-fg:#dbe6e0; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:38px;line-height:1.12;margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em;max-width:26ch}
+h2{font-size:22px;margin:0 0 6px;text-wrap:balance}
+h3{font-size:16px;margin:22px 0 6px}
+p{max-width:72ch}
+.lede{font-size:17px;color:var(--muted);margin:0 0 16px}
+a{color:var(--accent)}
+code{font:13px var(--mono);background:var(--sunk);padding:1px 5px;border-radius:4px}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.fact b{display:block;font:600 20px var(--mono)}
+.fact span{font-size:12px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font:500 13px var(--sans);padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:24px 0 0;font-size:13px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+nav.toc b{font:500 11px var(--mono);color:var(--accent);margin-right:4px}
+section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+.num{font:500 12px var(--mono);color:var(--muted);margin-right:8px}
+.sub{color:var(--muted);margin:0 0 12px}
+figure{margin:12px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:720px}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+svg text{font-family:var(--mono);font-size:12px;fill:var(--fg)}
+svg .m{fill:var(--muted)} svg .b{font-weight:600} svg .s{font-size:11px}
+svg .bx{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg .sk{fill:var(--sunk);stroke:var(--line);stroke-width:1}
+svg .ac{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+svg .wr{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.2}
+svg .ds{fill:var(--sunk);stroke:var(--muted);stroke-width:1.1;stroke-dasharray:4 3}
+svg .id{fill:var(--idea-soft);stroke:var(--idea);stroke-width:1.2;stroke-dasharray:4 3}
+svg .ln{stroke:var(--muted);fill:none;stroke-width:1.3}
+svg .ln.dash{stroke-dasharray:4 3}
+svg .ln.acl{stroke:var(--accent);stroke-width:2}
+svg .ah{fill:var(--muted)} svg .aha{fill:var(--accent)}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .halo{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.st{display:inline-block;font:500 11px var(--mono);padding:1px 8px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.st.built{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.st.partial{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.st.designed{background:var(--sunk);color:var(--muted);border:1px dashed var(--muted)}
+.st.idea{background:var(--idea-soft);color:var(--idea);border:1px dashed var(--idea)}
+.tbl{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h4{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+pre.code{background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:12px 14px;font:13px/1.55 var(--mono);overflow-x:auto;margin:8px 0}
+pre.code .c{color:#8fa79b} pre.code .old{color:#f0a39b} pre.code .new{color:#8fe0b9}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;max-width:80ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.idea{border-color:var(--idea);background:var(--idea-soft)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.filter button{font:500 13px var(--sans);padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+/* calculator */
+.calc{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+.calc .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:12px}
+.calc label{font-size:13px;display:grid;gap:4px}
+.calc label span{display:flex;justify-content:space-between;color:var(--muted)}
+.calc label b{font:600 13px var(--mono);color:var(--fg)}
+.calc input[type=range]{width:100%;accent-color:var(--accent)}
+.out{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row .lbl{font-size:13px}
+.row .lbl small{display:block;color:var(--muted);font-size:12px}
+.bar{height:18px;border-radius:4px;background:var(--accent);min-width:3px;transition:width .25s}
+.bar.w{background:var(--warn)} .bar.i{background:var(--idea)}
+.track{background:var(--sunk);border-radius:4px;overflow:hidden}
+.val{font:600 14px var(--mono);text-align:right}
+.val small{display:block;font:400 11px var(--mono);color:var(--muted)}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+@media (max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}.row{grid-template-columns:minmax(0,1fr) 84px}.row .track{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">ci-release-agent · architecture · cra 1.5.0</div>
+  <h1>How ci-release-agent is built, and how it grows</h1>
+  <p class="lede">This page is for the platform team and reviewers, not for teams adopting cra. It covers the parts of the framework, what each part does and which credentials it holds, the plugin model, how jobs run in parallel and how to scale that, the third-party systems it talks to, and what is still missing. Teams adopting cra should start with <a href="how-cra-works.html">How cra works</a>.</p>
+  <div class="facts">
+    <div class="fact"><b>1 CLI · 12 commands</b><span>no daemon or server: every part runs as a CI job</span></div>
+    <div class="fact"><b>~1,650 lines</b><span>TypeScript in packages/cra/src</span></div>
+    <div class="fact"><b>10 interfaces · 7 built</b><span>adapter interfaces in SPEC-003</span></div>
+    <div class="fact"><b>8 contexts</b><span>mr · renovate · merge-train · hotfix · main · candidate · release · nightly</span></div>
+  </div>
+  <div class="legend">
+    <span><span class="st built">Built</span> running, with CI evidence</span>
+    <span><span class="st partial">Partial</span> part built</span>
+    <span><span class="st designed">Designed</span> in an ADR or spec, not built</span>
+    <span><span class="st idea">Idea</span> proposed on this page, not in an ADR yet</span>
+  </div>
+  <div class="links">
+    <a class="btn primary" href="how-cra-works.html">How cra works (for teams) →</a>
+    <a class="btn" href="migration-guide.html">Migration guide</a>
+    <a class="btn" href="adr/README.md">ADR index</a>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#layers"><b>01</b>Layers</a><a href="#parts"><b>02</b>The parts</a><a href="#flow"><b>03</b>One pipeline</a>
+    <a href="#plugins"><b>04</b>Plugins: mock → real</a><a href="#tools"><b>05</b>Tools</a><a href="#parallel"><b>06</b>Parallel jobs</a>
+    <a href="#mfe"><b>07</b>Big e2e suites</a><a href="#integrations"><b>08</b>Third parties</a><a href="#nightly"><b>09</b>Nightly + Renovate</a>
+    <a href="#merge"><b>10</b>Merge safety</a><a href="#trust"><b>11</b>Trust</a><a href="#extend"><b>12</b>Extending</a><a href="#gaps"><b>13</b>Gaps &amp; roadmap</a>
+  </nav>
+</header>
+
+<!-- 01 LAYERS -->
+<section id="layers">
+  <h2><span class="num">01</span>Layers: execution today, control later</h2>
+  <p class="sub">cra is the <b>execution layer</b>: it plans, runs, publishes, promotes and rolls back. A future IDP is the <b>control layer</b>: it reads cra's contracts and triggers cra's commands through CI, and never writes artifacts or manifests itself (ADR-0016). Everything external sits behind an adapter, so the planner never names Nx, GitLab, JFrog or Cacheiro.</p>
+  <figure>
+    <svg viewBox="0 0 980 500" role="img" aria-label="Five layers: a future IDP reads four contracts; the cra CLI with ten parts writes them; the CLI uses eight adapter interfaces, each with a built implementation.">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+      <rect class="ds" x="20" y="16" width="940" height="58" rx="8"/>
+      <text class="b" x="38" y="40">IDP control plane</text><text class="m" x="200" y="40">environment matrix · approvals · compatibility scorecard · rollback UI</text>
+      <text class="m s" x="38" y="60">future · Designed (ADR-0016). Reads contracts, triggers cra through CI. No writes of its own.</text>
+      <line class="ln dash" x1="490" y1="74" x2="490" y2="102" marker-end="url(#a)"/><text class="m s halo" x="500" y="92">reads</text>
+
+      <text class="m s" x="20" y="118">CONTRACTS (stable, versioned)</text>
+      <rect class="bx" x="20" y="126" width="220" height="44" rx="6"/><text x="34" y="146">plan.json</text><text class="m s" x="34" y="161">SPEC-002 · schemaVersion 1</text>
+      <rect class="bx" x="260" y="126" width="220" height="44" rx="6"/><text x="274" y="146">artifact metadata</text><text class="m s" x="274" y="161">SPEC-004 · digest, provenance</text>
+      <rect class="bx" x="500" y="126" width="220" height="44" rx="6"/><text x="514" y="146">environment manifest</text><text class="m s" x="514" y="161">SPEC-005 · revision, pointers</text>
+      <rect class="bx" x="740" y="126" width="220" height="44" rx="6"/><text x="754" y="146">CloudEvents</text><text class="m s" x="754" y="161">ADR-0016 · published, promoted</text>
+      <line class="ln" x1="490" y1="196" x2="490" y2="172" marker-end="url(#a)"/><text class="m s halo" x="500" y="189">writes</text>
+
+      <rect class="ac" x="20" y="198" width="940" height="122" rx="8"/>
+      <text class="b" x="38" y="220">cra CLI</text><text class="m s" x="110" y="220">one binary in the cra-runner image (/opt/cra). Each command below runs as its own CI job.</text>
+      <g>
+        <rect class="bx" x="38" y="232" width="170" height="32" rx="5"/><text x="50" y="253">context</text>
+        <rect class="bx" x="222" y="232" width="170" height="32" rx="5"/><text x="234" y="253">planner</text>
+        <rect class="bx" x="406" y="232" width="170" height="32" rx="5"/><text x="418" y="253">emitter</text>
+        <rect class="bx" x="590" y="232" width="170" height="32" rx="5"/><text x="602" y="253">cache-check</text>
+        <rect class="bx" x="774" y="232" width="170" height="32" rx="5"/><text x="786" y="253">deploy</text>
+        <rect class="bx" x="38" y="274" width="170" height="32" rx="5"/><text x="50" y="295">publish</text>
+        <rect class="bx" x="222" y="274" width="170" height="32" rx="5"/><text x="234" y="295">sign</text>
+        <rect class="bx" x="406" y="274" width="170" height="32" rx="5"/><text x="418" y="295">release·promote·rb</text>
+        <rect class="bx" x="590" y="274" width="170" height="32" rx="5"/><text x="602" y="295">mr-report</text>
+        <rect class="bx" x="774" y="274" width="170" height="32" rx="5"/><text x="786" y="295">doctor</text>
+      </g>
+      <line class="ln" x1="490" y1="320" x2="490" y2="344" marker-end="url(#a)"/>
+
+      <text class="m s" x="20" y="358">ADAPTER INTERFACES (SPEC-003) → BUILT IMPLEMENTATION</text>
+      <g>
+        <rect class="ac" x="20" y="366" width="108" height="56" rx="5"/><text x="30" y="386">Graph</text><text class="m s" x="30" y="404">nx</text>
+        <rect class="ac" x="137" y="366" width="108" height="56" rx="5"/><text x="147" y="386">CiEmitter</text><text class="m s" x="147" y="404">gitlab</text>
+        <rect class="ac" x="254" y="366" width="108" height="56" rx="5"/><text x="264" y="386">Artifacts</text><text class="m s" x="264" y="404">jfrog</text>
+        <rect class="ac" x="371" y="366" width="108" height="56" rx="5"/><text x="381" y="386">Deployer</text><text class="m s" x="381" y="404">s3</text>
+        <rect class="wr" x="488" y="366" width="108" height="56" rx="5"/><text x="498" y="386">Signer</text><text class="m s" x="498" y="404">PEM key</text>
+        <rect class="ac" x="605" y="366" width="108" height="56" rx="5"/><text x="615" y="386">Notifier</text><text class="m s" x="615" y="404">gitlab-mr</text>
+        <rect class="wr" x="722" y="366" width="108" height="56" rx="5"/><text x="732" y="386">Scanner</text><text class="m s" x="732" y="404">gitleaks</text>
+        <rect class="wr" x="839" y="366" width="121" height="56" rx="5"/><text x="849" y="386">EventSink</text><text class="m s" x="849" y="404">job log</text>
+      </g>
+      <text class="m s" x="20" y="448">Not drawn: TaskDistributor (cra shards built; nx-agents a design option, not used) and CacheStats (designed).</text>
+      <text class="m s" x="20" y="466">The cache isn't an adapter: Nx calls Cacheiro over the Nx remote-cache HTTP API, and cra only probes it.</text>
+      <text class="m s" x="20" y="484">Amber = only the POC implementation exists (Signer → KMS, Scanner → Sonar/Xray, EventSink → SIEM are designed).</text>
+    </svg>
+    <figcaption>The IDP sits on top, reading contracts. cra writes the contracts and only talks to the outside through adapters. A green box means a production-ready implementation exists; amber means only the POC version does.</figcaption>
+  </figure>
+</section>
+
+<!-- 02 PARTS -->
+<section id="parts">
+  <h2><span class="num">02</span>The parts and what each one does</h2>
+  <p class="sub">The "agents" inside cra are CLI commands, not long-running services or AI. Each one runs in its own job with only the credentials that job needs, which is what keeps a hostile MR away from the publish and signing keys.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>Role</th><th>Runs in job</th><th>Credentials it sees</th><th>Code</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><b>context</b></td><td>Reads GitLab CI variables and decides which of the 7 contexts this is. It resolves the base SHA and fetches deeper history if the clone is too shallow</td><td><code>cra:plan</code></td><td>none</td><td><code>context.ts</code></td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>graph provider</b></td><td>Project list, tags, targets and dependencies; the affected projects between two SHAs</td><td><code>cra:plan</code></td><td>none</td><td><code>graph/nx.ts</code></td><td><span class="st built">Built</span> Nx · others <span class="st designed">Designed</span></td></tr>
+      <tr><td><b>planner</b></td><td>A pure function from (context, files, graph, config) to a plan. It picks the mode (full, minimal or affected), the e2e tier, the shards, the cache mode and the release jobs, and records a reason for each choice. When unsure, it runs everything</td><td><code>cra:plan</code></td><td>none</td><td><code>planner.ts</code></td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>emitter</b></td><td>Turns the plan into a GitLab child pipeline: a DAG built with <code>needs</code>, plus rules, environments, caches and the key guard</td><td><code>cra:plan</code></td><td>none</td><td><code>emit/gitlab.ts</code></td><td><span class="st built">Built</span> GitLab · GitHub <span class="st designed">Designed</span></td></tr>
+      <tr><td><b>cache-check</b></td><td>Probes Cacheiro with a 3 s timeout before each job. If it's down, it unsets the cache URL so Nx falls back to the local cache: CI gets slower but doesn't fail</td><td>every child job</td><td>cache token (RO on MRs, RW on main)</td><td><code>cli.ts</code></td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>deploy</b></td><td>Composed preview: uploads the MR's changed apps and points everything else at dev's copies. On main without a registry, deploys to dev directly</td><td><code>build apps</code> / <code>deploy</code></td><td>S3 key pair</td><td><code>deploy.ts</code></td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>publish</b></td><td>Uploads the build output to JFrog once, as immutable artifacts with digests and provenance. Needs every check to pass</td><td><code>publish</code> (env <code>cra/publish</code>)</td><td>JFrog publish token</td><td><code>release.ts</code></td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>sign</b></td><td>Signs the artifact digests (ECDSA P-256, compatible with cosign). Runs with no dependency install and no repo code</td><td><code>sign</code> (env <code>cra/sign</code>)</td><td>signing key + JFrog publish</td><td><code>release.ts</code>, <code>signer.ts</code></td><td><span class="st partial">Partial</span> key in a variable; KMS designed</td></tr>
+      <tr><td><b>release · promote · rollback</b></td><td>Checks the signature, provenance (built from a protected ref) and digests, then writes the environment manifest. <code>promote --to prod</code> also refuses unless signed passing full-e2e evidence exists for exactly the set being promoted (<code>no-evidence</code>, <code>composition-mismatch</code>, <code>signature-invalid</code>). Rollback restores the previous revision and needs no evidence, but is still verified</td><td><code>release</code>, <code>promote</code>, <code>rollback</code></td><td>JFrog read + S3</td><td><code>release.ts</code></td><td><span class="st built">Built</span> 1.5.0 evidence gate: unit-tested, not yet run on a real pipeline</td></tr>
+      <tr><td><b>evidence</b></td><td>After the full e2e passed on staging, writes a signed record per component version next to the artifact (SPEC-004 R-5). Refuses if staging moved since <code>promote staging</code> wrote its revision (SPEC-005 R-11). Own job: no repo code, no dependency install</td><td><code>record evidence</code> (env <code>cra/sign</code>)</td><td>signing key + JFrog publish</td><td><code>release.ts</code></td><td><span class="st built">Built</span> unit-tested, not yet run on a real pipeline</td></tr>
+      <tr><td><b>mr-report</b></td><td>Posts one MR comment, updated in place: the plan, each lane's status, the first failure with a log excerpt, and flaky tests</td><td><code>cra:report</code> (parent, env <code>cra/report</code>)</td><td>GitLab API token</td><td><code>notify.ts</code></td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>doctor</b></td><td>Checks a repo before onboarding: lockfile, Nx, targets, tags, boundaries, the include pin, config and more. Exits 1 on any blocking finding</td><td>laptop or <code>cra:doctor</code></td><td>none</td><td><code>doctor.ts</code></td><td><span class="st partial">Partial</span> see §13</td></tr>
+      <tr><td><b>report</b> (tool)</td><td>p50 and p90 queue-inclusive times, per-stage medians, time to first failure. Reads the GitLab API</td><td>laptop</td><td>read token in <code>.env</code></td><td><code>tools/report.ts</code></td><td><span class="st partial">Partial</span> not a CLI command yet</td></tr>
+      <tr><td><b>nightly</b></td><td>The planner already plans the <code>nightly</code> context: a full run without the cache, full e2e against dev. Not scheduled yet, and the cache parity check (comparing outputs) isn't built</td><td>scheduled pipeline</td><td>cache RO</td><td><code>planner.ts</code></td><td><span class="st partial">Partial</span> see §9</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 03 FLOW -->
+<section id="flow">
+  <h2><span class="num">03</span>One pipeline, step by step</h2>
+  <p class="sub">The parent pipeline has three jobs, defined in the CI component. The child pipeline is generated fresh for every change. The planner is deterministic: the same inputs always produce the same plan, byte for byte (SPEC-002 AC-8), so a plan can be reproduced and reviewed offline with <code>cra plan --files …</code>.</p>
+  <figure>
+    <svg viewBox="0 0 980 312" role="img" aria-label="cra:plan detects the context, diffs files, asks the graph provider, runs the pure planner and emits a child pipeline. cra:run triggers it, and cra:report posts the MR comment.">
+      <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+      <rect class="sk" x="20" y="14" width="940" height="140" rx="8"/>
+      <text class="b" x="36" y="38">cra:plan</text><text class="m s" x="110" y="38">.pre job · p50 0.3 min · no secrets</text>
+      <rect class="bx" x="38" y="56" width="160" height="62" rx="6"/><text class="b" x="50" y="80">detect context</text><text class="m s" x="50" y="100">CI vars → 8 kinds</text>
+      <rect class="bx" x="224" y="56" width="160" height="62" rx="6"/><text class="b" x="236" y="80">resolve base</text><text class="m s" x="236" y="100">git diff → files</text>
+      <rect class="bx" x="410" y="56" width="160" height="62" rx="6"/><text class="b" x="422" y="80">GraphProvider</text><text class="m s" x="422" y="100">projects, affected</text>
+      <rect class="ac" x="596" y="56" width="160" height="62" rx="6"/><text class="b" x="608" y="80">plan()</text><text class="m s" x="608" y="100">pure, no I/O</text>
+      <rect class="bx" x="782" y="56" width="160" height="62" rx="6"/><text class="b" x="794" y="80">emitGitlab()</text><text class="m s" x="794" y="100">child YAML</text>
+      <line class="ln" x1="198" y1="87" x2="222" y2="87" marker-end="url(#b)"/>
+      <line class="ln" x1="384" y1="87" x2="408" y2="87" marker-end="url(#b)"/>
+      <line class="ln" x1="570" y1="87" x2="594" y2="87" marker-end="url(#b)"/>
+      <line class="ln" x1="756" y1="87" x2="780" y2="87" marker-end="url(#b)"/>
+      <text class="m s" x="38" y="140">Unknown base, graph error or global file changed → full plan with the reason recorded (ADR-0012)</text>
+
+      <path class="ln" d="M862,118 V168 H130 V192" marker-end="url(#b)"/>
+      <text class="m s halo" x="400" y="164">plan.json + child-pipeline.yml</text>
+      <rect class="bx" x="38" y="194" width="190" height="72" rx="6"/><text class="b" x="50" y="218">cra:run</text><text class="m s" x="50" y="238">trigger · artifact</text><text class="m s" x="50" y="254">strategy: depend</text>
+      <line class="ln" x1="228" y1="230" x2="262" y2="230" marker-end="url(#b)"/>
+      <rect class="ac" x="264" y="194" width="440" height="72" rx="6"/>
+      <text class="b" x="278" y="218">child pipeline (DAG, no stage barriers)</text>
+      <text class="m s" x="278" y="238">lint · secrets · typecheck×n · test×n · build×n</text>
+      <text class="m s" x="278" y="254">→ deploy → e2e×n   |   main: → publish → sign → release</text>
+      <line class="ln" x1="704" y1="230" x2="738" y2="230" marker-end="url(#b)"/>
+      <rect class="bx" x="740" y="194" width="202" height="72" rx="6"/><text class="b" x="752" y="218">cra:report</text><text class="m s" x="752" y="238">.post · when: always</text><text class="m s" x="752" y="254">reads jobs via API</text>
+      <text class="m s" x="264" y="290">auto_cancel on_job_failure: all → the first failure stops the rest</text>
+      <text class="m s" x="740" y="290">→ 1 MR comment, edited in place</text>
+    </svg>
+    <figcaption>The report job runs in the parent pipeline, not the child, so the child can cancel itself on the first failure and the MR comment still gets posted (SPEC-009 R-2, evidence: MR !26).</figcaption>
+  </figure>
+  <h3>Contexts: same planner, different policy</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Context</th><th>Detected from</th><th>Scope</th><th>Cache</th><th>e2e</th><th>Ships</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>mr</code></td><td><code>merge_request_event</code></td><td>affected</td><td>read</td><td>smoke, or affected if risky; affected without a merge train (1.4.0)</td><td>preview</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>renovate</code></td><td>source branch <code>renovate/*</code></td><td>affected; lockfile isn't treated as global</td><td>read</td><td>smoke</td><td>—</td><td><span class="st built">Built</span> planning · pool <span class="st designed">Designed</span></td></tr>
+      <tr><td><code>merge-train</code></td><td>event type <code>merge_train</code></td><td>affected vs target</td><td>read</td><td>affected</td><td>—</td><td><span class="st partial">Partial</span> needs Premium</td></tr>
+      <tr><td><code>hotfix</code></td><td>MR targeting <code>release/*</code></td><td>affected</td><td>read</td><td>affected</td><td>—</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>main</code></td><td>default branch push</td><td>affected</td><td><b>write</b></td><td>none (the train, or the up-to-date MR, tested it); merged-results: affected against dev</td><td>publish → sign → dev, then stops</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>candidate</code></td><td>default branch pipeline with <code>CRA_CANDIDATE=1</code> (Run pipeline, schedule or API)</td><td>full e2e only, builds nothing</td><td>none</td><td>full vs staging, sharded</td><td>promote staging → evidence → ▶ prod</td><td><span class="st built">Built</span> 1.5.0, unit-tested, not yet run on a real pipeline</td></tr>
+      <tr><td><code>release</code></td><td><code>release/*</code> push (hotfix only)</td><td>full</td><td>none</td><td>full vs staging</td><td>staging → evidence → ▶ prod</td><td><span class="st built">Built</span> release route unit-tested in 1.5.0</td></tr>
+      <tr><td><code>nightly</code></td><td>schedule</td><td>full</td><td>verify</td><td>full vs dev</td><td>—</td><td><span class="st partial">Partial</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 04 PLUGINS -->
+<section id="plugins">
+  <h2><span class="num">04</span>Plugins: from mock to real by changing config</h2>
+  <p class="sub">The mocks implement the same wire protocol as the real systems: mock-cacheiro serves Nx's remote-cache OpenAPI (403 for read-only tokens, 409 for an existing key), and mock-jfrog serves the Artifactory REST calls cra uses. The client code doesn't know which one it's talking to (ADR-0011, SPEC-003 AC-3), so switching to the real system means changing a URL and a token, not code.</p>
+  <figure>
+    <svg viewBox="0 0 980 390" role="img" aria-label="Seven rows: local mock on the left, the unchanged wire contract in the middle, the production system on the right. Six rows switch by config; signing needs a new Signer implementation.">
+      <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+      <text class="b" x="20" y="26">Local stack (docker compose)</text>
+      <text class="b" x="365" y="26">Contract (unchanged)</text>
+      <text class="b" x="710" y="26">Production</text>
+      <g id="rows"></g>
+      <text class="m s" x="20" y="380">Green: switch with URL and token only. Amber: needs one new adapter implementation behind the same interface.</text>
+    </svg>
+    <figcaption>The middle column is the part that stays the same. The CI system is real in both setups: gitlab.com with our own runner for the demo, self-managed GitLab in production.</figcaption>
+  </figure>
+  <h3>What the switch looks like</h3>
+  <p>Edit <code>release-agent.config.yml</code> and the GitLab CI/CD variables. The planner, emitter and adapters don't change.</p>
+<pre class="code"><span class="c"># release-agent.config.yml (acme-ui today → production)</span>
+cache:
+<span class="old">-  url: http://cacheiro.example.internal:8090</span>
+<span class="new">+  url: https://cacheiro.ci.corp.example.internal</span>
+artifacts:
+<span class="old">-  url: http://jfrog.example.internal:8081</span>
+<span class="new">+  url: https://jfrog.corp.example.internal</span>
+  repo: fe-generic-local
+deploy:
+<span class="old">-  endpoint: http://s3.example.internal:9000          </span><span class="c"># RustFS</span>
+<span class="new">+  endpoint: https://s3.eu-west-1.amazonaws.com        </span><span class="c"># or your own object store</span>
+<span class="old">-  publicBaseUrl: http://edge.example.internal</span>
+<span class="new">+  publicBaseUrl: https://fe.corp.example.internal      </span><span class="c"># internal CDN</span>
+registry:
+<span class="old">-  npm: http://npm-proxy.example.internal:4873        </span><span class="c"># Verdaccio</span>
+<span class="new">+  npm: https://jfrog.corp.example.internal/artifactory/api/npm/npm-remote/</span>
+privacy:
+<span class="new">+  allowedHosts: ['*.corp.example.internal', 's3.eu-west-1.amazonaws.com']</span>
+<span class="c"># Then in GitLab → Settings → CI/CD → Variables: replace the token values
+# (CRA_CACHE_TOKEN_RO/_RW, CRA_JFROG_TOKEN, S3_*) keeping the same names, scopes and protection.</span></pre>
+  <div class="note">Config validation (SPEC-001 R-6) rejects any URL whose host isn't in <code>privacy.allowedHosts</code>, so a typo can't send artifacts to the internet. Tokens are always referenced by variable name (<code>tokenEnv</code>), and the config refuses a literal <code>cache.token</code>.</div>
+  <div class="note warn"><b>One switch needs code: signing.</b> The POC keeps a PEM key in a protected variable. In production the key lives in a KMS (Vault transit, <code>hashivault://</code>) and is used through cosign. That's one new <code>Signer</code> implementation and a <code>signing.keyRef</code> config field (SPEC-001 AC-10, designed). Verification at promotion doesn't change, because the signature format already matches cosign's.</div>
+</section>
+
+<!-- 05 TOOLS -->
+<section id="tools">
+  <h2><span class="num">05</span>Tools: what we run, and what can replace each one</h2>
+  <p class="sub">Versions are the ones pinned in acme-ui and the cra-runner image on 2026-12-01. Repos bring their own versions of the repo tools (see ADR-0024). Only Node and the Playwright browsers come from the image.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Area</th><th>Today</th><th>Where the version comes from</th><th>Can be swapped for</th><th>Swap status</th></tr></thead>
+    <tbody>
+      <tr><td>CI</td><td>GitLab CI, runner 19.6.1, Docker executor</td><td>platform</td><td>GitHub Actions (emitter)</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>Monorepo graph + task cache</td><td>Nx 24.0.7, self-hosted remote cache API</td><td>repo</td><td>Turborepo, pnpm workspaces, single app</td><td><span class="st designed">Designed</span> ADR-0024</td></tr>
+      <tr><td>Task distribution</td><td>cra shards across GitLab jobs</td><td>cra</td><td>Nx Agents: design option only, not used (no third-party orchestrator)</td><td><span class="st designed">Designed</span> ADR-0002</td></tr>
+      <tr><td>Package manager</td><td>pnpm 11.28.5</td><td>image, then repo's <code>packageManager</code></td><td>npm, yarn berry</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>Build</td><td>Vite 8.4.0</td><td>repo</td><td>webpack, rspack: works if outputs are declared</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>Unit tests</td><td>Vitest 5.1.2, JUnit output</td><td>repo</td><td>Jest + jest-junit</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>e2e</td><td>Playwright 1.65.1, browsers in the image</td><td><b>image</b> (exact match)</td><td>Cypress; any Playwright version via the image catalog</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>Types</td><td>TypeScript 6.0.3 (<code>tsc -b</code>)</td><td>repo</td><td>tsgo (native TS 7) once Nx and typescript-eslint support it</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>Lint / format</td><td>Oxlint 1.95.0, Oxfmt 0.80.0, small ESLint 10.15.0 pass for boundaries</td><td>repo</td><td>Prettier via <code>targets.format</code>; any lint behind <code>targets.lint</code></td><td><span class="st built">Built</span> (target names are config)</td></tr>
+      <tr><td>Local hooks</td><td>lefthook 2.2.4</td><td>repo</td><td>husky, or none</td><td><span class="st built">Built</span> (optional)</td></tr>
+      <tr><td>Remote cache</td><td>Cacheiro (mock: mock-cacheiro)</td><td>platform</td><td>any server speaking the Nx self-hosted cache API</td><td><span class="st built">Built</span> by config</td></tr>
+      <tr><td>Artifacts</td><td>JFrog Artifactory generic repo (mock: mock-jfrog)</td><td>platform</td><td>another ArtifactStore (e.g. an OCI registry)</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>Static hosting</td><td>S3 API (RustFS 1.0.7 locally) + nginx 1.30.8 edge</td><td>platform</td><td>any S3-compatible store + internal CDN</td><td><span class="st built">Built</span> by config</td></tr>
+      <tr><td>npm registry</td><td>JFrog npm remote (Verdaccio 6.11.3 locally)</td><td>platform</td><td>any npm proxy</td><td><span class="st built">Built</span> by config</td></tr>
+      <tr><td>Secrets scan</td><td>gitleaks 8.30.1 (its own image)</td><td>platform</td><td>—</td><td><span class="st built">Built</span></td></tr>
+      <tr><td>SAST / dependency scans</td><td>SonarQube, JFrog Xray</td><td>platform</td><td>osv-scanner (offline), Snyk (only if approved: it's SaaS)</td><td><span class="st designed">Designed</span> stub lanes</td></tr>
+      <tr><td>Dependency updates</td><td>Renovate config (grouping, schedule, caps, release age)</td><td>repo</td><td>—</td><td><span class="st partial">Partial</span> config, no self-hosted run</td></tr>
+      <tr><td>The agent itself</td><td>TypeScript run directly by Node, Zod, yaml. No SDKs (S3 SigV4 is hand-written)</td><td>cra</td><td>—</td><td><span class="st built">Built</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 06 PARALLEL -->
+<section id="parallel">
+  <h2><span class="num">06</span>How parallel jobs work, and how to scale them</h2>
+  <p class="sub">There are no stages. Every check job has <code>needs: []</code>, so all of them start as soon as a runner slot is free. Only the steps that truly depend on another job wait: deploy waits for build, e2e for deploy, and publish for every check. Inside each job, Nx runs up to 3 tasks at a time and gets most of them from the remote cache.</p>
+  <figure>
+    <svg viewBox="0 0 980 340" role="img" aria-label="Release branch DAG (today the hotfix pipeline) with real job durations from a 1.4.x run: six check groups start together; publish waits for all of them; then sign, release staging and e2e, then evidence and a manual promote. The critical path is build libs, publish, sign, release, e2e.">
+      <defs>
+        <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+        <marker id="da" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aha" d="M0,0L10,5L0,10z"/></marker>
+      </defs>
+      <rect class="bx" x="20" y="150" width="100" height="40" rx="6"/><text x="32" y="168">cra:plan</text><text class="m s" x="32" y="183">0.2 m</text>
+      <g id="dagcol"></g>
+      <rect class="ac" x="380" y="150" width="90" height="40" rx="6"/><text x="392" y="168">publish</text><text class="m s" x="392" y="183">0.2 m</text>
+      <rect class="ac" x="494" y="150" width="70" height="40" rx="6"/><text x="504" y="168">sign</text><text class="m s" x="504" y="183">0.1 m</text>
+      <rect class="ac" x="588" y="150" width="134" height="40" rx="6"/><text x="600" y="168">release staging</text><text class="m s" x="600" y="183">0.1 m</text>
+      <rect class="ac" x="746" y="150" width="120" height="40" rx="6"/><text x="758" y="168">e2e full ×3</text><text class="m s" x="758" y="183">2.4–3.0 m</text>
+      <rect class="ds" x="882" y="150" width="84" height="40" rx="6"/><text x="892" y="168">evidence</text><text class="m s" x="892" y="183">▶ prod next</text>
+      <line class="ln acl" x1="470" y1="170" x2="492" y2="170" marker-end="url(#da)"/>
+      <line class="ln acl" x1="564" y1="170" x2="586" y2="170" marker-end="url(#da)"/>
+      <line class="ln acl" x1="722" y1="170" x2="744" y2="170" marker-end="url(#da)"/>
+      <line class="ln" x1="866" y1="170" x2="880" y2="170" marker-end="url(#d)"/>
+      <text class="m s" x="380" y="240">Critical path, from real durations (release/1.1, pipeline 3135942025, cra 1.4.x):</text>
+      <text class="s" x="380" y="258">plan 0.2 + build libs 5.2 + publish 0.2 + sign 0.1</text>
+      <text class="s" x="380" y="274">+ release 0.1 + e2e 3.0 = 8.8 min of work</text>
+      <text class="m s" x="380" y="292">Measured: 9.2 min wall, queue included. Uncached, full scope.</text>
+      <text class="m s" x="380" y="318">On an MR: build apps → deploy preview → e2e smoke (MR !4: 3.0 min).</text>
+    </svg>
+    <figcaption>A release branch run, which since 1.5.0 is the hotfix pipeline: every job, with its real duration. The durations were measured on cra 1.4.x, before the evidence step existed (history); the evidence job was added at the end and has no measurement yet. Fan-in goes to publish, because nothing ships unless every check passed (a 1.3.0 fix). To make this run faster, shorten <b>build libs</b>: it's the longest job on the critical path.</figcaption>
+  </figure>
+
+  <h3>How the planner splits work into shards</h3>
+  <p>Each job type is split round-robin (no timing history yet) into at most <code>maxShards</code> jobs, with a minimum number of projects per shard, so a small change doesn't create a pile of tiny jobs:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Job</th><th>Unit</th><th>Min per shard</th><th>Max shards (config)</th><th>Example: hub change, 31 of 49 projects</th></tr></thead>
+    <tbody>
+      <tr><td>typecheck</td><td>project</td><td>10 (in code)</td><td><code>parallelism.test.maxShards</code> = 4</td><td>4 jobs</td></tr>
+      <tr><td>test</td><td>project</td><td>6 (in code)</td><td><code>parallelism.test.maxShards</code> = 4</td><td>4 jobs</td></tr>
+      <tr><td>build apps</td><td>app</td><td>3 (in code)</td><td><code>parallelism.build.maxShards</code> = 3</td><td>3 jobs + 1 deploy job</td></tr>
+      <tr><td>e2e</td><td><b>e2e project</b> (a whole suite)</td><td>2 (in code)</td><td><code>parallelism.e2e.maxShards</code> = 3</td><td>3 jobs</td></tr>
+      <tr><td>inside each job</td><td>Nx task</td><td>—</td><td><code>parallelism.nxParallel</code> = 3</td><td>3 tasks at a time</td></tr>
+    </tbody>
+  </table></div>
+  <p>The limit sits outside cra: <b>runner slots and memory</b>. The demo runner has 12 slots and we measured about 1 GB per concurrent job (8 jobs on 8 GB were OOM-killed, exit 137). More shards only help while there are free slots. Past that, jobs wait in the queue, and queue time counts toward the p50.</p>
+
+  <h3>Scaling up for a team's needs</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Need</th><th>Lever</th><th>Change</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>More parallel tests or builds</td><td>Raise <code>parallelism.*.maxShards</code>, <code>nxParallel</code></td><td>config, one line</td><td><span class="st built">Built</span></td></tr>
+      <tr><td>Bigger machines for one team</td><td><code>runner-tag</code> input → a team pool with more CPU and RAM</td><td>component input</td><td><span class="st built">Built</span> (one tag for all jobs)</td></tr>
+      <tr><td>Different machines per lane (e2e on big boxes)</td><td>Runner pool (tag, memory cap) and image per lane</td><td>emitter + config</td><td><span class="st designed">Designed</span> ADR-0026, ADR-0024 B</td></tr>
+      <tr><td>Balanced shards</td><td>Split by past durations from JUnit, not round-robin</td><td>planner (SPEC-002 R-5)</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td>Peak-hour queueing</td><td>Warm pool (autoscaler <code>idle_count</code> in working hours)</td><td>runner platform</td><td><span class="st designed">Designed</span> ADR-0019 B</td></tr>
+      <tr><td>One huge workspace</td><td>Keep affected small, balance shards by duration, split e2e by file, more pools; Nx Agents is not used (<a href="execution-and-scale.html">Execution and scale</a>)</td><td>planner + runner platform</td><td><span class="st designed">Designed</span> ADR-0026</td></tr>
+      <tr><td>Configurable minimum per shard</td><td>Turn the hard-coded minimums (10/6/3/2) into config</td><td>small planner change</td><td><span class="st idea">Idea</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 07 MFE -->
+<section id="mfe">
+  <h2><span class="num">07</span>Micro-frontends with big e2e suites</h2>
+  <p class="sub">Scenario: a team has several micro-frontends, each with a 15–30 minute Playwright suite. Today's sharding can't split one suite across jobs (the unit is a whole e2e project), and each shard takes at least 2 suites. So a 20-minute suite sets a 20-minute floor, often 40. Here is what cra does today and what it would take to go further.</p>
+
+  <h3>Model: wall time for running every suite in full</h3>
+  <div class="calc">
+    <div class="panel">
+      <label><span>Micro-frontends with e2e <b id="vM">6</b></span><input id="iM" type="range" min="1" max="16" value="6"></label>
+      <label><span>Full suite per MFE (min) <b id="vS">20</b></span><input id="iS" type="range" min="2" max="45" value="20"></label>
+      <label><span>Free runner slots <b id="vN">12</b></span><input id="iN" type="range" min="2" max="40" value="12"></label>
+      <label><span>Target shard length (min) <b id="vT">4</b></span><input id="iT" type="range" min="2" max="10" value="4"></label>
+      <p style="margin:0;font-size:12px;color:var(--muted)">Assumes 0.7 min of setup per job (install from the store, browser start). This is an illustrative model, not a measurement.</p>
+    </div>
+    <div class="out" id="calcOut" aria-live="polite"></div>
+  </div>
+
+  <h3>The approach: keep the big suites off the MR's critical path, then split them</h3>
+  <div class="cards">
+    <div class="card"><h4>1 · Tier by risk <span class="st built">Built</span></h4><p>With a merge train, MRs run the <code>@smoke</code> tests of the affected MFEs only (without a train, MRs run the affected suites in full, 1.4.0). The full suite of an affected MFE runs only for risky changes (≥10 dependents, <code>riskPaths</code>, the <code>e2e::full</code> label), on the merge train, and on release and nightly runs.</p></div>
+    <div class="card"><h4>2 · Composed preview <span class="st built">Built</span></h4><p>An MR that changes one MFE rebuilds only that MFE; the others come from dev. So a big suite tests one changed MFE inside the real shell.</p></div>
+    <div class="card"><h4>3 · Contract tests <span class="st built">Built</span> target</h4><p>The <code>contract</code> target runs in the build job and checks the agreement between the shell and each MFE (route, entry, metadata) in seconds. It catches integration breaks that would otherwise need full e2e.</p></div>
+    <div class="card"><h4>4 · Split suites by test <span class="st idea">Idea</span></h4><p>Emit N jobs per big suite with Playwright's <code>--shard=i/N</code>, where N = suite minutes ÷ target shard minutes, taken from past JUnit timings. Proposed config: <code>e2e.shardBy: test</code>, <code>e2e.targetShardMinutes: 4</code>.</p></div>
+    <div class="card"><h4>5 · e2e pool and image <span class="st designed">Designed</span></h4><p>e2e jobs go to a runner pool with more CPU and RAM, using the Playwright image. The other lanes use a slim Node image (ADR-0024 B), so they start faster.</p></div>
+    <div class="card"><h4>6 · Flake quarantine <span class="st designed">Designed</span></h4><p>A big suite has more flaky tests. A test that flakes 3 times in 7 days still runs but stops blocking, has an owner, and expires after 14 days (SPEC-009 R-3). Detecting flakes is built.</p></div>
+    <div class="card"><h4>7 · Test-level affected <span class="st idea">Idea</span></h4><p>Inside an MFE, tag specs by feature (<code>@checkout-payment</code>) and map source folders to tags in config, so an MR to the payment form runs payment specs, not all of checkout. Playwright's <code>--only-changed</code> covers changed spec files.</p></div>
+    <div class="card"><h4>8 · Suite budget <span class="st idea">Idea</span></h4><p><code>cra report</code> flags any suite whose p50 grows past its budget (e.g. 10 min), before it starts to hurt the train. It's a nudge toward contract and component tests.</p></div>
+  </div>
+  <div class="note">Order of work for such a team: first make sure 1–3 are in place (config only). Then turn on the e2e pool (5). Build 4 only if the train or release e2e stage is still the bottleneck: it costs more runner minutes (one setup per shard) but turns a 20–40 minute stage into about 5.</div>
+</section>
+
+<!-- 08 INTEGRATIONS -->
+<section id="integrations">
+  <h2><span class="num">08</span>Third-party integrations</h2>
+  <p class="sub">Every call stays on the private network (ADR-0017): no SaaS, telemetry off (<code>NX_NO_CLOUD</code>, <code>DO_NOT_TRACK</code>), and configured hosts are checked against an allow-list. The last column is what happens when the system is down, which matters as much as the happy path.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>System</th><th>What cra uses</th><th>Auth</th><th>If it's down</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><b>GitLab CI</b></td><td>Component include, dynamic child pipelines, <code>needs</code> DAG, environments, review apps, JUnit reports, auto-cancel</td><td>job token</td><td>nothing runs (it's the platform)</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>GitLab API</b></td><td>MR notes (upsert), pipeline jobs and bridges (report), labels</td><td>Reporter project token, env <code>cra/report</code></td><td>report job logs "skipping"; MR not blocked</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>Nx</b></td><td><code>show projects --json</code>, affected, <code>run-many</code>, task hashing</td><td>—</td><td>graph error → full plan (ADR-0012)</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>Cacheiro</b></td><td>Nx self-hosted cache API: <code>GET/PUT /v1/cache/{hash}</code></td><td>RO token on MRs, RW on main (protected)</td><td>probe fails → local cache only, slower (MR !25, 3.2 m)</td><td><span class="st built">Built</span> vs mock · real <span class="st designed">to verify</span> (OQ-01)</td></tr>
+      <tr><td><b>JFrog Artifactory</b></td><td>Generic repo: PUT with properties, storage API (recorded sha256), AQL</td><td>publish token in <code>cra/publish</code>/<code>cra/sign</code>, read token elsewhere</td><td>release jobs fail with the HTTP status; the environment manifest isn't changed</td><td><span class="st built">Built</span> vs mock</td></tr>
+      <tr><td><b>JFrog npm remote</b></td><td>All package installs, 3-day minimum release age</td><td>registry config</td><td>install fails (no fallback to the public registry, by design)</td><td><span class="st built">Built</span> (Verdaccio)</td></tr>
+      <tr><td><b>JFrog Xray</b></td><td>Dependency + licence scan side lane; scan of published artifact gates prod</td><td>read token</td><td>advisory on MR; blocks prod promotion</td><td><span class="st designed">Designed</span></td></tr>
+      <tr><td><b>S3 + CDN</b></td><td>Previews, environment folders, manifests (SigV4, no SDK)</td><td>S3 key pair</td><td>deploy fails; previous env manifest stays live</td><td><span class="st built">Built</span> (RustFS)</td></tr>
+      <tr><td><b>SonarQube</b></td><td>MR analysis, quality gate at merge</td><td>project token</td><td>advisory lane; nobody <code>needs</code> it</td><td><span class="st designed">Designed</span> stub</td></tr>
+      <tr><td><b>gitleaks</b></td><td>Secrets scan on every MR, own image, no install</td><td>—</td><td>lane fails (blocking, it's cheap)</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><b>cosign + KMS</b></td><td>Sign digests with a KMS key ref (Vault transit)</td><td>OIDC → Vault, protected runner</td><td>sign fails; nothing released</td><td><span class="st designed">Designed</span> (POC: PEM)</td></tr>
+      <tr><td><b>SIEM</b></td><td>CloudEvents for publish, sign, promote, rollback, refusals</td><td>HEC-style token</td><td>buffer + retry; never blocks a release</td><td><span class="st designed">Designed</span> (POC: job log)</td></tr>
+      <tr><td><b>Renovate</b></td><td>Self-hosted CLI on a renovate pool; opens grouped MRs through the npm proxy</td><td>bot token</td><td>no update MRs that night</td><td><span class="st partial">Partial</span> config only</td></tr>
+      <tr><td><b>Playwright browsers</b></td><td>Baked into the image; on-demand install via an internal mirror</td><td>—</td><td>—</td><td><span class="st built">Built</span> image · mirror <span class="st designed">Designed</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 09 NIGHTLY -->
+<section id="nightly">
+  <h2><span class="num">09</span>The nightly agent and Renovate</h2>
+  <p class="sub">Daytime pipelines are fast because they trust the cache and skip work. The night is when we check that trust: rebuild everything without the cache, run every e2e suite, and let dependency updates merge while nobody is waiting on the train. The planner already supports the <code>nightly</code> and <code>renovate</code> contexts. What's missing is the schedule and the jobs that act on the results. The nightly run is a health check for cache honesty, not a path to prod (ADR-0027); comparing its file digests with the published artifact is designed, not built.</p>
+  <figure>
+    <svg viewBox="0 0 980 300" role="img" aria-label="Night timeline from 21:00 to 07:00: Renovate opens capped grouped MRs from 22:00, and rebases its open MRs onto main until 05:00 so they are green for review in the morning, then the nightly pipeline checks cache parity and runs full e2e, and a morning digest is published at 06:30.">
+      <g id="night"></g>
+    </svg>
+    <figcaption>Proposed schedule for one repo, UTC. Renovate's schedule, caps and nightly rebase are real in acme-ui's <code>renovate.json</code>. The nightly jobs are designed (ADR-0003 §3, ADR-0008, SPEC-009); the digest and the coupling with the image are new ideas.</figcaption>
+  </figure>
+  <div class="cards">
+    <div class="card"><h4>Cache parity <span class="st designed">Designed</span></h4><p>Rebuild everything with <code>--skip-nx-cache</code>, then compare output hashes with the cache entries. A mismatch means a task is non-deterministic or the cache is poisoned: alert, evict the entry, and emit <code>cache.parity_mismatch</code>.</p></div>
+    <div class="card"><h4>Full e2e on dev <span class="st partial">Partial</span></h4><p>The planner already emits full, sharded e2e against dev for <code>nightly</code>. Not yet built: if it fails, <code>cra report</code> names the range of suspect commits since the last green night.</p></div>
+    <div class="card"><h4>Flake rollup <span class="st designed">Designed</span></h4><p>Collect a week of flaky tests from the MR comments and JUnit. Open one MR that updates <code>quarantine.json</code>, with CODEOWNERS as reviewers. A person merges it; the job never merges anything itself.</p></div>
+    <div class="card"><h4>Renovate, safely <span class="st partial">Partial</span></h4><ul><li>Grouped (nx, vite+vitest, lint+format, playwright), max 2 MRs an hour and 5 open, 3-day release age: <b>config built</b></li><li>No auto-merge: a developer reviews and merges every Renovate MR (ADR-0014, amended 2026-12-01). Renovate rebases its MRs only at night, so they're green each morning; majors wait for approval on the dashboard: <b>config built</b></li><li>Its own low-priority runner pool; the planner reads the lockfile so a bump isn't a full run: <b>planning built</b>, pool designed</li></ul></div>
+    <div class="card"><h4>Renovate × image <span class="st idea">Idea</span></h4><p><b>A gap today:</b> Renovate can bump <code>@playwright/test</code>, but the browsers come from the image, so e2e breaks until someone rebuilds the image. Fix: group the package with the image tag (a Renovate regex manager on the <code>image:</code> input, using the ADR-0024 catalog), and run <code>cra doctor</code> on Renovate MRs to block a mismatch.</p></div>
+    <div class="card"><h4>Morning digest <span class="st idea">Idea</span></h4><p>One page by 06:30: p50 and p90 for yesterday, slowest suites, new flakes, parity result, Renovate merged and waiting, and a capacity estimate. Published as a JSON + Markdown artifact that the IDP scorecard can read.</p></div>
+  </div>
+  <div class="note idea"><b>Optional, later: an assistant agent.</b> If an approved, self-hosted model becomes available (ADR-0017 rules out SaaS), it could read nightly failures and draft a short triage note (flake, real regression or infrastructure), draft upgrade notes on major Renovate MRs, and open <code>cra doctor</code> fix MRs. It would only read logs and write comments or MRs. It would never hold protected variables, approve or merge. It isn't in any ADR. It would need its own ADR and a security review first.</div>
+</section>
+
+<!-- 10 MERGE SAFETY -->
+<section id="merge">
+  <h2><span class="num">10</span>Merge safety: profiles, and recovery when main goes red</h2>
+  <p class="sub">For a security-critical product, what lands on main matters more than how fast it lands: every main commit tested exactly as it lands, nothing skipping the train, and a red main fixed without waiting for a person. Speed still matters for one kind of change, a security fix, so "strict" means <b>no bypass</b>, not <b>slow</b>. Teams pick a profile at setup (ADR-0025, <span class="st designed">Designed</span>).</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>strict (security-critical)</th><th>balanced (default = ADR-0015)</th><th>throughput</th></tr></thead>
+    <tbody>
+      <tr><td>Gate</td><td>Train on <code>main</code> and <code>release/*</code>; car base = target only</td><td>Train on <code>main</code>; <code>previous-car</code> opt-in</td><td>Merged results + fast-revert (Premium). Free: up-to-date + affected e2e on MRs + fast-revert</td></tr>
+      <tr><td>In each car</td><td>Affected full e2e · gitleaks, Xray, Sonar gate blocking</td><td>Affected e2e · gitleaks, Xray blocking</td><td>Smoke · advisory</td></tr>
+      <tr><td>Skip the train</td><td>Off · break-glass: 2 approvers + audit event</td><td>Maintainers, audited</td><td>Allowed</td></tr>
+      <tr><td>Parallel cars · batching</td><td>4 · group size 1</td><td>8 · 1–3</td><td>20 · up to 5</td></tr>
+      <tr><td>Security fix</td><td colspan="3">Priority, never less testing. GitHub: "jump to the top" (the car still runs). GitLab trains are first in, first out (OQ-25): break-glass only with a fresh green merged-results pipeline</td></tr>
+      <tr><td>Red main after retry</td><td><b>Stop the line + auto-revert</b></td><td>Revert MR, a person merges</td><td>Notice on open MRs</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <svg viewBox="0 0 980 300" role="img" aria-label="Main fails, failed jobs are retried once; if green it is a flake. If still red, the line stops, a revert MR is tested against current main and merged, and main is green again. Exceptions page the owners. A red main publishes nothing; prod is never touched.">
+      <defs><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+      <rect class="wr" x="20" y="40" width="120" height="56" rx="6"/><text class="b" x="32" y="64">main fails</text><text class="m s" x="32" y="82">post-merge</text>
+      <rect class="bx" x="170" y="40" width="120" height="56" rx="6"/><text class="b" x="182" y="64">retry once</text><text class="m s" x="182" y="82">infra: auto</text>
+      <path class="bx" d="M345,34 L392,68 L345,102 L298,68 Z"/><text class="s" text-anchor="middle" x="345" y="66">still</text><text class="s" text-anchor="middle" x="345" y="80">red?</text>
+      <rect class="ac" x="420" y="40" width="120" height="56" rx="6"/><text class="b" x="432" y="64">stop the line</text><text class="m s" x="432" y="82">cars wait</text>
+      <rect class="ac" x="570" y="40" width="120" height="56" rx="6"/><text class="b" x="582" y="64">revert MR</text><text class="m s" x="582" y="82">vs current main</text>
+      <rect class="ac" x="720" y="40" width="120" height="56" rx="6"/><text class="b" x="732" y="64">merge</text><text class="m s" x="732" y="82">bot or person</text>
+      <rect class="bx" x="860" y="40" width="100" height="56" rx="6"/><text class="b" x="870" y="64">main green</text><text class="m s" x="870" y="82">cars restart</text>
+      <line class="ln" x1="140" y1="68" x2="168" y2="68" marker-end="url(#e)"/>
+      <line class="ln" x1="290" y1="68" x2="296" y2="68" marker-end="url(#e)"/>
+      <line class="ln" x1="392" y1="68" x2="418" y2="68" marker-end="url(#e)"/><text class="m s halo" x="396" y="60">yes</text>
+      <line class="ln" x1="540" y1="68" x2="568" y2="68" marker-end="url(#e)"/>
+      <line class="ln" x1="690" y1="68" x2="718" y2="68" marker-end="url(#e)"/>
+      <line class="ln" x1="840" y1="68" x2="858" y2="68" marker-end="url(#e)"/>
+      <line class="ln" x1="345" y1="102" x2="345" y2="146" marker-end="url(#e)"/><text class="m s halo" x="352" y="128">no</text>
+      <rect class="bx" x="250" y="148" width="190" height="44" rx="6"/><text x="262" y="167">flake: recorded</text><text class="m s" x="262" y="183">no revert, no rollback</text>
+      <line class="ln dash" x1="630" y1="96" x2="630" y2="146" marker-end="url(#e)"/>
+      <rect class="ds" x="470" y="148" width="370" height="44" rx="6"/><text x="482" y="167">no auto-revert: security fix · conflict · infra</text><text class="m s" x="482" y="183">→ page owners, line stays stopped, fix forward</text>
+      <text class="m s" x="20" y="228">ENVIRONMENTS</text>
+      <rect class="ac" x="20" y="236" width="300" height="44" rx="6"/><text x="32" y="255">red main publishes nothing</text><text class="m s" x="32" y="271">publish needs every check · Built</text>
+      <rect class="ds" x="340" y="236" width="300" height="44" rx="6"/><text x="352" y="255">failed after release dev?</text><text class="m s" x="352" y="271">→ cra rollback --env dev · Designed</text>
+      <rect class="bx" x="660" y="236" width="300" height="44" rx="6"/><text x="672" y="255">prod: never touched</text><text class="m s" x="672" y="271">only a manual promote, after evidence</text>
+    </svg>
+    <figcaption>"Roll back when main fails" mostly means reverting the code, because a red main never ships. The revert MR is tested against current main while the line is stopped, so the tested tree is the one that lands: it's as good as a train car, and it gets ahead of a first-in-first-out train without skipping a test.</figcaption>
+  </figure>
+  <div class="note warn"><b>The costs, stated plainly.</b> Strict adds merge latency: a car takes about as long as an MR pipeline with affected e2e (7.6–9.4 min for hub changes on acme-ui). A stopped line holds every merge for one revert pipeline (≈ 4.6 min p50). The cra bot needs a token that can merge to main. It lives only in a protected <code>cra/recover</code> environment and is audited like the signing key. For the bot to merge reverts without a human approval, the security team has to sign off on that (OQ-25). Until then, strict uses <code>revert-mr</code>.</div>
+</section>
+
+<!-- 10 TRUST -->
+<section id="trust">
+  <h2><span class="num">11</span>Trust boundaries: who holds which key</h2>
+  <p class="sub">An MR runs code nobody has reviewed yet. The design rule is that such a job never sees a credential that could change what ships. Details: migration guide §6 and ADRs 0003, 0020, 0021.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Job</th><th>Runs repo code?</th><th>Credential</th><th>How it's limited</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>MR / train / renovate checks</td><td>yes</td><td><code>CRA_CACHE_TOKEN_RO</code>, S3 keys</td><td>RO token: writes get 403. "Protected variables in MR pipelines" is off</td><td><span class="st built">Built</span></td></tr>
+      <tr><td>main checks</td><td>yes (merged code)</td><td><code>CRA_CACHE_TOKEN_RW</code></td><td>protected variable; an existing key returns 409, never overwritten</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>publish</code></td><td>no (uploads files)</td><td>JFrog publish token</td><td>environment <code>cra/publish</code>, protected refs only; an existing version is refused</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>sign</code></td><td><b>no</b>: no install, no repo code</td><td>signing key</td><td>environment <code>cra/sign</code>; the key guard fails any other job that can see it</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>release</code>, <code>promote</code>, <code>rollback</code></td><td>no</td><td>JFrog read + S3</td><td>refuses on a bad signature, wrong provenance or digest mismatch (tamper demo)</td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>record evidence</code></td><td><b>no</b>: no install, no repo code. The full e2e, which does run repo code, is a separate job without the key</td><td>signing key + JFrog publish</td><td>environment <code>cra/sign</code>; the key guard applies. Writes only the evidence record for the versions under test</td><td><span class="st built">Built</span> unit-tested</td></tr>
+      <tr><td><code>cra:report</code></td><td>no</td><td>GitLab API token</td><td>environment <code>cra/report</code></td><td><span class="st built">Built</span></td></tr>
+      <tr><td><code>cra:main-recover</code></td><td>no</td><td>bot token: branch, MR, merge on main</td><td>environment <code>cra/recover</code>, protected; only <code>cra::revert</code> MRs</td><td><span class="st designed">Designed</span> ADR-0025</td></tr>
+      <tr><td>Runner isolation</td><td>—</td><td>—</td><td>one pod or VM per job for unmerged code, no Docker socket, egress deny; a separate protected pool</td><td><span class="st designed">Designed</span> ADR-0021</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><b>Known gap:</b> previews and environments share one S3 key pair, so an MR job could in principle write to <code>envs/</code>. Fix: a preview-only key on MR jobs, and an env-writer key scoped to the release environments.</div>
+</section>
+
+<!-- 11 EXTEND -->
+<section id="extend">
+  <h2><span class="num">12</span>How to add a tool or a version</h2>
+  <p class="sub">The same steps whether it's Turborepo, npm, Jest, Cypress, GitHub Actions or a new Playwright version. A team asks; they stay on their old pipeline until it ships (ADR-0024).</p>
+  <div class="cards">
+    <div class="card"><h4>1 · Implement the interface</h4><p>One file behind an existing interface: <code>GraphProvider</code>, an install adapter, <code>CiEmitter</code>, <code>Signer</code>… The planner doesn't change. For a version: add an image to the catalog instead.</p></div>
+    <div class="card"><h4>2 · Wire it to config</h4><p>Choose the implementation from the config value through a factory (SPEC-003 R-2). The schema already has the values (<code>graph.provider: turbo</code>, <code>packageManager: npm</code>); the factory isn't built yet.</p></div>
+    <div class="card"><h4>3 · Contract tests + fixture repo</h4><p>The shared adapter test suite (SPEC-003 AC-1, to build), the SPEC-002 planner tests, and a generated fixture repo for that stack in CI, the way acme-ui covers Nx + pnpm.</p></div>
+    <div class="card"><h4>4 · Teach doctor, ship a minor</h4><p><code>cra doctor</code> recognises the stack, and the IDP scorecard shows it as supported. Release in a minor <code>fe-pipeline</code> version; the team pins it and starts at stage 0 of the migration guide.</p></div>
+  </div>
+</section>
+
+<!-- 12 GAPS -->
+<section id="gaps">
+  <h2><span class="num">13</span>Gaps and roadmap</h2>
+  <p class="sub">An honest list, from what we found while building and running acme-ui. The first four are cheap and worth doing before a second repo onboards.</p>
+  <div class="filter" role="group" aria-label="Filter by status">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="now" aria-pressed="false">Before repo #2</button>
+    <button type="button" data-f="next" aria-pressed="false">Next</button>
+    <button type="button" data-f="later" aria-pressed="false">Later</button>
+  </div>
+  <div class="tbl"><table id="gapt">
+    <thead><tr><th>Gap</th><th>Why it matters</th><th>Fix</th><th>When</th></tr></thead>
+    <tbody>
+      <tr data-w="now"><td><b>Config accepts options that aren't built</b></td><td><code>graph.provider: turbo</code> and <code>packageManager: npm</code> pass validation, but cra still runs Nx and pnpm. A team could think they're supported</td><td>Reject them with "not supported in 1.3.x, see ADR-0024" until the adapter ships</td><td>Before repo #2 · small</td></tr>
+      <tr data-w="now"><td><b>doctor misses image and GitLab checks</b></td><td>It doesn't compare Node and Playwright with the image, or check runner tags, branch protection, variable scopes or prod environment protection: the problems we actually hit on acme-ui. Two fix messages point at wrong references</td><td>cra 1.3.3: add these checks, fix the messages</td><td>Before repo #2 · small</td></tr>
+      <tr data-w="now"><td><b>One S3 key pair</b></td><td>MR jobs can write to environment folders</td><td>Separate preview and env-writer keys (§11)</td><td>Before repo #2 · small</td></tr>
+      <tr data-w="now"><td><b>Renovate can break e2e</b></td><td>A <code>@playwright/test</code> bump without a new image means a browser mismatch</td><td>Group with the image tag, and run doctor on Renovate MRs (§9)</td><td>Before repo #2 · small</td></tr>
+      <tr data-w="next"><td>No adapter factory, no shared contract tests</td><td>Wiring is direct (<code>nxGraph()</code> in <code>cli.ts</code>). A second implementation would mean editing callers</td><td>SPEC-003 R-2 factory + AC-1 suite</td><td>Next</td></tr>
+      <tr data-w="next"><td>Round-robin shards; hard-coded minimum per shard</td><td>Unbalanced shards; a big e2e suite can't be split (§7)</td><td>Duration-weighted shards (SPEC-002 R-5); configurable minimum; test-level e2e shards</td><td>Next</td></tr>
+      <tr data-w="next"><td>Nightly not scheduled; parity and quarantine not built</td><td>The cache is trusted without being checked; flakes are found but not quarantined</td><td>§9: schedule, parity job, quarantine MR</td><td>Next</td></tr>
+      <tr data-w="next"><td><b>No automatic recovery for a red main</b></td><td>Today a red main waits for a person (Revert button); with trains, cars keep merging on top of it. It publishes nothing</td><td>ADR-0025: retry once, stop the line, auto-revert; decision 3 covers repos without a train (~1–2 weeks)</td><td>Next</td></tr>
+      <tr data-w="next"><td><s>main base = previous push</s> fixed in 1.4.1</td><td>Proven harmful: cancelled main pipelines let a broken main go green and publish to dev (merge-train run t1)</td><td>Last green main commit via the API, full plan if unknown (SPEC-002 R-1, built)</td><td>Done</td></tr>
+      <tr data-w="next"><td>Network adapters have no retries; promotion concurrency untested</td><td>A blip fails a release job; two promotions at once rely on revision checks with no test</td><td>Bounded retry with backoff (SPEC-003 R-3); concurrent-promotion test</td><td>Next</td></tr>
+      <tr data-w="next"><td>Lockfile change → cold install (~7 min, one shard)</td><td>The slowest normal MR kind after hub changes</td><td>Pre-baked store per lockfile on main (ADR-0019 A+)</td><td>Next</td></tr>
+      <tr data-w="next"><td>Metrics only from the API, on a laptop</td><td>No per-pipeline <code>cra-metrics.json</code>, no trend over time</td><td>SPEC-009 R-4 metrics file + nightly digest</td><td>Next</td></tr>
+      <tr data-w="later"><td>Signing key in a variable</td><td>A protected variable is weaker than a KMS</td><td>cosign + Vault transit Signer, OIDC on the protected pool</td><td>Later (before prod use)</td></tr>
+      <tr data-w="later"><td>Sonar and Xray are stub lanes; SIEM events go to the job log</td><td>The security story is designed, not shown</td><td>Real Scanner and EventSink adapters (ADR-0009, ADR-0022)</td><td>Later</td></tr>
+      <tr data-w="later"><td>Runner isolation and enforced scans</td><td>Unmerged code shares a Docker host; an MR could edit the CI to drop a scan</td><td>Pod per job, protected pool, scan execution policies or <code>cra:compliance</code> (ADR-0021)</td><td>Later (platform)</td></tr>
+      <tr data-w="later"><td>Cache isolation across repos</td><td>With many repos on one Cacheiro, a token must not read or write another repo's entries</td><td>One namespace and token pair per repo; doctor checks it</td><td>Later (repo #3+)</td></tr>
+      <tr data-w="later"><td>Other stacks (Turbo, npm/yarn, Jest, Cypress, GitHub)</td><td>Only Nx + pnpm + GitLab onboard today</td><td>On request, ADR-0024 process (§12)</td><td>Later, on request</td></tr>
+      <tr data-w="later"><td>Merge trains: previous-car base, fast-revert</td><td>Train cars test more than needed; the Free fallback's e2e rule is built (1.4.0), its automatic revert isn't</td><td>ADR-0015, ADR-0023</td><td>Later</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  Sources: <code>packages/cra/src</code>, <code>templates/fe-pipeline/template.yml</code>, <code>docker-compose.yml</code>, ADR-0002–0024, SPEC-001–011, <code>docs/results/</code>, <code>docs/edge-cases.md</code>. Last reviewed 2026-12-01 against cra 1.3.2.
+  · <a href="how-cra-works.html">How cra works</a> · <a href="migration-guide.html">Migration guide</a>
+</footer>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+
+  // 04 plugin rows
+  var rows=[
+    ['mock-cacheiro','Nx remote-cache API','Cacheiro',1],
+    ['mock-jfrog','Artifactory REST','JFrog Artifactory',1],
+    ['RustFS','S3 API (SigV4)','S3 / object store',1],
+    ['nginx edge','HTTP static paths','internal CDN',1],
+    ['Verdaccio','npm registry API','JFrog npm remote',1],
+    ['gitlab.com + runner','GitLab CI + API','self-managed GitLab',1],
+    ['PEM key (variable)','Signer: sign/verify','cosign + KMS',0]
+  ];
+  var g=document.getElementById('rows');
+  rows.forEach(function(r,i){
+    var y=42+i*46;
+    g.appendChild(el('rect',{'class':'sk',x:20,y:y,width:250,height:34,rx:5}));
+    g.appendChild(el('text',{x:34,y:y+22},r[0]));
+    g.appendChild(el('rect',{'class':r[3]?'ac':'wr',x:365,y:y,width:250,height:34,rx:5}));
+    g.appendChild(el('text',{x:379,y:y+22},r[1]));
+    g.appendChild(el('rect',{'class':'bx',x:710,y:y,width:250,height:34,rx:5}));
+    g.appendChild(el('text',{x:724,y:y+22},r[2]));
+    g.appendChild(el('line',{'class':'ln',x1:272,y1:y+17,x2:362,y2:y+17,'marker-end':'url(#c)'}));
+    g.appendChild(el('line',{'class':'ln'+(r[3]?'':' dash'),x1:617,y1:y+17,x2:707,y2:y+17,'marker-end':'url(#c)'}));
+    g.appendChild(el('text',{'class':'m s halo',x:640,y:y+12},r[3]?'config':'new impl'));
+  });
+
+  // 06 DAG column (real durations, release/1.1)
+  var col=[['lint','0.4 m',0],['secrets','0.1 m',0],['typecheck ×4','1.7–2.2 m',0],['test ×4','2.7–3.1 m',0],['build libs','5.2 m',1],['build apps ×3','2.5–3.0 m',0]];
+  var d=document.getElementById('dagcol');
+  col.forEach(function(c,i){
+    var y=20+i*50, cy=y+18;
+    d.appendChild(el('line',{'class':'ln'+(c[2]?' acl':''),x1:120,y1:170,x2:148,y2:cy,'marker-end':c[2]?'url(#da)':'url(#d)'}));
+    d.appendChild(el('rect',{'class':c[2]?'ac':'bx',x:150,y:y,width:190,height:36,rx:5}));
+    d.appendChild(el('text',{x:162,y:y+15},c[0]));
+    d.appendChild(el('text',{'class':'m s',x:162,y:y+30},c[1]));
+    d.appendChild(el('line',{'class':'ln'+(c[2]?' acl':''),x1:340,y1:cy,x2:378,y2:170,'marker-end':c[2]?'url(#da)':'url(#d)'}));
+  });
+
+  // 09 night timeline
+  var n=document.getElementById('night');
+  var X0=150,X1=960,H0=21,H1=31; // 21:00 → 07:00 (31 = 07 next day)
+  function x(h){return X0+(h-H0)/(H1-H0)*(X1-X0);}
+  for(var h=H0;h<=H1;h++){
+    n.appendChild(el('line',{'class':'grid',x1:x(h),y1:30,x2:x(h),y2:262}));
+    n.appendChild(el('text',{'class':'m s','text-anchor':'middle',x:x(h),y:282},String(h%24).padStart(2,'0')+':00'));
+  }
+  var lanes=['Renovate bot','Renovate MRs','Renovate rebase','Nightly pipeline','Report'];
+  lanes.forEach(function(l,i){n.appendChild(el('text',{'class':'b s',x:16,y:58+i*46},l));});
+  function bar(lane,a,b,cls,label){
+    var y=40+lane*46;
+    n.appendChild(el('rect',{'class':cls,x:x(a),y:y,width:Math.max(6,x(b)-x(a)),height:28,rx:4}));
+    n.appendChild(el('text',{'class':'s',x:x(a)+8,y:y+18},label));
+  }
+  bar(0,22,29,'ac','opens grouped MRs · ≤2/h · ≤5 open · 3-day age');
+  bar(1,22,29,'ds','renovate pool · lockfile-aware affected · smoke');
+  bar(2,22,29,'ac','rebase MRs behind main · pipelines re-run');
+  bar(3,29,29.75,'ds','1');
+  bar(3,29.75,30.4,'ds','2');
+  bar(3,30.4,30.8,'ds','3');
+  n.appendChild(el('text',{'class':'m s halo','text-anchor':'end',x:x(29)-10,y:40+3*46+18},'after the rebase window: 1 full build, no cache → parity · 2 full e2e on dev · 3 flake rollup'));
+  bar(4,30.5,31,'id','');
+  n.appendChild(el('text',{'class':'m s halo','text-anchor':'end',x:x(30.5)-10,y:40+4*46+18},'06:30 digest: p50/p90, slow suites, flakes, parity, Renovate → IDP scorecard'));
+})();
+
+// 07 calculator
+(function(){
+  var ids=['M','S','N','T'],v={};
+  function read(){ids.forEach(function(k){v[k]=+document.getElementById('i'+k).value;document.getElementById('v'+k).textContent=v[k];});}
+  var O=0.7;
+  function today(maxShards){
+    var k=Math.max(1,Math.min(maxShards,Math.ceil(v.M/2)));
+    var per=Math.ceil(v.M/k), waves=Math.ceil(k/v.N);
+    return {wall:waves*(per*v.S+O), jobs:k, rmin:v.M*v.S+k*O, note:k+' job'+(k>1?'s':'')+', up to '+per+' suite'+(per>1?'s':'')+' each'};
+  }
+  function split(){
+    var nPer=Math.max(1,Math.ceil(v.S/v.T)), J=v.M*nPer, len=v.S/nPer+O, waves=Math.ceil(J/v.N);
+    return {wall:waves*len, jobs:J, rmin:J*len, note:J+' jobs ('+nPer+' per suite), '+waves+' wave'+(waves>1?'s':'')};
+  }
+  function render(){
+    read();
+    var r=[
+      ['Today, default config','maxShards 3 · Built',today(3),'w'],
+      ['Today, maxShards raised','config only · Built',today(99),'w'],
+      ['Split by test','--shard per suite · Idea',split(),'i']
+    ];
+    var max=Math.max.apply(null,r.map(function(x){return x[2].wall;}));
+    var html=r.map(function(x){
+      var p=x[2];
+      return '<div class="row"><div class="lbl">'+x[0]+'<small>'+x[1]+' · '+p.note+'</small></div>'+
+        '<div class="track"><div class="bar '+x[3]+'" style="width:'+(p.wall/max*100).toFixed(1)+'%"></div></div>'+
+        '<div class="val">'+p.wall.toFixed(1)+' m<small>'+Math.round(p.rmin)+' runner-min</small></div></div>';
+    }).join('');
+    html+='<p style="margin:10px 0 0;font-size:13px;color:var(--muted)">For comparison, an MR runs only the <b>smoke</b> tests of the MFEs it changed (acme-ui: about 0.2 min per smoke job). The full suites above run in the release candidate, on hotfix release branches and nightly. Today each shard takes at least 2 suites (a hard-coded minimum), which is why raising <code>maxShards</code> stops helping.</p>';
+    document.getElementById('calcOut').innerHTML=html;
+  }
+  ids.forEach(function(k){document.getElementById('i'+k).addEventListener('input',render);});
+  render();
+})();
+
+// 12 gap filter
+(function(){
+  var btns=document.querySelectorAll('.filter button'), rows=document.querySelectorAll('#gapt tbody tr');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    var f=b.getAttribute('data-f');
+    rows.forEach(function(r){r.hidden=!(f==='all'||r.getAttribute('data-w')===f);});
+  });});
+})();
+</script>
+</body>
+</html>

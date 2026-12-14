@@ -1,0 +1,103 @@
+# SPEC-007: local stack. `docker compose up -d` then `scripts/register-runner.sh` (once).
+# Host ports (127.0.0.1 only): edge 18080, s3 19000/19001, cacheiro 18090, jfrog 18081, npm-proxy 14873.
+# Every service has a *.example.internal alias on cra-net; CI jobs join the same network.
+name: cra
+
+x-node: &node
+  image: node:26-alpine3.24
+  restart: unless-stopped
+  environment: &node-env
+    CRA_MODE: mock
+
+services:
+  # S3-compatible object storage (previews, environments). MinIO stopped publishing images in 2025, so RustFS.
+  s3:
+    image: rustfs/rustfs:1.0.7
+    restart: unless-stopped
+    depends_on: { s3-perms: { condition: service_completed_successfully } }
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-cra-local}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-cra-local-secret}
+    volumes: [s3-data:/data]
+    ports: ["127.0.0.1:19000:9000", "127.0.0.1:19001:9001"]
+    networks: { cra-net: { aliases: [s3.example.internal] } }
+
+  s3-perms: # RustFS runs as uid 10001; named volumes start root-owned
+    image: node:26-alpine3.24
+    command: chown -R 10001:10001 /data
+    volumes: [s3-data:/data]
+
+  s3-init: # buckets + anonymous read for previews/envs (served through the edge)
+    image: amazon/aws-cli:2.42.2
+    depends_on: [s3]
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-cra-local}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-cra-local-secret}
+      AWS_DEFAULT_REGION: us-east-1
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        E="--endpoint-url http://s3.example.internal:9000"
+        for i in $$(seq 1 30); do aws $$E s3 ls >/dev/null 2>&1 && break; sleep 1; done
+        for b in previews envs; do
+          aws $$E s3 mb s3://$$b 2>/dev/null || true
+          aws $$E s3api put-bucket-policy --bucket $$b --policy "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":[\"s3:GetObject\"],\"Resource\":[\"arn:aws:s3:::$$b/*\"]}]}"
+        done
+        echo buckets ready
+    networks: [cra-net]
+
+  edge: # internal-only "CDN": /preview/<id>/... and /envs/<env>/...
+    image: nginx:1.30.8-alpine
+    restart: unless-stopped
+    depends_on: [s3]
+    volumes: [./mocks/edge/nginx.conf:/etc/nginx/conf.d/default.conf:ro]
+    ports: ["127.0.0.1:18080:80"]
+    networks: { cra-net: { aliases: [edge.example.internal] } }
+
+  mock-cacheiro:
+    <<: *node
+    command: node /app/server.ts
+    environment:
+      <<: *node-env
+      CACHE_TOKENS: ${CACHE_TOKENS:-ro-mr-local,rw-main-local}
+    volumes: [./mocks/mock-cacheiro:/app:ro, cache-data:/data]
+    ports: ["127.0.0.1:18090:8090"]
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:8090/healthz"], interval: 5s, retries: 10 }
+    networks: { cra-net: { aliases: [cacheiro.example.internal] } }
+
+  mock-jfrog:
+    <<: *node
+    command: node /app/server.ts
+    environment:
+      <<: *node-env
+      JFROG_TOKENS: ${JFROG_TOKENS:-ro-read-local,rw-publish-local}
+    volumes: [./mocks/mock-jfrog:/app:ro, jfrog-data:/data]
+    ports: ["127.0.0.1:18081:8081"]
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:8081/healthz"], interval: 5s, retries: 10 }
+    networks: { cra-net: { aliases: [jfrog.example.internal] } }
+
+  npm-proxy: # stand-in for the JFrog npm remote repo (ADR-0018); uplink to npmjs only in mock mode
+    image: verdaccio/verdaccio:6.11.3
+    restart: unless-stopped
+    volumes: [./mocks/npm-proxy/config.yaml:/verdaccio/conf/config.yaml:ro, npm-storage:/verdaccio/storage]
+    ports: ["127.0.0.1:14873:4873"]
+    networks: { cra-net: { aliases: [npm-proxy.example.internal] } }
+
+  gitlab-runner: # self-hosted runner (CON-03). Docker executor; job containers join cra-net.
+    image: gitlab/gitlab-runner:alpine-v19.6.1
+    restart: unless-stopped
+    volumes:
+      - ./.runner:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock # runner manager only; job containers never get it (ADR-0021)
+    networks: [cra-net]
+
+networks:
+  cra-net:
+    name: cra-net
+
+volumes:
+  s3-data:
+  cache-data:
+  jfrog-data:
+  npm-storage:

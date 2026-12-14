@@ -1,0 +1,136 @@
+# Note (2026-12-04): the release/1.0 and release/1.1 runs below were measured on the superseded two-route design (a release branch used for a normal release). They are history, not evidence for the single release route (cra 1.5.0, not yet run on a real pipeline).
+23:46:00 E1 cache down
+23:47:00 E1 MR !25 pipeline 3135893160 → failed (cache back up)
+pipeline 3135893160 failed ref=refs/merge-requests/25/head source=merge_request_event wall(created→finished)=  0.8m
+pipeline 3135893160 failed ref=refs/merge-requests/25/head source=merge_request_event wall(created→finished)=  0.8m
+  cra:report                 success   run   0.1m queue   0.0m 
+  cra:run → child 3135893535 failed
+    lint                       canceled  run   0.3m queue   0.0m 
+    typecheck 1/1              failed    run   0.3m queue   0.1m script_failure
+    test 1/1                   canceled  run   0.3m queue   0.1m 
+    build apps                 failed    run   0.2m queue   0.1m script_failure
+    e2e smoke 1/1              canceled  run    -   queue    -   
+    e2e full (on demand)       canceled  run    -   queue    -   
+23:47:02 E2 + E3 fail-fast and flaky
+23:50:43 E2 MR !26 pipeline 3135894830 → failed
+pipeline 3135894830 failed ref=refs/merge-requests/26/head source=merge_request_event wall(created→finished)=  2.8m
+pipeline 3135894830 failed ref=refs/merge-requests/26/head source=merge_request_event wall(created→finished)=  2.8m
+  cra:report                 success   run   0.1m queue   0.0m 
+  cra:run → child 3135895273 failed
+    test 1/2                   failed    run   1.1m queue   0.1m script_failure
+    e2e affected 1/3           canceled  run   1.3m queue   0.0m 
+    e2e affected 2/3           canceled  run   1.3m queue   0.0m 
+    e2e affected 3/3           canceled  run   1.3m queue   0.1m 
+23:50:46 E3 MR !27 pipeline 3135895674 → success
+pipeline 3135895674 success ref=refs/merge-requests/27/head source=merge_request_event wall(created→finished)=  1.0m
+  cra:report                 success   run   0.1m queue   0.1m 
+  comment on !26: ### ❌ 1 job(s) failed. First: `test 1/2`
+  comment on !27: ### ✅ All checks passed
+23:50:49 E4 release branch
+23:56:55 E4 release/1.0 pipeline 3135902323 → failed
+pipeline 3135902323 failed ref=release/1.0 source=push wall(created→finished)=  5.9m
+  cra:plan                   success   run   0.2m queue   0.0m 
+  cra:run → child 3135902674 failed
+    lint                       success   run   0.4m queue   0.1m 
+    secrets                    success   run   0.1m queue   0.1m 
+    typecheck 1/4              success   run   2.1m queue   0.1m 
+    typecheck 2/4              success   run   2.1m queue   0.1m 
+    typecheck 3/4              success   run   2.2m queue   0.1m 
+    typecheck 4/4              success   run   1.7m queue   0.1m 
+    test 1/4                   success   run   2.9m queue   0.1m 
+    test 2/4                   success   run   3.2m queue   0.1m 
+    test 3/4                   success   run   2.8m queue   0.1m 
+    test 4/4                   success   run   2.8m queue   0.1m 
+    build libs                 success   run   5.2m queue   0.1m 
+    build apps 1/3             success   run   2.9m queue   0.1m 
+    build apps 2/3             success   run   2.5m queue   0.1m 
+    build apps 3/3             success   run   2.6m queue   0.4m 
+    publish                    failed    run   0.2m queue   0.0m script_failure
+    sign                       skipped   run    -   queue    -   
+    release staging            skipped   run    -   queue    -   
+    e2e full 1/3               skipped   run    -   queue    -   
+    e2e full 2/3               skipped   run    -   queue    -   
+    e2e full 3/3               skipped   run    -   queue    -   
+    promote prod               canceled  run    -   queue    -   
+    rollback prod (undo last change) canceled  run    -   queue    -   
+23:56:57 done
+00:01:31 --- re-run on cra 1.3.2; main 3135916413 → success
+00:01:31 E1' cache down
+00:05:03 E1' MR !25 pipeline 3135921709 → success (cache stats: {"down":true,"hits":558,"misses":1002,"puts":388,"rejectedReadOnly":592,"rejectedExists":0,"unauthorized":0})
+pipeline 3135921709 success ref=refs/merge-requests/25/head source=merge_request_event wall(created→finished)=  3.2m
+  cra:plan                   success   run   0.3m queue   0.0m 
+  cra:report                 success   run   0.1m queue   0.0m 
+  cra:run → child 3135922386 success
+    lint                       success   run   0.3m queue   0.0m 
+    secrets                    success   run   0.1m queue   0.1m 
+    typecheck 1/1              success   run   0.9m queue   0.1m 
+    test 1/1                   success   run   1.0m queue   0.1m 
+    build apps                 success   run   2.3m queue   0.1m 
+    e2e smoke 1/1              success   run   0.2m queue   0.0m 
+    e2e full (on demand)       manual    run    -   queue    -   
+00:05:05 E3' flaky
+00:07:29 E3' MR !27 pipeline 3135931693 → success
+pipeline 3135931693 success ref=refs/merge-requests/27/head source=merge_request_event wall(created→finished)=  1.6m
+  cra:plan                   success   run   0.2m queue   0.0m 
+  cra:report                 success   run   0.1m queue   0.0m 
+  cra:run → child 3135932469 success
+    lint                       success   run   0.3m queue   0.0m 
+    secrets                    success   run   0.1m queue   0.1m 
+    e2e affected 1/1           success   run   1.0m queue   0.1m 
+   | <!-- cra-report -->
+   | ### ✅ Passed, with flaky tests
+   | **Plan:** `affected` · 1 affected project(s) · cache `read` · e2e `affected`  
+   | **Why:** affected: 1 of 49 projects; risk: label e2e::full; e2e tests changed (@acme/checkout-e2e)
+   | 
+   | **⚠️ Flaky (failed, then passed on retry): 1.** Counted as a flake, not a pass (REQ-B09); quarantine owner: CODEOWNERS.
+   | 
+   | - `e2e affected 1/1: [chromium] › tests/checkout.spec.ts:15:1 › checkout journey 1 @flaky-demo`
+00:07:31 E4' release/1.1
+00:16:56 E4' release/1.1 pipeline 3135942025 → success
+pipeline 3135942025 success ref=release/1.1 source=push wall(created→finished)=  9.2m
+  cra:plan                   success   run   0.2m queue   0.0m 
+  cra:run → child 3135943364 success
+    lint                       success   run   0.4m queue   0.1m 
+    secrets                    success   run   0.1m queue   0.1m 
+    typecheck 1/4              success   run   2.0m queue   0.1m 
+    typecheck 2/4              success   run   2.1m queue   0.1m 
+    typecheck 3/4              success   run   2.2m queue   0.1m 
+    typecheck 4/4              success   run   1.7m queue   0.1m 
+    test 1/4                   success   run   2.8m queue   0.1m 
+    test 2/4                   success   run   3.1m queue   0.1m 
+    test 3/4                   success   run   2.7m queue   0.1m 
+    test 4/4                   success   run   2.8m queue   0.1m 
+    build libs                 success   run   5.2m queue   0.1m 
+    build apps 1/3             success   run   3.0m queue   0.1m 
+    build apps 2/3             success   run   2.5m queue   0.2m 
+    build apps 3/3             success   run   2.6m queue   0.4m 
+    publish                    success   run   0.2m queue   0.0m 
+    sign                       success   run   0.1m queue   0.0m 
+    release staging            success   run   0.1m queue   0.0m 
+    e2e full 1/3               success   run   3.0m queue   0.0m 
+    e2e full 2/3               success   run   2.4m queue   0.0m 
+    e2e full 3/3               success   run   2.5m queue   0.0m 
+    promote prod               manual    run    -   queue    -   
+    rollback prod (undo last change) manual    run    -   queue    -   
+   staging revision 3 by pipeline:3135943364 (release 20261201.81.0+6861e9cd)
+   prod revision 3 by pipeline:3135882875 (rollback checkout→20261201.57.0+327ce0ef)
+00:16:58 re-run done
+14:00:39 E4' promote prod (manual ▶) → prod revision 4 by pipeline:3135943364 (promote staging→prod), all components 20261201.81.0+6861e9cd
+
+==== 2026-12-02 ====
+E5 1.4.0 replay, no merge train (MRs !28-!47, waves of 5, 12 slots)
+   p50 5.2m  p90 7.3m  min 1.5m  max 10.2m  failed 1 (MR !34: replay wrote unformatted tsconfig.base.json, lint at 1.5m, rest cancelled)
+   leaf 5.0m (12) · shared 7.1m (5) · hub 10.2m (1 success; 3.0-3.5m of it queueing) · docs 3.1m
+   ids: docs/results/optimised-1.4.0-ids.txt
+E6 merge train run t1 (GitLab trial; auto-merge via push option)  MRs !48-!55
+   no train cars: every MR merged on its own merged-results pipeline (refs/merge-requests/N/merge only)
+   A (!49 rename) + B (!50 old caller) both merged → main: libs/i18n/src/sample.ts TS2305
+   main pipeline 3145436679 SUCCESS, published dev: plan base = previous push, affected 9 of 49 (i18n not included)
+   reverted by hand: acme-ui ba5222d
+E7 cra 1.4.1 (main base = last green main commit)
+   3145459512: base for main = c44f0a4 (last green main: pipeline 3145436679 (CI_JOB_TOKEN)), full plan (.gitlab-ci.yml changed)
+   3145660413: base for main = 35d4940 (last green main: pipeline 3145650502 (CI_JOB_TOKEN)), affected 12 of 49, after 3 cancelled main pipelines → success
+E8 merge train run t2 (merge-train API, when_pipeline_succeeds)  MRs !56-!63
+   !62 docs car 0.8m merged · !57 A car 6.7m merged · !58 B own pipeline 3145546674 success, car 3145578884 FAILED typecheck 3.3m → removed
+   !56 3.8m · !61 5.1m · !59 5.2m · !63 5.5m · !60 6.0m merged; up to 5 cars at once; no car restarts observed
+   data: docs/results/merge-train-t1.json, merge-train-t2.json

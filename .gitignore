@@ -1,0 +1,41 @@
+node_modules/
+dist/
+coverage/
+.nx/
+.env
+*.log
+.DS_Store
+test-results/
+playwright-report/
+
+# generated sample repo (own git repo, pushed to GitLab separately)
+examples/acme-ui/
+
+.runner/
+
+# local reference material (never pushed)
+docs/00-source/
+
+# signing keys (private key never committed; public key is copied into consuming repos)
+.cra-keys/
+
+
+# environment files: only the placeholder example is committed
+.env.*
+!.env.example
+
+# local editor / tool state
+*.code-workspace
+.github/modernize/
+.vscode/
+.idea/
+
+# local state and credentials
+*.pem
+*.key
+.cra/
+tmp/
+_site/
+
+# local-only material (never pushed)
+docs/presentation/

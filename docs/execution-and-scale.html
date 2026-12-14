@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Execution and scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --sunk:#eef0ec; --fg:#1b2420; --muted:#5a6660; --line:#cfd5cd;
+  --accent:#0f7a5c; --accent-soft:#dcefe7; --warn:#9a5b00; --warn-soft:#fbeed6; --bad:#b3261e; --bad-soft:#f8dedb;
+  --idea:#5b4bb7; --idea-soft:#ebe7fa;
+  --code-bg:#17201c; --code-fg:#e3ece7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111613; --surface:#171e1a; --sunk:#1d2621; --fg:#e4ebe7; --muted:#9aa8a1; --line:#34423b;
+  --accent:#4fc59b; --accent-soft:#163428; --warn:#e0a54a; --warn-soft:#3a2a10; --bad:#f08a80; --bad-soft:#3d1a17;
+  --idea:#b6a9f5; --idea-soft:#272140;
+  --code-bg:#0b100d; --code-fg:#dbe6e0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111613; --surface:#171e1a; --sunk:#1d2621; --fg:#e4ebe7; --muted:#9aa8a1; --line:#34423b;
+  --accent:#4fc59b; --accent-soft:#163428; --warn:#e0a54a; --warn-soft:#3a2a10; --bad:#f08a80; --bad-soft:#3d1a17;
+  --idea:#b6a9f5; --idea-soft:#272140;
+  --code-bg:#0b100d; --code-fg:#dbe6e0; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:38px;line-height:1.12;margin:8px 0 12px;text-wrap:balance;letter-spacing:-.01em;max-width:24ch}
+h2{font-size:22px;margin:0 0 6px;text-wrap:balance}
+h3{font-size:16px;margin:24px 0 6px}
+p{max-width:72ch}
+.lede{font-size:17px;color:var(--muted);margin:0 0 16px}
+a{color:var(--accent)}
+code{font:13px var(--mono);background:var(--sunk);padding:1px 5px;border-radius:4px}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 8px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.fact b{display:block;font:600 20px var(--mono)}
+.fact span{font-size:12px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-block;font:500 13px var(--sans);padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:24px;padding:8px 0;display:flex;gap:4px;overflow-x:auto}
+nav.toc a{font:500 13px var(--sans);white-space:nowrap;padding:5px 9px;border-radius:6px;color:var(--fg);text-decoration:none}
+nav.toc a:hover{background:var(--sunk)}
+nav.toc .n{font:500 11px var(--mono);color:var(--muted);margin-right:4px}
+section{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px;scroll-margin-top:56px}
+.num{font:500 12px var(--mono);color:var(--muted);margin-right:8px}
+.sub{color:var(--muted);margin:0 0 12px}
+figure{margin:12px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:720px}
+figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+svg text{font-family:var(--mono);font-size:12px;fill:var(--fg)}
+svg .m{fill:var(--muted)}
+svg .b{font-weight:600}
+svg .s{font-size:11px}
+svg .bx{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg .sk{fill:var(--sunk);stroke:var(--line);stroke-width:1}
+svg .ac{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+svg .wr{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.2}
+svg .ln{stroke:var(--muted);fill:none;stroke-width:1.3}
+svg .ln.dash{stroke-dasharray:4 3}
+svg .ah{fill:var(--muted)}
+svg .acf{fill:var(--accent)}
+svg .brk{stroke:var(--muted);fill:none;stroke-width:1}
+.tbl{overflow-x:auto;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td code{font-size:12px}
+.st{display:inline-block;font:500 11px var(--mono);padding:1px 8px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.st.built{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.st.partial{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.st.designed{background:var(--sunk);color:var(--muted);border:1px dashed var(--muted)}
+.st.idea{background:var(--idea-soft);color:var(--idea);border:1px dashed var(--idea)}
+.st.measured{background:var(--surface);color:var(--fg);border-color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.card h3{margin:0 0 4px;font-size:15px}
+.card .t{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.card li{margin:3px 0}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;max-width:80ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.idea{border-color:var(--idea);background:var(--idea-soft)}
+pre.code{background:var(--code-bg);color:var(--code-fg);border-radius:8px;padding:12px 14px;font:13px/1.55 var(--mono);overflow-x:auto;margin:8px 0}
+pre.code .c{color:#8fa79b}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px}
+.steps li::before{content:counter(s);font:600 12px var(--mono);color:var(--bg);background:var(--accent);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;margin-top:1px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.calc{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+.calc .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:12px}
+.calc label{font-size:13px;display:grid;gap:4px}
+.calc label span{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.calc label b{font:600 13px var(--mono);color:var(--fg)}
+.calc input[type=range]{width:100%;accent-color:var(--accent)}
+.calc .out{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--sunk);border-radius:8px;padding:10px 12px}
+.kpi b{display:block;font:600 22px var(--mono)}
+.kpi span{font-size:12px;color:var(--muted)}
+.kpi.hi{background:var(--accent-soft)}
+.pool{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+.pool .track{background:var(--sunk);border-radius:4px;height:14px;overflow:hidden}
+.pool .bar{height:100%;background:var(--accent);border-radius:4px}
+.pool .v{font:500 12px var(--mono);text-align:right}
+.qa{display:grid;gap:10px;margin-top:12px}
+.qa details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.qa summary{cursor:pointer;font-weight:600;font-size:15px}
+.qa details p{margin:8px 0 2px;font-size:14px}
+.qa .see{font:500 12px var(--mono);color:var(--muted)}
+footer{margin-top:40px;font-size:13px;color:var(--muted)}
+@media (max-width:820px){h1{font-size:30px}.split,.calc{grid-template-columns:minmax(0,1fr)}.pool{grid-template-columns:70px minmax(0,1fr) 96px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">ci-release-agent · cra 1.5.0 · execution and scale</div>
+  <h1>How cra runs work, and how the runners scale</h1>
+  <p class="lede">Who decides which jobs run in parallel, how many workers a pipeline uses, how runners are sized and scaled for project size, team size and MR volume, and how a very large repo is handled without a third-party orchestrator. Each item is marked <span class="st built">built</span>, <span class="st partial">partial</span>, <span class="st designed">designed</span>, <span class="st idea">idea</span>, or <span class="st measured">measured</span> (from the POC runs).</p>
+  <div class="facts">
+    <div class="fact"><b>0</b><span>third-party orchestrators: cra + GitLab + our runners</span></div>
+    <div class="fact"><b>2 levels</b><span>of parallelism: jobs across runners, Nx tasks inside a job</span></div>
+    <div class="fact"><b>~10 vs 38</b><span>runner-minutes per typical MR (estimate, modelled durations)</span></div>
+    <div class="fact"><b>1.2 min</b><span>queue on the hub MR: capacity is the next lever</span></div>
+  </div>
+  <div class="links">
+    <a class="btn primary" href="#who">Who decides what</a>
+    <a class="btn" href="#calc">Capacity calculator</a>
+    <a class="btn" href="#large">Very large repos</a>
+    <a class="btn" href="#qa">Common questions</a>
+    <a class="btn" href="architecture.html">Architecture</a>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <a href="#who"><span class="n">00</span>Who decides what</a>
+  <a href="#parallel"><span class="n">01</span>What runs in parallel</a>
+  <a href="#patterns"><span class="n">02</span>Why this pattern</a>
+  <a href="#pools"><span class="n">03</span>Runner pools</a>
+  <a href="#scale"><span class="n">04</span>Scaling</a>
+  <a href="#calc"><span class="n">05</span>Calculator</a>
+  <a href="#auto"><span class="n">06</span>Autoscaling</a>
+  <a href="#large"><span class="n">07</span>Very large repos</a>
+  <a href="#secure"><span class="n">08</span>Security</a>
+  <a href="#fail"><span class="n">09</span>When it breaks</a>
+  <a href="#qa"><span class="n">10</span>Questions</a>
+  <a href="#refs"><span class="n">11</span>Related</a>
+</nav>
+
+<!-- 00 -->
+<section id="who">
+  <h2><span class="num">00</span>Who decides what</h2>
+  <p class="sub">cra decides how much parallel work a pipeline asks for. The runner fleet decides how much it gets. Anything asked for beyond the free slots waits in the queue, and that wait counts toward the 10-minute p50.</p>
+  <figure>
+    <svg viewBox="0 0 980 270" role="img" aria-label="cra:plan decides which jobs exist, how wide each lane is, the needs order, runner tags and Nx parallelism. GitLab queues the jobs and starts each when its needs are done. The runner manager matches tags to a pool and runs one pod per job within its limits. The autoscaler adds nodes when pods are pending. cra and GitLab set demand per pipeline; the runner manager and autoscaler set supply for the shared fleet.">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+      <rect class="ac" x="20" y="30" width="210" height="160" rx="8"/>
+      <text class="b" x="36" y="58">cra:plan</text>
+      <text class="s" x="36" y="84">which jobs exist</text>
+      <text class="s" x="36" y="104">how wide (shards per lane)</text>
+      <text class="s" x="36" y="124">order, through needs:</text>
+      <text class="s" x="36" y="144">runner tag per job</text>
+      <text class="s" x="36" y="164">Nx tasks per job</text>
+      <rect class="bx" x="270" y="30" width="210" height="160" rx="8"/>
+      <text class="b" x="286" y="58">GitLab</text>
+      <text class="s" x="286" y="84">queues the jobs</text>
+      <text class="s" x="286" y="104">starts one when its</text>
+      <text class="s" x="286" y="124">needs are done</text>
+      <text class="s" x="286" y="144">cancels older MR runs</text>
+      <text class="s" x="286" y="164">(interruptible)</text>
+      <rect class="bx" x="520" y="30" width="210" height="160" rx="8"/>
+      <text class="b" x="536" y="58">Runner manager</text>
+      <text class="s" x="536" y="84">matches tag → pool</text>
+      <text class="s" x="536" y="104">one pod per job</text>
+      <text class="s" x="536" y="124">concurrent / limit</text>
+      <text class="s" x="536" y="144">cpu + memory per pod</text>
+      <rect class="bx" x="770" y="30" width="190" height="160" rx="8"/>
+      <text class="b" x="786" y="58">Autoscaler</text>
+      <text class="s" x="786" y="84">adds nodes when</text>
+      <text class="s" x="786" y="104">pods are pending</text>
+      <text class="s" x="786" y="124">warm buffer by day</text>
+      <text class="s" x="786" y="144">scales down at night</text>
+      <path class="ln" d="M230,110H266" marker-end="url(#a)"/><text class="m s" x="234" y="102">plan</text>
+      <path class="ln" d="M480,110H516" marker-end="url(#a)"/><text class="m s" x="484" y="102">jobs</text>
+      <path class="ln" d="M730,110H766" marker-end="url(#a)"/><text class="m s" x="734" y="102">pods</text>
+      <path class="brk" d="M20,206V214H480V206"/><text class="b s" x="250" y="234" text-anchor="middle">DEMAND · per pipeline</text>
+      <path class="brk" d="M520,206V214H960V206"/><text class="b s" x="740" y="234" text-anchor="middle">SUPPLY · shared fleet</text>
+      <text class="m s" x="490" y="258" text-anchor="middle">demand above supply = queue time, and queue time counts toward p50</text>
+    </svg>
+    <figcaption>So, to the question "is it decided by GitLab Runner?": the runner decides <i>when</i> and <i>where</i>. cra decides <i>what</i> and <i>how wide</i>.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Question</th><th>Decided by</th><th>Setting</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Which jobs exist for this change</td><td>cra</td><td>affected set, context (MR, train, main, release candidate, hotfix release), e2e tier</td><td><span class="st built">built</span></td></tr>
+      <tr><td>How many shards per lane</td><td>cra</td><td><code>parallelism.*.maxShards</code>, minimum per shard</td><td><span class="st built">built</span></td></tr>
+      <tr><td>What can run at the same time</td><td>cra, through <code>needs:</code></td><td>no stages (ADR-0005)</td><td><span class="st built">built</span></td></tr>
+      <tr><td>Tasks at once inside a job</td><td>cra config → Nx</td><td><code>parallelism.nxParallel</code> (default 3)</td><td><span class="st built">built</span></td></tr>
+      <tr><td>Which machines a job runs on</td><td>cra sets tags, GitLab matches</td><td><code>runner-tag</code> input for all jobs; per-lane pools</td><td><span class="st built">built</span> · <span class="st designed">per lane designed</span></td></tr>
+      <tr><td>When a job starts</td><td>GitLab + runner manager</td><td>free slots, <code>concurrent</code>, <code>limit</code>, <code>request_concurrency</code></td><td>runner platform</td></tr>
+      <tr><td>How many machines exist</td><td>autoscaler</td><td>pending pods / jobs, min and max per pool</td><td>runner platform</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 01 -->
+<section id="parallel">
+  <h2><span class="num">01</span>How cra decides what runs in parallel</h2>
+  <p class="sub">Two levels. The planner splits each lane into a few shard jobs that GitLab spreads across runners. Inside each job, Nx runs several tasks at once and orders them by the graph.</p>
+  <figure>
+    <svg viewBox="0 0 980 300" role="img" aria-label="The measured hub MR had 18 jobs: plan, lint, secrets, three typecheck shards, four test shards, one library build, three app builds, one deploy and three e2e shards. Inside one test shard, Nx runs three test tasks at a time and starts the next as one finishes.">
+      <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0L10,5L0,10z"/></marker></defs>
+      <text class="m s" x="20" y="18">LEVEL 1 · JOBS ACROSS RUNNERS (hub MR, 18 jobs, measured)</text>
+      <g id="lanes"></g>
+      <text class="m s" x="560" y="18">LEVEL 2 · NX TASKS INSIDE ONE JOB</text>
+      <rect class="sk" x="560" y="30" width="400" height="230" rx="8"/>
+      <text class="b s" x="576" y="54">test 2/4 · nx run-many --parallel=3</text>
+      <g id="tasks"></g>
+      <text class="m s" x="576" y="246">a slot frees up → next task starts</text>
+      <path class="ln dash" d="M414,148C480,148 500,100 556,100" marker-end="url(#b)"/>
+    </svg>
+    <figcaption>The job count comes from the plan; the speed of each job comes from the pod's CPU. Raising <code>nxParallel</code> only helps if the pod has the cores and memory for it.</figcaption>
+  </figure>
+  <h3>How the shard count is chosen</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Lane</th><th>Unit</th><th>Today</th><th>Designed (ADR-0026)</th></tr></thead>
+    <tbody>
+      <tr><td>typecheck</td><td>project</td><td>round-robin, ≥ 10 per shard, ≤ <code>maxShards</code> (4)</td><td rowspan="3">bin-packed by past duration, shard count = estimated minutes ÷ <code>targetShardMinutes</code>, capped by <code>maxShards</code>, no shard under ~60 s</td></tr>
+      <tr><td>test</td><td>project</td><td>round-robin, ≥ 6 per shard, ≤ 4</td></tr>
+      <tr><td>build apps</td><td>app</td><td>round-robin, ≥ 3 per shard, ≤ 3</td></tr>
+      <tr><td>e2e</td><td>whole suite</td><td>≥ 2 suites per shard, ≤ 3</td><td>split long suites by test file (<code>--shard=i/N</code>) from past timings <span class="st idea">idea</span></td></tr>
+      <tr><td>lint, secrets, plan, report</td><td>repo</td><td>one job each</td><td>same</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">How many workers one pipeline uses: <b>as many jobs as the plan has</b>, from 3 (docs-only) to 7 (leaf MR) to 18–19 (hub or full plan) in the POC. With 12 slots, the 19-job full plan queued 2.2 minutes for slots <span class="st measured">measured</span>.</div>
+</section>
+
+<!-- 02 -->
+<section id="patterns">
+  <h2><span class="num">02</span>Why this pattern, and not the two common ones</h2>
+  <p class="sub">Without a vendor orchestrator, there are two well-known ways to spread Nx work in GitLab. cra uses a mix of both.</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>One job per affected project</th><th>One big job, <code>nx affected --parallel</code></th><th>cra: a few shards per lane, Nx parallel inside</th></tr></thead>
+    <tbody>
+      <tr><td><b>How</b></td><td>Child pipeline with a job for each project and target</td><td>A single job on a large runner</td><td>Child pipeline; each lane split into balanced shards; each shard runs N Nx tasks</td></tr>
+      <tr><td><b>Start-up cost</b></td><td>20–40 s per job, × hundreds</td><td>Once</td><td>Once per shard (a handful per lane)</td></tr>
+      <tr><td><b>Spreads across the fleet</b></td><td>Yes, too much: a hub change asks for hundreds of slots</td><td>No: one machine is the ceiling</td><td>Yes, within <code>maxShards</code></td></tr>
+      <tr><td><b>Failure visibility</b></td><td>Good, but hundreds of jobs to scan</td><td>Poor: one red job, one long log</td><td>Good: lane + shard, and one MR comment names the test</td></tr>
+      <tr><td><b>Queueing under load</b></td><td>Worst</td><td>Low, but long jobs</td><td>Bounded by the caps</td></tr>
+      <tr><td><b>GitLab limits</b></td><td>Hits the cap on jobs listed in one job's <code>needs:</code></td><td>None</td><td>Fan-in kept small (report and deploy in the parent pipeline)</td></tr>
+      <tr><td><b>Good for</b></td><td>Small repos with few changes</td><td>Medium repos on big self-hosted runners</td><td>Most repos; large ones with the levers in <a href="#large">07</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note warn"><b>The one thing given up without Nx Agents:</b> work is assigned to jobs before the pipeline starts, not while it runs. So a heavy shard sets the pipeline's length. Duration-based balancing and the shard minimum are how cra keeps that small (<a href="adr/0002-graph-provider-nx-default.md">ADR-0002</a>, <a href="adr/0005-dag-and-cache-as-transport.md">ADR-0005</a>).</div>
+</section>
+
+<!-- 03 -->
+<section id="pools">
+  <h2><span class="num">03</span>Runner pools, sizing and executors</h2>
+  <p class="sub">Different lanes need different machines. Lint doesn't need 8 GB; Playwright crashes on 2. Pools are separated by workload and by trust (<a href="adr/0026-execution-and-runner-capacity.md">ADR-0026</a>, <a href="adr/0021-pipeline-hardening.md">ADR-0021</a>). Sizes are starting points: POC tasks were modelled, so CPU needs come from measuring a real repo.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Pool (tag)</th><th>Runs</th><th>Per job</th><th>Node memory cap</th><th>Trust</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><code>fe-light</code></td><td>plan, lint, format, typecheck, test, secrets, report</td><td>2 vCPU · 4 GB</td><td>3 GB</td><td>untrusted (MR code)</td><td><span class="st designed">designed</span></td></tr>
+      <tr><td><code>fe-heavy</code></td><td>build + preview upload</td><td>4 vCPU · 8 GB</td><td>6 GB</td><td>untrusted</td><td><span class="st designed">designed</span></td></tr>
+      <tr><td><code>fe-e2e</code></td><td>e2e shards (Playwright image)</td><td>4 vCPU · 8 GB, bigger <code>/dev/shm</code></td><td>6 GB</td><td>untrusted</td><td><span class="st designed">designed</span></td></tr>
+      <tr><td><code>renovate</code></td><td>Renovate MR pipelines</td><td>as above</td><td>as above</td><td>untrusted, no warm buffer</td><td><span class="st designed">designed</span></td></tr>
+      <tr><td><code>train</code></td><td>merge-train cars</td><td>as above</td><td>as above</td><td>untrusted, capped</td><td><span class="st designed">designed</span></td></tr>
+      <tr><td><code>protected</code></td><td>main, release candidate, hotfix release, sign, publish, promote, record evidence</td><td>as heavy</td><td>6 GB</td><td>trusted: write, sign, deploy</td><td><span class="st designed">designed</span></td></tr>
+      <tr><td>one tag for all</td><td>everything (today)</td><td>whatever the pool is</td><td>—</td><td>per repo</td><td><span class="st built">built</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="split">
+    <div class="card"><div class="t">Executor · preferred</div><h3>Kubernetes, one pod per job</h3><ul><li>Fresh pod per job: no leftovers between MRs</li><li>Images cached on nodes, so start-up stays under 15 s</li><li>CPU and memory requests per pool; request = limit for memory</li><li>Cluster autoscaler adds nodes when pods are pending</li></ul></div>
+    <div class="card"><div class="t">Executor · fallback</div><h3>Docker autoscaler (fleeting)</h3><ul><li>A VM per job (or a few jobs) on EC2 / GCE</li><li>A VM can serve several jobs to keep the dependency store warm (<a href="#warm">06</a>)</li><li>Needs a warm pool of pre-booted VMs, or each job pays 30–90 s to boot</li><li>Simpler where there is no Kubernetes platform</li><li>The POC ran a single machine with the Docker executor, 12 slots</li></ul></div>
+  </div>
+  <div class="note"><b>Memory, measured:</b> about 1 GB per concurrent job in the POC, and 8 jobs on an 8 GB VM were OOM-killed (exit 137). So set <code>NODE_OPTIONS=--max-old-space-size</code> to about 75% of the pod's memory, and choose <code>nxParallel</code> so tasks × memory per task fits the pod.</div>
+</section>
+
+<!-- 04 -->
+<section id="scale">
+  <h2><span class="num">04</span>Scaling for project size, team size and MR count</h2>
+  <p class="sub">Each grows a different thing. Repo size makes each pipeline wider. More people and more MRs make more pipelines at once.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>When this grows</th><th>What grows with it</th><th>Lever</th><th>Who</th></tr></thead>
+    <tbody>
+      <tr><td><b>Projects in the repo</b> (49 → 700)</td><td>Width of each pipeline (jobs per plan), plan time, cache size</td><td>Keep affected sets small first; then raise <code>maxShards</code>, balance by duration, split e2e by file; cache Nx's graph data</td><td>team config + platform</td></tr>
+      <tr><td><b>Developers / teams</b> (12 teams)</td><td>Pipelines per hour</td><td>Pool size and per-pool max; warm buffer in working hours; per-team quota if one team floods</td><td>platform</td></tr>
+      <tr><td><b>MRs and pushes</b></td><td>Pipelines per hour, mostly at peaks</td><td>Interruptible MR jobs (an older pipeline is cancelled on a new push, built); autoscale on pending pods</td><td>cra + platform</td></tr>
+      <tr><td><b>Renovate volume</b></td><td>Bursts at night and in the morning</td><td>Own pool, no warm buffer, max 2 MRs an hour (ADR-0014)</td><td>platform</td></tr>
+      <tr><td><b>Merges per hour</b></td><td>Merge-train cars</td><td><code>mergeTrain.maxParallelPipelines</code>, <code>maxConcurrentJobs</code> (ADR-0015)</td><td>team config</td></tr>
+      <tr><td><b>Long e2e suites</b></td><td>Length of the slowest job</td><td><code>fe-e2e</code> pool; tiering; split by test file</td><td>team + platform</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">The biggest capacity win already happened: a typical MR now uses about <b>10 runner-minutes instead of 38</b>, because it runs less. So the same fleet serves about 4× the MRs. A hub change still costs about 33, close to the old pipeline, which is why hubs are kept few. These numbers are estimates from modelled task durations.</div>
+</section>
+
+<!-- 05 -->
+<section id="calc">
+  <h2><span class="num">05</span>Capacity calculator</h2>
+  <p class="sub">How many runner slots a setup needs at peak. It's an illustrative model: the defaults come from the sample scenario (12 teams, hundreds of MRs a week) and the POC estimates. In production, <code>cra report --capacity</code> would fill in the real numbers (designed, ADR-0019).</p>
+  <div class="calc">
+    <div class="panel">
+      <label><span>Teams <b id="vT">12</b></span><input id="iT" type="range" min="1" max="60" value="12"></label>
+      <label><span>Developers per team <b id="vD">8</b></span><input id="iD" type="range" min="2" max="20" value="8"></label>
+      <label><span>MRs per developer per week <b id="vM">3</b></span><input id="iM" type="range" min="1" max="10" value="3"></label>
+      <label><span>Pipelines per MR (pushes + train) <b id="vP">4</b></span><input id="iP" type="range" min="1" max="10" value="4"></label>
+      <label><span>Runner-minutes per pipeline <b id="vR">10</b></span><input id="iR" type="range" min="2" max="40" value="10"></label>
+      <label><span>Peak hour vs average <b id="vK">2.0×</b></span><input id="iK" type="range" min="10" max="40" value="20"></label>
+      <label><span>Target utilisation <b id="vU">65%</b></span><input id="iU" type="range" min="40" max="90" value="65"></label>
+      <label><span>Widest single plan (jobs) <b id="vW">19</b></span><input id="iW" type="range" min="5" max="80" value="19"></label>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+  </div>
+  <pre class="code"><span class="c"># the model</span>
+pipelines per peak hour = teams × devs × MRs/week × pipelines/MR ÷ 40 working hours × peak factor
+busy slots at peak      = pipelines per peak hour × runner-minutes per pipeline ÷ 60
+slots needed            = max( busy slots ÷ target utilisation , widest single plan )</pre>
+  <div class="note warn">Why a utilisation target: queue time grows quickly above about 70% busy, because MRs arrive in bursts. Why the widest plan: one hub MR alone asks for that many slots at once. In the POC, 18 jobs on 12 slots meant 1.2 minutes of waiting.</div>
+</section>
+
+<!-- 06 -->
+<section id="auto">
+  <h2><span class="num">06</span>Autoscaling and availability</h2>
+  <div class="cards">
+    <div class="card"><div class="t">Signal</div><h3>Scale on pending work</h3><p>Pending pods (Kubernetes) or pending jobs (docker-autoscaler), per pool. CPU use is a poor signal for CI: an idle cluster with a queue is the failure you want to catch.</p></div>
+    <div class="card"><div class="t">Warm buffer</div><h3>Spare nodes in working hours</h3><p>Low-priority placeholder pods keep a few nodes up; real jobs evict them and start at once (ADR-0019 level B). At night, scale towards zero, except what the nightly and Renovate runs need.</p></div>
+    <div class="card"><div class="t">Limits</div><h3>A max per pool</h3><p>One repo or one Renovate burst can't take the whole cluster. Merge-train cars have their own cap (ADR-0015).</p></div>
+    <div class="card"><div class="t">Cost</div><h3>Spot nodes for MR pools</h3><p>MR jobs are interruptible (built) and retried once on a runner system failure (ADR-0025). Protected pools stay on regular nodes.</p></div>
+    <div class="card"><div class="t">Availability</div><h3>Managers in more than one zone</h3><p>Two or more runner managers per pool across zones, so one zone or manager going down slows CI but doesn't stop it.</p></div>
+    <div class="card"><div class="t">Polling</div><h3><code>request_concurrency</code> 2–4</h3><p>At 1, the runner fetched jobs one at a time and added queue time in the POC <span class="st measured">measured</span>.</p></div>
+  </div>
+  <h3 id="warm">Warm dependency store on Docker-autoscaler VMs <span class="st designed">designed</span></h3>
+  <p class="sub">Where there's no Kubernetes, the Docker autoscaler manages a pool of VMs. If one VM serves several jobs in a row, every job still gets a brand-new container, but the packages are downloaded once per VM instead of once per job.</p>
+  <ol class="steps">
+    <li><div><b>Mount a folder from the VM's local SSD into every job container.</b> <code>[runners.docker] volumes = ["/cache:/cache"]</code></div></li>
+    <li><div><b>Reuse the VM for several jobs.</b> <code>max_use_count = 20</code> with <code>capacity_per_instance = 1</code> (one job at a time per VM). Job 1 fills the pnpm store and pulls the base images. Jobs 2 to 20 start clean containers on the same warm folder.</div></li>
+    <li><div><b>cra points pnpm at that folder.</b> <code>store-dir=/cache/pnpm-store</code> and <code>pnpm install --offline --frozen-lockfile</code>. With hard links, <code>node_modules</code> is ready in seconds, and nothing else from the last job is left behind.</div></li>
+    <li><div><b>The VM cleans itself up.</b> After <code>max_use_count</code> jobs, or after <code>idle_time</code> with no work, the autoscaler deletes it and starts a fresh one, so disk and state can't grow without limit. <code>pnpm store prune</code> at VM start is the backup.</div></li>
+  </ol>
+  <div class="note"><b>Today:</b> <code>cra plan</code> sets <code>store-dir .pnpm-store</code> inside the job's workspace and fills it from GitLab's cache (pull-only on MRs, pull and push on main), then runs <code>pnpm install --frozen-lockfile --prefer-offline</code>. The warm store replaces that download with a folder that is already on the VM. The config key is <code>warmStore</code> per pool (ADR-0026 §3b, SPEC-001), not built.</div>
+  <h3>Where it is safe to reuse a VM</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Pool</th><th>Warm store on a reused VM</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><code>protected</code> (main, release)</td><td><b>Yes</b>, read-write, <code>max_use_count</code> 20–50</td><td>Only merged code runs there, and no MR code ever does. <a href="adr/0019-runner-warmth-levels.md">ADR-0019</a> level C already limits warm reuse to protected runners</td></tr>
+      <tr><td><code>fe-light</code>, <code>fe-heavy</code>, <code>fe-e2e</code>, <code>train</code>, <code>renovate</code> (untrusted)</td><td><b>Not by default</b></td><td><a href="adr/0021-pipeline-hardening.md">ADR-0021</a> requires an isolated VM per job. A reused VM carries disk state from one MR's job to the next. <code>node_modules</code> files are hard links into the store, so a job that writes to them changes the store, and the next MR's checks run on that. The result could be a broken MR passing, or a malicious change surviving</td></tr>
+      <tr><td>Untrusted pools, safe variant</td><td><b>Yes</b>, with every one of these:<br>single-use VMs · store baked into the VM image and refreshed on a schedule, like the runner image · <b>read-only in effect</b> (it sits in the image's writable layer, so a missing package can still be fetched, and the write is thrown away with the VM or pod) · <code>package-import-method=copy</code> (or clone) instead of hard links · misses served by the internal registry</td><td>Nothing a job writes survives it, so ADR-0021 still holds. Copying is a little slower than linking, and still far faster than downloading</td></tr>
+      <tr><td>Untrusted pools, full reuse (<code>max_use_count = 20</code>, read-write store)</td><td><b>Needs a security decision</b> (OQ-26)</td><td>The saving is real, and so is cross-MR contamination. It would be an exception to ADR-0021, not something to turn on quietly</td></tr>
+    </tbody>
+  </table></div>
+  <pre class="code"><span class="c"># runner config.toml, protected pool (indicative, designed)</span>
+[runners.docker]
+  volumes = ["/cache:/cache"]
+[runners.autoscaler]
+  capacity_per_instance = 1        <span class="c"># one job at a time per VM</span>
+  max_use_count = 20               <span class="c"># then the VM is replaced</span>
+  [[runners.autoscaler.policy]]
+    idle_count = 2                 <span class="c"># warm VMs in working hours</span>
+    idle_time = "20m"              <span class="c"># idle VMs are deleted</span>
+
+<span class="c"># release-agent.config.yml (indicative, designed)</span>
+runners:
+  pools:
+    protected: { tag: fe-protected, warmStore: { dir: /cache/pnpm-store, mode: rw } }
+    light:     { tag: fe-light,     warmStore: { dir: /cache/pnpm-store, mode: ro, import: copy } }  <span class="c"># baked image, single-use VMs; ro = writes discarded with the VM/pod</span></pre>
+  <div class="note warn"><b>Not measured yet.</b> <a href="adr/0019-runner-warmth-levels.md">ADR-0019</a> estimates 20–40 s of install per job with a local store, and hard links on a fully warm store can bring that to a few seconds. The POC runner doesn't use autoscaled VMs, so I'd measure cold against warm install per pool before choosing <code>max_use_count</code>. A higher number saves more downloads but lets disk and state drift longer; a lower one creates VMs more often, and each new VM costs 30–90 s to boot. The baked read-only store is reasoned from how pnpm works and has not been tested on a runner pool. Hard links also need the store and the workspace on the same filesystem; otherwise pnpm copies. Also check that pnpm still verifies store files before linking them (<code>verify-store-integrity</code>) on our pnpm version. On Kubernetes the equivalent is a node-local cache on nodes that already hold the images, with the same trust split.</div>
+</section>
+
+<!-- 07 -->
+<section id="large">
+  <h2><span class="num">07</span>Very large repos, without a vendor orchestrator</h2>
+  <p class="sub">Repos with hundreds of projects usually rely on a dynamic task distributor. In a security-sensitive environment, cra keeps one graph and our own runners, and uses these levers, cheapest first.</p>
+  <ol class="steps">
+    <li><div><b>Keep the affected set small.</b> Boundary rules, few hub libraries, a short <code>globalInputs</code> list, lockfile-aware planning (SPEC-002 R-4, tested). No number of workers makes 400 affected projects cheap. <span class="st built">built</span> · boundaries and lockfile rule</div></li>
+    <li><div><b>Balance shards by duration.</b> Pack projects by past JUnit timings; aim for a target shard length instead of a fixed count. Removes the straggler shard. <span class="st designed">designed</span> SPEC-002 R-5</div></li>
+    <li><div><b>Split long e2e suites by test file.</b> Playwright <code>--shard=i/N</code>, N from past timings. Turns a 20–40 minute suite into about 5. <span class="st idea">idea</span> (architecture §07)</div></li>
+    <li><div><b>Pools per workload, higher caps.</b> e2e and builds on bigger pods, everything else on small ones; caps set from the capacity report. <span class="st designed">designed</span> ADR-0026</div></li>
+    <li><div><b>Cache Nx's graph data</b> between pipelines, keyed by the lockfile and project config, so planning stays seconds at 700 projects. <span class="st designed">designed</span></div></li>
+    <li><div><b>Check GitLab instance limits</b> before a lane gets wide: how many jobs one job can list in <code>needs:</code>, and pipeline size. Keep fan-in in the parent pipeline. <span class="st designed">designed</span></div></li>
+    <li><div><b>Only if all of that isn't enough:</b> a self-hosted pull-based worker queue. N identical jobs pull ready tasks from a queue that respects the graph. It's dynamic assignment we'd own and secure ourselves. <span class="st idea">idea</span></div></li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Distributor</th><th>Assigns work</th><th>Runs where</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td><b>cra + GitLab</b></td><td>Before the pipeline, balanced</td><td>Our runners, our cache</td><td><span class="st built">built</span> · the only supported mode</td></tr>
+      <tr><td>Nx Agents (Nx Cloud / Enterprise)</td><td>While running, per task</td><td>Agents on our machines, coordinated by Nx's orchestrator with its own cache</td><td><span class="st designed">design option only</span> · not used: a third-party control plane that sees every task, a second cache, a licence and outbound dependency (ADR-0002, ADR-0017)</td></tr>
+      <tr><td>Self-hosted worker queue</td><td>While running, per task</td><td>Our runners</td><td><span class="st idea">idea</span> · only if levers 1–6 fall short</td></tr>
+      <tr><td>Bazel-style remote execution</td><td>Per action</td><td>Self-hosted build farm</td><td>Rejected: means rewriting every frontend build in Bazel rules</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 08 -->
+<section id="secure">
+  <h2><span class="num">08</span>Keeping execution safe</h2>
+  <p class="sub">Untrusted MR code and release credentials never share a machine (<a href="adr/0021-pipeline-hardening.md">ADR-0021</a>, <a href="adr/0003-remote-cache-cacheiro-readonly-mr.md">ADR-0003</a>).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Control</th><th>What it stops</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>MR, train and Renovate pools: ephemeral pod per job, no Docker socket, no privileged mode, egress denied by default</td><td>One MR's job reaching another's, or the host</td><td><span class="st designed">designed</span> (POC: Docker executor, socket only on the runner manager)</td></tr>
+      <tr><td>Read-only cache token on MR and train pipelines; write only from protected main</td><td>Cache poisoning by MR code (590 MR writes refused)</td><td><span class="st built">built</span></td></tr>
+      <tr><td>Protected pool runs only protected branches and tags; holds publish, sign and deploy rights</td><td>MR code touching release credentials</td><td><span class="st partial">partial</span> (protected variables built; separate machines designed)</td></tr>
+      <tr><td>OIDC <code>id_tokens</code> → short-lived cloud roles for S3, JFrog and KMS</td><td>Long-lived secrets in CI variables</td><td><span class="st designed">designed</span> (POC uses masked, protected variables)</td></tr>
+      <tr><td>Signing in its own job with a key guard; promotion verifies signature and provenance</td><td>A tampered or MR-built artifact reaching an environment</td><td><span class="st built">built</span></td></tr>
+      <tr><td>Pinned CI component and runner images; enforced scan jobs</td><td>An MR removing its own checks</td><td><span class="st partial">partial</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 09 -->
+<section id="fail">
+  <h2><span class="num">09</span>When execution breaks</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Job killed, exit 137</td><td>Out of memory: too many jobs per node or too many Nx tasks per pod <span class="st measured">measured</span></td><td>Memory request = limit, <code>NODE_OPTIONS</code> cap, lower <code>nxParallel</code>, move the lane to a bigger pool</td></tr>
+      <tr><td>p50 creeping up with no code change</td><td>Queueing at peak</td><td>Check p50 queue time per pool; raise the pool's max or warm buffer; alert at p50 ≈ 7 min</td></tr>
+      <tr><td>One shard much slower than the rest</td><td>Unbalanced round-robin shard</td><td>Duration balancing (designed); split the heavy project's tests</td></tr>
+      <tr><td>Jobs fail with runner system failure</td><td>Spot node reclaimed, node drained</td><td>Retry once automatically (ADR-0025); keep protected pools off spot</td></tr>
+      <tr><td>Pipeline won't create, "needs" error</td><td>A lane wider than the instance's <code>needs:</code> limit</td><td>Lower <code>maxShards</code> or move fan-in to the parent; admin can raise the limit</td></tr>
+      <tr><td>Everything slower, no failures</td><td>Cache slow but not down</td><td>Treat slow probe answers as down; track cache restore time per job (gap, see repo docs)</td></tr>
+      <tr><td>CI stops for one pool</td><td>Runner manager down</td><td>Two managers per pool across zones; jobs stay queued, nothing is lost</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 10 -->
+<section id="qa">
+  <h2><span class="num">10</span>Common questions, with short answers</h2>
+  <div class="qa">
+    <details open><summary>How does cra decide what runs in parallel?</summary><p>From the affected set, it builds lanes (lint, typecheck, test, build, e2e) with no stages: every job lists only what it needs, so most start at once. Each lane is split into a few shards, and inside each shard Nx runs several tasks in parallel, ordered by the graph.</p><p class="see">→ 01, ADR-0005</p></details>
+    <details><summary>How many workers does a pipeline use? Does GitLab Runner decide that?</summary><p>The plan decides how many jobs it wants: 3 for docs, 7 for a typical MR, up to about 19 for a full plan. The runner fleet decides how many run right now. Whatever doesn't fit waits in the queue, and that wait counts toward the 10 minutes.</p><p class="see">→ 00</p></details>
+    <details><summary>How many runners would 12 teams need?</summary><p>Rough model: about 300 MRs a week, 4 pipelines each, 10 runner-minutes per pipeline, peak hour twice the average. That's about 10 busy slots at peak. At 65% utilisation that's about 15, and since one hub MR asks for 19 at once, plan for about 20 slots at peak and scale towards zero at night. Then measure queue time and adjust.</p><p class="see">→ 05</p></details>
+    <details><summary>How do you scale with repo size, team size and MR volume?</summary><p>Repo size widens each pipeline, so the levers are a smaller affected set, balanced shards and split e2e. More people and MRs mean more pipelines at once, so the levers are pool size, autoscaling on pending pods and a warm buffer in working hours. Interruptible jobs cancel superseded pushes.</p><p class="see">→ 04</p></details>
+    <details><summary>Why not one job per affected project?</summary><p>Every job pays 20–40 seconds to start, check out and install. A hub change would ask for hundreds of slots at once, and the queue would make p50 worse. A few balanced shards per lane, with Nx parallel inside, pays that cost a handful of times.</p><p class="see">→ 02</p></details>
+    <details><summary>Why not Nx Agents? How would you handle a 700-project repo?</summary><p>In a security-sensitive environment, Nx Agents means a third-party orchestrator that sees every task, a second cache next to ours, and a licence plus outbound dependency. So cra assigns work before the pipeline starts and balances it by past durations. For 700 projects: keep affected sets small first, then balance shards, split e2e by file, use bigger pools for heavy lanes, and cache the graph data. A self-hosted worker queue is the last resort.</p><p class="see">→ 07, ADR-0002, ADR-0026</p></details>
+    <details><summary>What happens on a Monday morning, or a release day?</summary><p>The warm buffer absorbs the first burst, then the autoscaler adds nodes on pending pods. Renovate has its own pool, so its burst doesn't touch team MRs. Release pipelines run on the protected pool, so they never queue behind MRs.</p><p class="see">→ 06</p></details>
+    <details><summary>Jobs are getting OOM-killed. What do you do?</summary><p>I hit this in the POC: 8 jobs on 8 GB, exit 137. Set memory request equal to limit, cap Node's heap at about 75% of the pod, lower Nx parallelism in that lane, or move the lane to the heavy pool.</p><p class="see">→ 03, 09</p></details>
+    <details><summary>How do you keep MR code away from release credentials?</summary><p>Separate pools by trust. MR, train and Renovate jobs run in throwaway pods with a read-only cache token and no protected variables. Publish, sign and deploy run only on protected branches, on separate machines, with short-lived OIDC credentials. Promotion verifies the signature, so an MR-built artifact can't ship.</p><p class="see">→ 08</p></details>
+    <details><summary>How do you know when to add capacity?</summary><p>Watch p50 queue time per pool, slot utilisation and runner-minutes per day. Alert when p50 drifts towards about 7 minutes, well before 10. Queue time below 10% of p50 means a warm pool isn't worth paying for yet.</p><p class="see">→ 05, ADR-0019</p></details>
+    <details><summary>Kubernetes executor or docker-autoscaler?</summary><p>Kubernetes pod per job if there's a platform for it: fresh environment per job, images cached on nodes, start-up under 15 seconds. docker-autoscaler works too, but needs a warm pool of pre-booted VMs, or each job pays 30–90 seconds to boot.</p><p class="see">→ 03</p></details>
+    <details><summary>How do installs stay fast on autoscaled VMs?</summary><p>A VM can serve a number of jobs in a row (<code>max_use_count</code>), each in a fresh container, on a warm folder on the VM's SSD that holds the pnpm store. Only the first job on a VM downloads packages. I'd do that on the protected pool, where only merged code runs. For MR pools, ADR-0021 requires an isolated VM per job, so there I'd bake the store into the VM image, read-only, and copy instead of hard-linking. Reusing VMs for untrusted MRs with a writable store is a security decision I've flagged, not one I'd make alone.</p><p class="see">→ 06, ADR-0026 §3b</p></details>
+    <details><summary>What does it cost?</summary><p>The big saving is already in the design: about 10 runner-minutes per typical MR instead of 38, so the same fleet serves about four times the MRs. On top of that, spot nodes for MR pools, scaling towards zero at night, and no warm capacity for Renovate.</p><p class="see">→ 04, 06</p></details>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="refs">
+  <h2><span class="num">11</span>Related docs and decisions</h2>
+  <div class="cards">
+    <div class="card"><div class="t">Decision</div><h3><a href="adr/0026-execution-and-runner-capacity.md">ADR-0026</a></h3><p>Execution and runner capacity: who decides what, pools, autoscaling, capacity model, very large repos.</p></div>
+    <div class="card"><div class="t">Decision</div><h3><a href="adr/0002-graph-provider-nx-default.md">ADR-0002</a> · <a href="adr/0005-dag-and-cache-as-transport.md">ADR-0005</a></h3><p>One graph, cra distributes, Nx Agents a design option only. DAG, cache as transport, how shards are sized.</p></div>
+    <div class="card"><div class="t">Decision</div><h3><a href="adr/0019-runner-warmth-levels.md">ADR-0019</a> · <a href="adr/0021-pipeline-hardening.md">ADR-0021</a></h3><p>Warm pools and pre-baked images. Runner isolation by trust, start-up budget.</p></div>
+    <div class="card"><div class="t">Platform</div><h3><a href="architecture.html">Architecture</a></h3><p>Sharding today, the e2e calculator for big micro-frontend suites, scaling levers.</p></div>
+    <div class="card"><div class="t">Repos</div><h3><a href="repo-shapes.html">Repo shapes</a></h3><p>How cra handles micro-frontends, Module Federation, SSR, libraries and published packages.</p></div>
+    <div class="card"><div class="t">Evidence</div><h3><a href="results/README.md">Results</a></h3><p>Measured runs: queueing, OOM, runner settings, the 20-MR replay.</p></div>
+  </div>
+</section>
+
+<footer>cra 1.5.0 · 2026-12-04. Built items are in the code and were run on acme-ui (on 1.4.x; the 1.5.0 release candidate route is unit-tested and has not run on a real pipeline yet). Measured items come from the POC runner (1 machine, Docker executor, 12 slots). Task durations in the POC are modelled, so runner-minutes and pool sizes are estimates to be checked on a real repo.</footer>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;parent.appendChild(e);return e}
+  // level 1: hub MR jobs (measured counts)
+  var g=document.getElementById('lanes');
+  var lanes=[['plan',1],['lint',1],['secrets',1],['typecheck',3],['test',4],['build libs',1],['build apps',3],['deploy',1],['e2e',3]];
+  lanes.forEach(function(l,i){
+    var y=34+i*26;
+    el('text',{'class':'s',x:20,y:y+15},g,l[0]);
+    for(var j=0;j<l[1];j++){
+      var hi=(l[0]==='test'&&j===1);
+      el('rect',{'class':hi?'ac':'bx',x:130+j*72,y:y,width:62,height:20,rx:4},g);
+      el('text',{'class':'m s','text-anchor':'middle',x:161+j*72,y:y+14},g,(l[1]>1?(j+1)+'/'+l[1]:'job'));
+    }
+  });
+  // level 2: tasks inside one job, 3 slots
+  var t=document.getElementById('tasks');
+  var rows=[[['ui-kit',0,3.2],['cart',3.4,6.0],['i18n',6.2,8.6]],[['utils-date',0,2.3],['state',2.5,5.4],['analytics',5.6,7.8]],[['client-cart',0,4.4],['search-bar',4.6,7.0],['flags',7.2,8.8]]];
+  var X0=590,W=350,T=9;
+  rows.forEach(function(r,i){
+    var y=76+i*50;
+    el('text',{'class':'m s',x:X0,y:y-6},t,'slot '+(i+1));
+    r.forEach(function(k){
+      var x=X0+k[1]/T*W, w=(k[2]-k[1])/T*W;
+      el('rect',{'class':'ac',x:x,y:y,width:Math.max(4,w-2),height:24,rx:4},t);
+      el('text',{'class':'s',x:x+6,y:y+16},t,k[0]);
+    });
+  });
+  el('line',{'class':'brk',x1:X0,y1:226,x2:X0+W,y2:226},t);
+  el('text',{'class':'m s',x:X0+W,y:240,'text-anchor':'end'},t,'time →');
+
+  // calculator
+  var ids=['T','D','M','P','R','K','U','W'],v={};
+  function read(){
+    ids.forEach(function(k){v[k]=+document.getElementById('i'+k).value});
+    v.K=v.K/10; v.U=v.U/100;
+    document.getElementById('vT').textContent=v.T;
+    document.getElementById('vD').textContent=v.D;
+    document.getElementById('vM').textContent=v.M;
+    document.getElementById('vP').textContent=v.P;
+    document.getElementById('vR').textContent=v.R;
+    document.getElementById('vK').textContent=v.K.toFixed(1)+'×';
+    document.getElementById('vU').textContent=Math.round(v.U*100)+'%';
+    document.getElementById('vW').textContent=v.W;
+  }
+  function f(n,d){return n.toLocaleString(undefined,{maximumFractionDigits:d||0})}
+  function render(){
+    read();
+    var mrs=v.T*v.D*v.M, pipes=mrs*v.P, peakH=pipes/40*v.K, busy=peakH*v.R/60, byUtil=busy/v.U;
+    var need=Math.ceil(Math.max(byUtil,v.W)), floor=Math.max(2,Math.ceil(need*0.15));
+    var hours=pipes*v.R/60;
+    // lane share of runner-minutes, from the measured leaf + hub runs (light ≈ 45%, heavy ≈ 35%, e2e ≈ 20%)
+    var share=[['fe-light',0.45,2,4],['fe-heavy',0.35,4,8],['fe-e2e',0.20,4,8]];
+    var cpu=0,mem=0,max=0;
+    var pools=share.map(function(s){var n=Math.max(1,Math.ceil(need*s[1]));cpu+=n*s[2];mem+=n*s[3];max=Math.max(max,n);return [s[0],n,s[2],s[3]]});
+    var nodes=Math.max(Math.ceil(cpu/16),Math.ceil(mem/64));
+    var html='<div class="kpis">'+
+      '<div class="kpi"><b>'+f(mrs)+'</b><span>MRs per week</span></div>'+
+      '<div class="kpi"><b>'+f(peakH,1)+'</b><span>pipelines in the peak hour</span></div>'+
+      '<div class="kpi"><b>'+f(busy,1)+'</b><span>slots busy at peak</span></div>'+
+      '<div class="kpi hi"><b>'+need+'</b><span>slots to provision at peak'+(v.W>byUtil?' (set by the widest plan)':'')+'</span></div>'+
+      '<div class="kpi"><b>'+floor+'</b><span>slots overnight (about 15%)</span></div>'+
+      '<div class="kpi"><b>'+f(hours)+'</b><span>runner-hours per week</span></div>'+
+      '</div><p style="margin:14px 0 4px;font-size:13px;color:var(--muted)">Split by pool (share of runner-minutes in the measured runs):</p>';
+    pools.forEach(function(p){
+      html+='<div class="pool"><span><code>'+p[0]+'</code></span><div class="track"><div class="bar" style="width:'+(p[1]/max*100).toFixed(0)+'%"></div></div><span class="v">'+p[1]+' × '+p[2]+' vCPU/'+p[3]+' GB</span></div>';
+    });
+    html+='<p style="margin:12px 0 0;font-size:13px;color:var(--muted)">About <b>'+cpu+' vCPU and '+mem+' GB</b> at peak, roughly <b>'+nodes+' node'+(nodes>1?'s':'')+'</b> of 16 vCPU / 64 GB, plus the protected and Renovate pools. Pool sizes are starting points; POC tasks were modelled, so measure CPU on a real repo.</p>';
+    document.getElementById('out').innerHTML=html;
+  }
+  ids.forEach(function(k){document.getElementById('i'+k).addEventListener('input',render)});
+  render();
+})();
+</script>
+</body>
+</html>

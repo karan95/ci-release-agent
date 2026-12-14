@@ -1,0 +1,122 @@
+[
+ {
+  "iid": 56,
+  "title": "train t2 #1: leaf touch apps/checkout",
+  "state": "merged",
+  "created": "2026-12-02T22:15:30.555Z",
+  "merged": "2026-12-02T22:44:56.004Z",
+  "lead_min": 29.4,
+  "cars": [
+   {
+    "id": 3145639724,
+    "status": "success",
+    "wall": 3.8
+   }
+  ]
+ },
+ {
+  "iid": 57,
+  "title": "train t2 #2: rename-a rename formatValue to formatT2 (passes alone)",
+  "state": "merged",
+  "created": "2026-12-02T22:15:34.722Z",
+  "merged": "2026-12-02T22:29:27.192Z",
+  "lead_min": 13.9,
+  "cars": [
+   {
+    "id": 3145575799,
+    "status": "success",
+    "wall": 6.7
+   }
+  ]
+ },
+ {
+  "iid": 58,
+  "title": "train t2 #3: uses-old-b new caller of formatValue (passes alone)",
+  "state": "opened",
+  "created": "2026-12-02T22:15:38.369Z",
+  "merged": null,
+  "lead_min": null,
+  "cars": [
+   {
+    "id": 3145578884,
+    "status": "failed",
+    "wall": 3.3
+   }
+  ]
+ },
+ {
+  "iid": 59,
+  "title": "train t2 #4: leaf touch libs/feature-search-bar",
+  "state": "merged",
+  "created": "2026-12-02T22:15:41.889Z",
+  "merged": "2026-12-02T22:47:04.837Z",
+  "lead_min": 31.4,
+  "cars": [
+   {
+    "id": 3145641898,
+    "status": "success",
+    "wall": 5.2
+   }
+  ]
+ },
+ {
+  "iid": 60,
+  "title": "train t2 #5: shared touch libs/client-catalog",
+  "state": "merged",
+  "created": "2026-12-02T22:15:45.214Z",
+  "merged": "2026-12-02T22:48:41.599Z",
+  "lead_min": 32.9,
+  "cars": [
+   {
+    "id": 3145643810,
+    "status": "success",
+    "wall": 6.0
+   }
+  ]
+ },
+ {
+  "iid": 61,
+  "title": "train t2 #6: leaf touch apps/support",
+  "state": "merged",
+  "created": "2026-12-02T22:15:49.185Z",
+  "merged": "2026-12-02T22:47:34.739Z",
+  "lead_min": 31.8,
+  "cars": [
+   {
+    "id": 3145643524,
+    "status": "success",
+    "wall": 5.1
+   }
+  ]
+ },
+ {
+  "iid": 62,
+  "title": "train t2 #7: docs README note",
+  "state": "merged",
+  "created": "2026-12-02T22:15:52.601Z",
+  "merged": "2026-12-02T22:20:08.300Z",
+  "lead_min": 4.3,
+  "cars": [
+   {
+    "id": 3145564739,
+    "status": "success",
+    "wall": 0.8
+   }
+  ]
+ },
+ {
+  "iid": 63,
+  "title": "train t2 #8: leaf touch apps/cart",
+  "state": "merged",
+  "created": "2026-12-02T22:15:59.222Z",
+  "merged": "2026-12-02T22:48:58.400Z",
+  "lead_min": 33.0,
+  "cars": [
+   {
+    "id": 3145645282,
+    "status": "success",
+    "wall": 5.5
+   }
+  ]
+ }
+]

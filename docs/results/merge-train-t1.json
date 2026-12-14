@@ -1,0 +1,114 @@
+{
+ "note": "Run t1: auto-merge set by push option; no train cars ran, every MR merged straight to main when its own merged-results pipeline passed. Main broke (TS2305) and pipeline 3145436679 still went green (base = previous push, 9 of 49 projects). B reverted by hand (ba5222d). Fixed in cra 1.4.1.",
+ "mrs": [
+  {
+   "iid": 48,
+   "title": "train t1 #1: leaf touch apps/checkout",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:37:28.108Z",
+   "pipelines": [
+    {
+     "id": 3145385523,
+     "status": "success",
+     "ref": "refs/merge-requests/48/merge"
+    }
+   ]
+  },
+  {
+   "iid": 49,
+   "title": "train t1 #2: rename-a rename utilsFormat to formatValue (passes alone)",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:45:24.131Z",
+   "pipelines": [
+    {
+     "id": 3145398029,
+     "status": "success",
+     "ref": "refs/merge-requests/49/merge"
+    }
+   ]
+  },
+  {
+   "iid": 50,
+   "title": "train t1 #3: uses-old-b new caller of utilsFormat (passes alone)",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:47:35.096Z",
+   "pipelines": [
+    {
+     "id": 3145407675,
+     "status": "success",
+     "ref": "refs/merge-requests/50/merge"
+    }
+   ]
+  },
+  {
+   "iid": 51,
+   "title": "train t1 #4: leaf touch libs/feature-search-bar",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:44:40.336Z",
+   "pipelines": [
+    {
+     "id": 3145407847,
+     "status": "success",
+     "ref": "refs/merge-requests/51/merge"
+    }
+   ]
+  },
+  {
+   "iid": 52,
+   "title": "train t1 #5: shared touch libs/client-catalog",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:48:01.093Z",
+   "pipelines": [
+    {
+     "id": 3145408015,
+     "status": "success",
+     "ref": "refs/merge-requests/52/merge"
+    }
+   ]
+  },
+  {
+   "iid": 53,
+   "title": "train t1 #6: leaf touch apps/support",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:45:50.672Z",
+   "pipelines": [
+    {
+     "id": 3145408195,
+     "status": "success",
+     "ref": "refs/merge-requests/53/merge"
+    }
+   ]
+  },
+  {
+   "iid": 54,
+   "title": "train t1 #7: docs README note",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:42:17.633Z",
+   "pipelines": [
+    {
+     "id": 3145408365,
+     "status": "success",
+     "ref": "refs/merge-requests/54/merge"
+    }
+   ]
+  },
+  {
+   "iid": 55,
+   "title": "train t1 #8: leaf touch apps/cart",
+   "state": "merged",
+   "merged_at": "2026-12-02T21:45:34.877Z",
+   "pipelines": [
+    {
+     "id": 3145408542,
+     "status": "success",
+     "ref": "refs/merge-requests/55/merge"
+    }
+   ]
+  }
+ ],
+ "false_green_main": {
+  "pipeline": 3145436679,
+  "affected": "9 of 49",
+  "base": "previous push"
+ }
+}

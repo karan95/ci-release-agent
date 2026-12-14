@@ -1,0 +1,13 @@
+{
+  "name": "ci-release-agent",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "image": "docker build -f images/cra-runner/Dockerfile -t cra-runner:1.5.0 ."
+  }
+}
