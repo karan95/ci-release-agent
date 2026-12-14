@@ -9,7 +9,7 @@ promoted from dev to staging to prod by moving a pointer instead of rebuilding.
 
 Adopting it takes one `include:` and one config file. Removing it takes deleting the include.
 
-**▶ [Interactive walkthrough](https://karan95.github.io/ci-release-agent/)** · [Documentation](#documentation) · [Quickstart](#quickstart)
+**▶ [Interactive walkthrough](https://karan95.github.io/ci-release-agent/)** · [Write-up: The Fastest CI Job Is the One You Don't Run](https://dev.to/karan_thakor_3af08bec88ef/the-fastest-ci-job-is-the-one-you-dont-run-2on8) · [Documentation](#documentation) · [Quickstart](#quickstart)
 
 > **Experimental reference implementation.** It is built, unit-tested, and was validated on one sample monorepo
 > ([see the results](#validation-on-a-sample-monorepo)). It has not been run on a production repo. The
@@ -154,7 +154,7 @@ The measurements ran on a private GitLab project, so pipeline ids are not linkab
 
 | You are… | Read |
 |---|---|
-| New here | [Interactive walkthrough](https://karan95.github.io/ci-release-agent/) → [How cra works](docs/how-cra-works.html) |
+| New here | [Interactive walkthrough](https://karan95.github.io/ci-release-agent/) → [How cra works](docs/how-cra-works.html) · the general ideas in a [blog post](https://dev.to/karan_thakor_3af08bec88ef/the-fastest-ci-job-is-the-one-you-dont-run-2on8) |
 | A team adopting it | [Migration guide](docs/migration-guide.md) · [Team workflow](docs/team-workflow.html) |
 | Checking if it fits your repo | [Repo shapes](docs/repo-shapes.html): micro-frontends, Module Federation, SPAs, SSR, libraries |
 | Sizing runners | [Execution and scale](docs/execution-and-scale.html) |
